@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudioSelect — Chọn Ảnh & Lọc File Chuyên Nghiệp</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        studio: {
+                            950: '#09090b',
+                            900: '#121215',
+                            800: '#1c1c21',
+                            700: '#27272e',
+                            600: '#3f3f46',
+                            gold: '#eab308',
+                            accent: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121215;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        /* Masonry / Responsive Photo Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+        @media (max-width: 640px) {
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+        }
+
+        /* Smooth image zoom on hover */
+        .photo-card img {
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .photo-card:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Heart pulse animation */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+        .animate-heart {
+            animation: heartPop 0.3s ease-out;
+        }
+
+        /* Hide QR raw table/img spacing issues */
+        #qrcode img, #qrcode canvas {
+            margin: 0 auto;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-studio-950 text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar (Hidden in strict Client Mode unless previewing) -->
+    <header id="main-navbar" class="sticky top-0 z-40 bg-studio-900/85 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('setup')">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-zinc-950 shadow-lg shadow-amber-500/20">
+                    <i data-lucide="aperture" class="w-5 h-5 stroke-[2.2]"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-tight text-white">Studio<span class="text-amber-400">Select</span></span>
+                    <span class="hidden sm:inline-block ml-2 text-[11px] font-medium px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700">Pro Workflow</span>
+                </div>
+            </div>
+
+            <!-- 3 Main Navigation Tabs -->
+            <nav id="nav-tabs" class="flex items-center bg-studio-950 p-1 rounded-xl border border-zinc-800/90 overflow-x-auto max-w-full">
+                <button onclick="switchTab('setup')" id="tab-btn-setup" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap bg-zinc-800 text-white shadow-sm">
+                    <i data-lucide="folder-plus" class="w-4 h-4 text-amber-400"></i>
+                    <span>1. Tạo trang chọn ảnh</span>
+                </button>
+                <button onclick="switchTab('client')" id="tab-btn-client" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap text-zinc-400 hover:text-zinc-200">
+                    <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
+                    <span>2. Giao diện Khách</span>
+                </button>
+                <button onclick="switchTab('desktop')" id="tab-btn-desktop" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap text-zinc-400 hover:text-zinc-200">
+                    <i data-lucide="cpu" class="w-4 h-4 text-emerald-400"></i>
+                    <span>3. Lọc & Chép File PC</span>
+                </button>
+            </nav>
+
+            <!-- Deploy Netlify Guide Button -->
+            <button onclick="openModal('modal-netlify')" class="hidden md:flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 text-zinc-300 border border-zinc-700/80 transition">
+                <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-teal-400"></i>
+                <span>Deploy Netlify</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: PHOTOGRAPHER SETUP                                             -->
+    <!-- ===================================================================== -->
+    <main id="view-setup" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+        <!-- Header Banner -->
+        <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Thiết lập Album gửi khách chọn ảnh</h1>
+                <p class="text-zinc-400 text-sm sm:text-base mt-1">Kết nối trực tiếp thư mục Google Drive của bạn, tạo link độc lập & mã QR gửi khách mà không tốn dung lượng hosting.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="loadDemoSetup()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-sm font-semibold transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Dùng thử Demo (12 ảnh mẫu)</span>
+                </button>
+                <button onclick="openModal('modal-netlify')" class="md:hidden p-2.5 rounded-xl bg-zinc-800 text-teal-400 border border-zinc-700" title="Hướng dẫn Deploy Netlify">
+                    <i data-lucide="cloud-upload" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Form Column (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Step 1: Google Drive Source -->
+                <div class="bg-studio-900 border border-zinc-800 rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-base font-semibold text-white flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-bold">1</span>
+                            Nguồn ảnh Google Drive
+                        </h2>
+                        <span class="text-xs text-zinc-400 bg-zinc-800 px-2.5 py-1 rounded-full">Quyền: Bất kỳ ai có liên kết đều xem được</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Link thư mục Google Drive <span class="text-rose-400">*</span></label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <div class="relative flex-1">
+                                    <i data-lucide="link" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-3.5"></i>
+                                    <input type="text" id="input-drive-url" oninput="debouncedAutoScanDrive()" placeholder="https://drive.google.com/drive/folders/1aBcDeFgHiJkLmNoPqRsTuVwXyZ..." 
+                                        class="w-full bg-studio-950 border border-zinc-700/90 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
+                                </div>
+                                <button type="button" onclick="scanDriveFolderPreview()" id="btn-scan-drive" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-400 border border-zinc-700 text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0 transition cursor-pointer">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    <span>Kiểm tra ảnh</span>
+                                </button>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1.5">Mẹo: Mở thư mục trên Drive &rarr; Chia sẻ &rarr; Chọn <strong>"Bất kỳ ai có đường liên kết" (Người xem)</strong> &rarr; Dán link vào đây (không cần API Key).</p>
+                        </div>
+
+                        <!-- Live Drive Folder Scan Status Box -->
+                        <div id="drive-scan-status" class="hidden p-3.5 rounded-xl bg-studio-950 border border-zinc-800 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 overflow-hidden">
+                                <div id="drive-scan-icon" class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+                                </div>
+                                <div class="overflow-hidden">
+                                    <p id="drive-scan-title" class="text-xs font-semibold text-zinc-200 truncate">Đang quét thư mục Google Drive...</p>
+                                    <p id="drive-scan-sub" class="text-[11px] text-zinc-500 truncate">Kết nối trực tiếp không cần API Key</p>
+                                </div>
+                            </div>
+                            <span id="drive-scan-badge" class="hidden px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold shrink-0">0 ảnh</span>
+                        </div>
+
+                        <!-- Collapsible Advanced Settings (Optional Backup API Key for >500 files) -->
+                        <div class="pt-1">
+                            <button type="button" onclick="toggleAdvancedSettings()" class="text-xs text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5 transition">
+                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-zinc-500"></i>
+                                <span>Cài đặt nâng cao (Tùy chọn cho thư mục trên 500 ảnh)</span>
+                                <i data-lucide="chevron-down" id="advanced-chevron" class="w-3.5 h-3.5 transition-transform"></i>
+                            </button>
+                            <div id="advanced-settings-panel" class="hidden mt-3 p-3.5 rounded-xl bg-studio-950/80 border border-zinc-800/90 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-medium text-zinc-400">Google Drive API Key dự phòng (Không bắt buộc)</label>
+                                    <button type="button" onclick="openModal('modal-apikey-guide')" class="text-[11px] text-amber-400 hover:underline">Hướng dẫn</button>
+                                </div>
+                                <div class="relative">
+                                    <input type="password" id="input-api-key" placeholder="Chỉ cần nhập nếu thư mục có hơn 500 file ảnh..." 
+                                        class="w-full bg-studio-900 border border-zinc-700/80 focus:border-amber-500 rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-600 outline-none font-mono">
+                                    <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-2 top-1.5 text-[11px] text-zinc-400 hover:text-white px-2 py-0.5 rounded bg-zinc-800">
+                                        Hiện
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Client Options -->
+                <div class="bg-studio-900 border border-zinc-800 rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-base font-semibold text-white flex items-center gap-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-bold">2</span>
+                        Tùy chỉnh trải nghiệm khách hàng
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Tên Album / Tên Khách hàng</label>
+                            <input type="text" id="input-album-title" placeholder="VD: Album Pre-Wedding Minh & Lan" 
+                                class="w-full bg-studio-950 border border-zinc-700/90 focus:border-amber-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Giới hạn số ảnh được chọn</label>
+                            <input type="number" id="input-max-select" min="1" placeholder="VD: 30 (Để trống = không giới hạn)" 
+                                class="w-full bg-studio-950 border border-zinc-700/90 focus:border-amber-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Mật khẩu bảo vệ (Tùy chọn)</label>
+                            <input type="text" id="input-password" placeholder="VD: 2026 (Để trống nếu công khai)" 
+                                class="w-full bg-studio-950 border border-zinc-700/90 focus:border-amber-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Lời nhắn gửi khách hàng</label>
+                            <textarea id="input-message" rows="2" placeholder="VD: Chào hai bạn, hãy thả tim vào 30 tấm ảnh ưng ý nhất để studio tiến hành retouch nhé!" 
+                                class="w-full bg-studio-950 border border-zinc-700/90 focus:border-amber-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition resize-none"></textarea>
+                        </div>
+
+                        <div class="sm:col-span-2 pt-2 border-t border-zinc-800/80 flex items-center justify-between">
+                            <div>
+                                <span class="text-sm font-medium text-zinc-200 block">Cho phép khách tải ảnh trực tiếp</span>
+                                <span class="text-xs text-zinc-500">Hiển thị nút tải từng ảnh trên giao diện khách</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="input-allow-download" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                        <button onclick="generateClientLink(false)" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-zinc-950 font-bold py-3 px-5 rounded-xl shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i data-lucide="qr-code" class="w-5 h-5"></i>
+                            <span>Tạo Link & Mã QR cho khách</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Output Column (5 cols) -->
+            <div class="lg:col-span-5">
+                <div id="share-result-card" class="bg-studio-900 border border-zinc-800 rounded-2xl p-6 shadow-xl sticky top-24">
+                    <h3 class="text-base font-semibold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="share-2" class="w-4 h-4 text-amber-400"></i>
+                        <span>Liên kết & Mã QR gửi khách</span>
+                    </h3>
+
+                    <!-- Empty State -->
+                    <div id="share-empty-state" class="py-12 px-4 text-center border-2 border-dashed border-zinc-800 rounded-xl">
+                        <div class="w-12 h-12 rounded-full bg-zinc-800/80 text-zinc-500 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="link-2" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm text-zinc-400 font-medium">Chưa có liên kết nào được tạo</p>
+                        <p class="text-xs text-zinc-500 mt-1 max-w-xs mx-auto">Chỉ cần dán link thư mục Google Drive công khai bên trái, hoặc bấm <strong>"Dùng thử Demo"</strong> để trải nghiệm ngay.</p>
+                    </div>
+
+                    <!-- Generated State -->
+                    <div id="share-generated-state" class="hidden space-y-5">
+                        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <div class="text-xs text-emerald-200">
+                                <p class="font-semibold text-sm text-emerald-300">Sẵn sàng gửi cho khách!</p>
+                                <p class="mt-0.5 text-emerald-200/80">Toàn bộ cấu hình đã được đóng gói gọn nhẹ vào đường link bên dưới.</p>
+                            </div>
+                        </div>
+
+                        <!-- Share URL Box -->
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Đường dẫn chọn ảnh cho khách:</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="generated-url-input" readonly 
+                                    class="flex-1 bg-studio-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-zinc-300 font-mono outline-none">
+                                <button onclick="copyShareUrl()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center gap-1.5 border border-zinc-600 transition shrink-0">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- QR Code Display -->
+                        <div class="bg-white p-4 rounded-2xl text-center shadow-inner">
+                            <div id="qrcode" class="flex justify-center items-center"></div>
+                            <p id="qr-caption" class="text-zinc-800 font-bold text-xs mt-2.5 tracking-tight">Quét mã QR để chọn ảnh</p>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="downloadQRCode()" class="py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold flex items-center justify-center gap-2 border border-zinc-700 transition">
+                                <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
+                                <span>Tải ảnh QR</span>
+                            </button>
+                            <button onclick="previewClientGallery()" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold flex items-center justify-center gap-2 transition">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                                <span>Mở giao diện khách</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: CLIENT GALLERY VIEW                                            -->
+    <!-- ===================================================================== -->
+    <section id="view-client" class="hidden flex-1 flex flex-col">
+        <!-- Password Gate Overlay (if album is password protected) -->
+        <div id="client-password-gate" class="hidden flex-1 flex items-center justify-center p-4">
+            <div class="max-w-md w-full bg-studio-900 border border-zinc-800 rounded-2xl p-8 text-center shadow-2xl">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mx-auto mb-4 border border-amber-500/20">
+                    <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <h2 id="gate-album-title" class="text-xl font-bold text-white">Album được bảo vệ</h2>
+                <p class="text-sm text-zinc-400 mt-1.5">Vui lòng nhập mật khẩu do nhiếp ảnh gia cung cấp để xem và chọn ảnh.</p>
+                <div class="mt-6 space-y-3">
+                    <input type="password" id="gate-password-input" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') verifyAlbumPassword()"
+                        class="w-full bg-studio-950 border border-zinc-700 focus:border-amber-500 rounded-xl px-4 py-3 text-center text-white outline-none">
+                    <button onclick="verifyAlbumPassword()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
+                        Mở khóa Album
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Client Gallery Content -->
+        <div id="client-gallery-main" class="flex-1 flex flex-col">
+            <!-- Sticky Album Sub-Header -->
+            <div class="sticky top-16 z-30 bg-studio-950/90 backdrop-blur-md border-b border-zinc-800/80 transition-all" id="client-sticky-bar">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <!-- Album Title & Message -->
+                        <div>
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h1 id="client-album-name" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Album Cưới Minh & Lan</h1>
+                                <span id="client-demo-badge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Chế độ Demo</span>
+                            </div>
+                            <p id="client-album-message" class="text-xs sm:text-sm text-zinc-400 mt-1">Chào bạn, hãy bấm biểu tượng trái tim để chọn những bức ảnh ưng ý nhất nhé!</p>
+                        </div>
+
+                        <!-- Selection Counter & Progress -->
+                        <div class="flex items-center gap-4 bg-studio-900 border border-zinc-800 px-4 py-2.5 rounded-2xl shrink-0">
+                            <div>
+                                <div class="flex items-center justify-between gap-4 text-xs mb-1">
+                                    <span class="text-zinc-400 font-medium">Đã chọn:</span>
+                                    <span id="selection-counter-text" class="font-bold text-amber-400 text-sm">0 ảnh</span>
+                                </div>
+                                <div class="w-36 sm:w-44 h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                    <div id="selection-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                                <p id="over-limit-warning" class="hidden text-[10px] text-amber-400 mt-1 font-medium">Vượt gói chụp (vẫn có thể chọn thêm)</p>
+                            </div>
+                            <button onclick="openFinishSelectionModal()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-rose-500/20 transition flex items-center gap-1.5">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                <span>Hoàn tất</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter & Search Toolbar -->
+                    <div class="mt-4 pt-3 border-t border-zinc-800/70 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <!-- Filter Pills -->
+                        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                            <button onclick="setGalleryFilter('all')" id="filter-btn-all" class="filter-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-zinc-950 transition">
+                                Tất cả (<span id="count-all">0</span>)
+                            </button>
+                            <button onclick="setGalleryFilter('selected')" id="filter-btn-selected" class="filter-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition flex items-center gap-1.5">
+                                <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500 fill-rose-500"></i>
+                                <span>Đã chọn (<span id="count-selected">0</span>)</span>
+                            </button>
+                            <button onclick="setGalleryFilter('unselected')" id="filter-btn-unselected" class="filter-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition">
+                                Chưa chọn (<span id="count-unselected">0</span>)
+                            </button>
+                        </div>
+
+                        <!-- Search & Clear -->
+                        <div class="flex items-center gap-2">
+                            <div class="relative flex-1 sm:w-60">
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5"></i>
+                                <input type="text" id="gallery-search-input" oninput="renderGalleryGrid()" placeholder="Tìm tên file (VD: IMG_01)..." 
+                                    class="w-full bg-studio-900 border border-zinc-800 focus:border-zinc-600 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 outline-none">
+                            </div>
+                            <button onclick="clearAllSelections()" title="Bỏ chọn tất cả" class="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-rose-400 border border-zinc-800 transition">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Loading / Error / Grid Area -->
+            <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+                <!-- Loading Spinner -->
+                <div id="gallery-loading" class="hidden py-24 text-center">
+                    <div class="w-10 h-10 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
+                    <p class="text-sm text-zinc-300 font-medium">Đang tải danh sách ảnh từ Google Drive...</p>
+                    <p class="text-xs text-zinc-500 mt-1">Ảnh được tải trực tiếp từ máy chủ Google với chất lượng cao</p>
+                </div>
+
+                <!-- Error Box -->
+                <div id="gallery-error" class="hidden max-w-lg mx-auto my-12 bg-rose-950/30 border border-rose-500/30 rounded-2xl p-6 text-center">
+                    <i data-lucide="alert-triangle" class="w-10 h-10 text-rose-400 mx-auto mb-3"></i>
+                    <h3 class="text-base font-bold text-rose-200">Không thể tải thư mục ảnh</h3>
+                    <p id="gallery-error-msg" class="text-xs text-rose-300/80 mt-1.5 leading-relaxed"></p>
+                    <button onclick="switchTab('setup')" class="mt-4 px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold">
+                        Quay lại kiểm tra cài đặt
+                    </button>
+                </div>
+
+                <!-- Photo Grid -->
+                <div id="gallery-grid" class="photo-grid"></div>
+
+                <!-- Empty Filter Result -->
+                <div id="gallery-empty-filter" class="hidden py-20 text-center">
+                    <p class="text-zinc-400 text-sm">Không tìm thấy bức ảnh nào phù hợp với bộ lọc hiện tại.</p>
+                </div>
+            </div>
+
+            <!-- Floating Bottom Action Button (Mobile & Desktop) -->
+            <div class="fixed bottom-6 right-6 z-30">
+                <button onclick="openFinishSelectionModal()" class="group flex items-center gap-3 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 text-white font-bold pl-4 pr-5 py-3.5 rounded-full shadow-2xl shadow-rose-600/40 transition-all hover:scale-105">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+                    </span>
+                    <span class="text-sm">Hoàn tất & Gửi danh sách (<span id="floating-count">0</span>)</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: DESKTOP FILE FILTER & COPY TOOL (FILE SYSTEM ACCESS API)       -->
+    <!-- ===================================================================== -->
+    <main id="view-desktop" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+        <div class="mb-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold mb-3">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                <span>Xử lý trực tiếp trên ổ cứng — Không tải ảnh lên mạng</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Công cụ Lọc & Chép ảnh gốc (RAW / JPG)</h1>
+            <p class="text-zinc-400 text-sm sm:text-base mt-1">Dán danh sách tên ảnh khách gửi từ Zalo/Messenger, công cụ sẽ tự động tìm và chép toàn bộ file tương ứng sang thư mục riêng trên máy tính của bạn.</p>
+        </div>
+
+        <!-- Browser Compatibility Warning -->
+        <div id="fs-api-warning" class="hidden mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+            <div class="text-xs text-amber-200">
+                <p class="font-bold text-sm text-amber-300">Trình duyệt chưa hỗ trợ truy cập thư mục trực tiếp</p>
+                <p class="mt-1">Tính năng đọc/chép file trực tiếp trên ổ cứng yêu cầu trình duyệt <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong> hoặc <strong>Brave</strong> trên máy tính (Windows / macOS).</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Step 1: Paste Client Photo List -->
+            <div class="lg:col-span-6 bg-studio-900 border border-zinc-800 rounded-2xl p-6 shadow-xl flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-semibold text-white flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs flex items-center justify-center font-bold">1</span>
+                        Dán danh sách tên ảnh khách chọn
+                    </h2>
+                    <button onclick="importFromCurrentGallery()" class="text-xs text-amber-400 hover:text-amber-300 underline">
+                        Lấy từ Tab Khách
+                    </button>
+                </div>
+                <p class="text-xs text-zinc-400 mb-3">Hỗ trợ mọi định dạng: mỗi tên 1 dòng, cách nhau bởi dấu phẩy, dấu chấm phẩy hoặc khoảng trắng. Có hoặc không có đuôi file đều được.</p>
+                
+                <textarea id="desktop-filenames-input" oninput="parseDesktopFilenames()" rows="9" placeholder="Ví dụ:&#10;IMG_1024.jpg&#10;IMG_1028.jpg, IMG_1035&#10;DSC04912.ARW&#10;_MG_8821" 
+                    class="w-full flex-1 bg-studio-950 border border-zinc-700/90 focus:border-emerald-500 rounded-xl p-4 text-sm text-zinc-200 font-mono placeholder-zinc-600 outline-none transition resize-none"></textarea>
+
+                <div class="mt-3 flex items-center justify-between text-xs">
+                    <span class="text-zinc-400">Đã nhận diện: <strong id="parsed-count-badge" class="text-emerald-400 text-sm">0</strong> mã ảnh</span>
+                    <button onclick="document.getElementById('desktop-filenames-input').value=''; parseDesktopFilenames();" class="text-zinc-500 hover:text-zinc-300">Xóa trắng</button>
+                </div>
+            </div>
+
+            <!-- Step 2 & 3: Folder Selection & Execution -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="bg-studio-900 border border-zinc-800 rounded-2xl p-6 shadow-xl space-y-5">
+                    <h2 class="text-base font-semibold text-white flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs flex items-center justify-center font-bold">2</span>
+                        Chọn thư mục trên máy tính
+                    </h2>
+
+                    <!-- Match Mode Toggle -->
+                    <div class="p-3.5 rounded-xl bg-studio-950 border border-zinc-800 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-sm font-medium text-white block">Khớp theo tên gốc & Gom file RAW</span>
+                            <span class="text-xs text-zinc-400">Khách chọn <code class="text-amber-400">IMG_01.jpg</code> &rarr; tự động chép cả <code class="text-emerald-400">IMG_01.CR3 / .ARW / .NEF / .RAF</code></span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="desktop-ignore-ext" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-zinc-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+
+                    <!-- Recursive Scan Toggle -->
+                    <div class="px-3.5 py-2.5 rounded-xl bg-studio-950/60 border border-zinc-800/80 flex items-center justify-between gap-3">
+                        <span class="text-xs text-zinc-300">Quét cả các thư mục con bên trong thư mục nguồn</span>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="desktop-recursive-scan" checked class="sr-only peer">
+                            <div class="w-9 h-5 bg-zinc-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+
+                    <!-- Source Folder Picker -->
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-400 mb-1.5">Thư mục nguồn (Chứa toàn bộ ảnh gốc / RAW):</label>
+                        <button onclick="pickSourceDirectory()" class="w-full py-3 px-4 rounded-xl bg-studio-950 hover:bg-zinc-800/80 border border-dashed border-zinc-600 hover:border-emerald-400 text-left flex items-center justify-between transition group">
+                            <div class="flex items-center gap-3 overflow-hidden">
+                                <i data-lucide="folder-search" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span id="source-folder-label" class="text-sm text-zinc-300 truncate">Bấm để chọn thư mục chứa ảnh gốc...</span>
+                            </div>
+                            <span class="text-xs font-semibold text-emerald-400 shrink-0 ml-2 group-hover:underline">Chọn thư mục</span>
+                        </button>
+                    </div>
+
+                    <!-- Destination Folder Option -->
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-400 mb-1.5">Thư mục đích (Nơi lưu ảnh đã lọc):</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer">
+                                <input type="radio" name="dest-mode" value="subfolder" checked onchange="toggleCustomDest(false)" class="accent-emerald-500">
+                                <span>Tự động tạo thư mục con <code class="px-1.5 py-0.5 rounded bg-zinc-800 text-emerald-300">Anh_Khach_Chon</code> bên trong thư mục nguồn</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer">
+                                <input type="radio" name="dest-mode" value="custom" onchange="toggleCustomDest(true)" class="accent-emerald-500">
+                                <span>Chọn một thư mục đích khác trên máy tính</span>
+                            </label>
+                        </div>
+
+                        <button id="btn-pick-dest" onclick="pickDestDirectory()" class="hidden mt-2.5 w-full py-2.5 px-4 rounded-xl bg-studio-950 hover:bg-zinc-800/80 border border-dashed border-zinc-600 text-left flex items-center justify-between transition">
+                            <div class="flex items-center gap-2.5 overflow-hidden">
+                                <i data-lucide="folder-output" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span id="dest-folder-label" class="text-xs text-zinc-300 truncate">Bấm để chọn thư mục đích...</span>
+                            </div>
+                            <span class="text-xs font-semibold text-amber-400 shrink-0">Chọn</span>
+                        </button>
+                    </div>
+
+                    <!-- Execute Button -->
+                    <button onclick="startFilterAndCopy()" id="btn-run-copy" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i data-lucide="play" class="w-4 h-4 fill-zinc-950"></i>
+                        <span>Quét & Chép ảnh ngay</span>
+                    </button>
+                </div>
+
+                <!-- Real-time Progress & Report Card -->
+                <div id="desktop-report-card" class="hidden bg-studio-900 border border-zinc-800 rounded-2xl p-6 shadow-xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+                            <span id="copy-status-title">Đang xử lý...</span>
+                        </h3>
+                        <span id="copy-percent-text" class="text-xs font-mono font-bold text-emerald-400">0%</span>
+                    </div>
+
+                    <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
+                        <div id="copy-progress-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%"></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                        <div class="bg-studio-950 p-2.5 rounded-xl border border-zinc-800">
+                            <span class="block text-lg font-bold text-emerald-400" id="stat-copied">0</span>
+                            <span class="text-[11px] text-zinc-400">Đã chép</span>
+                        </div>
+                        <div class="bg-studio-950 p-2.5 rounded-xl border border-zinc-800">
+                            <span class="block text-lg font-bold text-rose-400" id="stat-missing">0</span>
+                            <span class="text-[11px] text-zinc-400">Không thấy</span>
+                        </div>
+                        <div class="bg-studio-950 p-2.5 rounded-xl border border-zinc-800">
+                            <span class="block text-lg font-bold text-amber-400" id="stat-size">0 MB</span>
+                            <span class="text-[11px] text-zinc-400">Dung lượng</span>
+                        </div>
+                    </div>
+
+                    <!-- Missing files list if any -->
+                    <div id="missing-files-box" class="hidden">
+                        <p class="text-xs font-semibold text-rose-400 mb-1">Các mã ảnh không tìm thấy trong thư mục nguồn:</p>
+                        <div id="missing-files-list" class="max-h-24 overflow-y-auto bg-studio-950 border border-rose-500/20 rounded-lg p-2 text-xs font-mono text-rose-300"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- LIGHTBOX MODAL (FULLSCREEN PHOTO PREVIEW)                             -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col select-none">
+        <!-- Lightbox Top Bar -->
+        <div class="h-16 px-4 sm:px-6 flex items-center justify-between border-b border-zinc-800/80 bg-zinc-950/60">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <span id="lb-counter" class="text-xs font-mono text-zinc-400 bg-zinc-900 px-2.5 py-1 rounded-md border border-zinc-800">1 / 12</span>
+                <span id="lb-filename" class="text-sm font-medium text-white truncate">IMG_0001.JPG</span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleZoomLightbox()" id="lb-zoom-btn" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition" title="Phóng to / Thu nhỏ">
+                    <i data-lucide="zoom-in" class="w-5 h-5"></i>
+                </button>
+                <button onclick="downloadCurrentLightboxPhoto()" id="lb-download-btn" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition" title="Tải ảnh này">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                </button>
+                <button onclick="toggleSelectCurrentLightboxPhoto()" id="lb-select-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs sm:text-sm font-bold border border-zinc-700 transition">
+                    <i data-lucide="heart" id="lb-heart-icon" class="w-4 h-4"></i>
+                    <span id="lb-select-text">Chọn ảnh</span>
+                </button>
+                <button onclick="closeLightbox()" class="p-2 rounded-xl bg-zinc-900 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 border border-zinc-800 transition ml-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Lightbox Image Viewport -->
+        <div class="flex-1 relative flex items-center justify-center overflow-hidden p-4" id="lb-viewport">
+            <button onclick="prevLightboxPhoto()" class="absolute left-3 sm:left-6 z-10 p-3 rounded-full bg-zinc-900/80 hover:bg-zinc-800 text-white border border-zinc-700/80 backdrop-blur transition">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+
+            <img id="lb-image" src="" alt="Preview" onclick="toggleZoomLightbox()"
+                class="max-h-full max-w-full object-contain transition-transform duration-300 cursor-zoom-in rounded-lg shadow-2xl">
+
+            <button onclick="nextLightboxPhoto()" class="absolute right-3 sm:right-6 z-10 p-3 rounded-full bg-zinc-900/80 hover:bg-zinc-800 text-white border border-zinc-700/80 backdrop-blur transition">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: FINISH & EXPORT CLIENT SELECTION                               -->
+    <!-- ===================================================================== -->
+    <div id="modal-finish-selection" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-studio-900 border border-zinc-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
+                        <i data-lucide="heart" class="w-5 h-5 fill-rose-500"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Danh sách ảnh đã chọn</h3>
+                        <p class="text-xs text-zinc-400">Tổng cộng: <strong id="export-total-count" class="text-amber-400">0</strong> bức ảnh</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-finish-selection')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Export Format Controls -->
+            <div class="mt-4 grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">Định dạng tên file:</label>
+                    <select id="export-ext-mode" onchange="updateExportTextarea()" class="w-full bg-studio-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                        <option value="with-ext">Tên đầy đủ (VD: IMG_01.jpg)</option>
+                        <option value="no-ext">Chỉ tên gốc (VD: IMG_01)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">Kiểu ngăn cách:</label>
+                    <select id="export-sep-mode" onchange="updateExportTextarea()" class="w-full bg-studio-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                        <option value="newline">Mỗi ảnh một dòng</option>
+                        <option value="comma">Ngăn cách dấu phẩy (, )</option>
+                        <option value="lightroom">Tìm kiếm Lightroom / Finder</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Generated Textarea -->
+            <div class="mt-3">
+                <textarea id="export-result-textarea" readonly rows="7" 
+                    class="w-full bg-studio-950 border border-zinc-800 rounded-xl p-3.5 text-xs font-mono text-zinc-200 outline-none resize-none"></textarea>
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+                <button onclick="copyExportList()" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition cursor-pointer">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>Copy danh sách gửi Studio</span>
+                </button>
+                <button onclick="downloadExportTxt()" class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold flex items-center justify-center gap-1.5 border border-zinc-700 transition">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Tải file .TXT</span>
+                </button>
+            </div>
+            <p class="text-[11px] text-zinc-500 text-center mt-3">Sau khi bấm Copy, bạn chỉ cần dán (Paste) trực tiếp vào tin nhắn Zalo hoặc Messenger cho nhiếp ảnh gia.</p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: GOOGLE DRIVE API KEY GUIDE                                     -->
+    <!-- ===================================================================== -->
+    <div id="modal-apikey-guide" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-studio-900 border border-zinc-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-800">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="key" class="w-4 h-4 text-amber-400"></i>
+                    <span>Hướng dẫn lấy Google Drive API Key (Miễn phí)</span>
+                </h3>
+                <button onclick="closeModal('modal-apikey-guide')" class="text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <ol class="mt-4 space-y-3 text-xs text-zinc-300 list-decimal list-inside leading-relaxed">
+                <li>Truy cập <a href="https://console.cloud.google.com/" target="_blank" class="text-amber-400 underline">Google Cloud Console</a> và đăng nhập bằng tài khoản Google của bạn.</li>
+                <li>Tạo một Project mới (VD: <code class="bg-zinc-800 px-1.5 py-0.5 rounded">StudioSelect</code>).</li>
+                <li>Vào menu <strong>APIs & Services &rarr; Library</strong>, tìm từ khóa <strong>"Google Drive API"</strong> và bấm <strong>Enable (Bật)</strong>.</li>
+                <li>Vào mục <strong>Credentials &rarr; Create Credentials &rarr; API Key</strong>.</li>
+                <li>Copy đoạn mã bắt đầu bằng <code class="text-emerald-400">AIzaSy...</code> và dán vào ô thiết lập. (Bạn chỉ cần làm việc này 1 lần duy nhất!).</li>
+            </ol>
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeModal('modal-apikey-guide')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs">Đã hiểu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: NETLIFY DEPLOYMENT GUIDE                                       -->
+    <!-- ===================================================================== -->
+    <div id="modal-netlify" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-studio-900 border border-zinc-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-800">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="cloud-upload" class="w-5 h-5 text-teal-400"></i>
+                    <span>Đưa ứng dụng lên Netlify miễn phí 100%</span>
+                </h3>
+                <button onclick="closeModal('modal-netlify')" class="text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="mt-4 space-y-3 text-xs text-zinc-300 leading-relaxed">
+                <p>Ứng dụng này được thiết kế dưới dạng <strong>Single-Page Static App</strong> độc lập, không cần máy chủ backend hay cơ sở dữ liệu:</p>
+                <div class="bg-studio-950 border border-zinc-800 rounded-xl p-4 space-y-2.5">
+                    <p><strong class="text-teal-400">Bước 1:</strong> Lưu file này về máy tính với tên <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-white">index.html</code> (đặt trong 1 thư mục trống, VD: <code class="bg-zinc-800 px-1.5 py-0.5 rounded">studio-select</code>).</p>
+                    <p><strong class="text-teal-400">Bước 2:</strong> Truy cập <a href="https://app.netlify.com/drop" target="_blank" class="text-amber-400 underline font-semibold">app.netlify.com/drop</a>.</p>
+                    <p><strong class="text-teal-400">Bước 3:</strong> Kéo thả thư mục chứa file <code class="text-white">index.html</code> vào khung trình duyệt.</p>
+                    <p><strong class="text-teal-400">Bước 4:</strong> Netlify sẽ cấp ngay cho bạn một tên miền miễn phí dạng <code class="text-emerald-400">https://ten-studio.netlify.app</code> (có sẵn HTTPS bảo mật) để sử dụng vĩnh viễn!</p>
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeModal('modal-netlify')" class="px-5 py-2 rounded-xl bg-teal-500 text-zinc-950 font-bold text-xs">Tuyệt vời!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- GLOBAL STATE ---
+        const APP_STATE = {
+            activeTab: 'setup',
+            isClientSharedMode: false,
+            config: {
+                folderId: '',
+                apiKey: '',
+                title: 'Album Ảnh Cưới Minh & Lan',
+                maxSelect: 0, // 0 = unlimited
+                allowDownload: true,
+                password: '',
+                message: 'Chào bạn, hãy thả tim vào những bức ảnh ưng ý nhất nhé!',
+                isDemo: false
+            },
+            cachedScannedPhotos: [], // Pre-scanned photos from Tab 1
+            photos: [],              // Array of { id, name, baseName, ext, thumbUrl, fullUrl, downloadUrl }
+            selectedIds: new Set(),
+            filterMode: 'all',       // 'all' | 'selected' | 'unselected'
+            lightboxIndex: 0,
+            lightboxZoomed: false,
+            desktop: {
+                parsedTargets: [],   // Array of normalized strings
+                sourceDirHandle: null,
+                destDirHandle: null
+            }
+        };
+
+        let autoScanTimer = null;
+
+        // --- DEMO PHOTOS DATASET (12 HIGH-RES WEDDING / PORTRAIT SAMPLES) ---
+        const DEMO_PHOTOS = [
+            { id: 'demo_01', name: 'IMG_1001_PreWedding.jpg', thumbUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_02', name: 'IMG_1002_PreWedding.jpg', thumbUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_03', name: 'IMG_1005_Sunset.jpg', thumbUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_04', name: 'IMG_1009_Portrait.jpg', thumbUrl: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_05', name: 'IMG_1014_Ceremony.jpg', thumbUrl: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_06', name: 'IMG_1018_Bride.jpg', thumbUrl: 'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_07', name: 'IMG_1022_CoupleWalk.jpg', thumbUrl: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_08', name: 'IMG_1027_RingsDetail.jpg', thumbUrl: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_09', name: 'IMG_1031_Bouquet.jpg', thumbUrl: 'https://images.unsplash.com/photo-1525258946800-98cfd641d0de?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1525258946800-98cfd641d0de?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_10', name: 'IMG_1036_FirstDance.jpg', thumbUrl: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_11', name: 'IMG_1040_Garden.jpg', thumbUrl: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1600&q=90' },
+            { id: 'demo_12', name: 'IMG_1045_Finale.jpg', thumbUrl: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=90' }
+        ];
+
+        // --- INITIALIZATION ON WINDOW LOAD ---
+        window.onload = function () {
+            lucide.createIcons();
+
+            // Restore saved optional API Key if any
+            const savedKey = localStorage.getItem('studioselect_gdrive_apikey');
+            if (savedKey) {
+                document.getElementById('input-api-key').value = savedKey;
+            }
+
+            // Check File System Access API support for Desktop tab
+            if (!('showDirectoryPicker' in window)) {
+                document.getElementById('fs-api-warning').classList.remove('hidden');
+            }
+
+            // Keyboard navigation for Lightbox
+            document.addEventListener('keydown', (e) => {
+                const lbModal = document.getElementById('lightbox-modal');
+                if (lbModal.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') nextLightboxPhoto();
+                if (e.key === 'ArrowLeft') prevLightboxPhoto();
+                if (e.key === ' ') {
+                    e.preventDefault();
+                    toggleSelectCurrentLightboxPhoto();
+                }
+            });
+
+            // Check URL hash for shared client album link (#album=...)
+            handleUrlHashRouting();
+            window.addEventListener('hashchange', handleUrlHashRouting);
+        };
+
+        function handleUrlHashRouting() {
+            const hash = window.location.hash || '';
+            if (hash.startsWith('#album=')) {
+                const encoded = hash.slice(7);
+                const payload = decodePayload(encoded);
+                if (payload && payload.f) {
+                    APP_STATE.isClientSharedMode = true;
+                    APP_STATE.config = {
+                        folderId: payload.f,
+                        apiKey: payload.k || '',
+                        title: payload.t || 'Album Ảnh Chọn Lọc',
+                        maxSelect: parseInt(payload.m) || 0,
+                        allowDownload: payload.d === 1,
+                        password: payload.p || '',
+                        message: payload.msg || '',
+                        isDemo: payload.demo === 1
+                    };
+
+                    // Hide photographer admin tabs when opened via shared client link
+                    document.getElementById('nav-tabs').classList.add('hidden');
+                    switchTab('client', true);
+                    return;
+                }
+            }
+        }
+
+        // --- NAVIGATION & URL ENCODING HELPERS ---
+        function switchTab(tabName, isSharedLink = false) {
+            APP_STATE.activeTab = tabName;
+
+            ['setup', 'client', 'desktop'].forEach(t => {
+                const viewEl = document.getElementById(`view-${t}`);
+                const btnEl = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    viewEl.classList.remove('hidden');
+                    if (btnEl) {
+                        btnEl.classList.add('bg-zinc-800', 'text-white', 'shadow-sm');
+                        btnEl.classList.remove('text-zinc-400', 'hover:text-zinc-200');
+                    }
+                } else {
+                    viewEl.classList.add('hidden');
+                    if (btnEl) {
+                        btnEl.classList.remove('bg-zinc-800', 'text-white', 'shadow-sm');
+                        btnEl.classList.add('text-zinc-400', 'hover:text-zinc-200');
+                    }
+                }
+            });
+
+            if (tabName === 'client') {
+                if (!APP_STATE.config.folderId && !APP_STATE.config.isDemo) {
+                    loadDemoSetup(true);
+                    return;
+                }
+                initClientGallery(isSharedLink);
+            }
+            lucide.createIcons();
+        }
+
+        function extractDriveFolderId(input) {
+            if (!input) return null;
+            const trimmed = input.trim();
+            if (/^[a-zA-Z0-9_-]{20,}$/.test(trimmed)) return trimmed;
+            const folderMatch = trimmed.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+            if (folderMatch) return folderMatch[1];
+            const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (idParamMatch) return idParamMatch[1];
+            return null;
+        }
+
+        function encodePayload(obj) {
+            const jsonStr = JSON.stringify(obj);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let binStr = '';
+            bytes.forEach(b => binStr += String.fromCharCode(b));
+            return btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodePayload(base64Url) {
+            try {
+                let b64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                const binStr = atob(b64);
+                const bytes = new Uint8Array(binStr.length);
+                for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+                const jsonStr = new TextDecoder().decode(bytes);
+                return JSON.parse(jsonStr);
+            } catch (e) {
+                console.error('Lỗi giải mã link album:', e);
+                return null;
+            }
+        }
+
+        function copyShareUrl() {
+            const input = document.getElementById('generated-url-input');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast('Đã copy đường link chọn ảnh! Bạn có thể gửi ngay qua Zalo/Messenger.', 'success');
+        }
+
+        function downloadQRCode() {
+            const qrImg = document.querySelector('#qrcode img');
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            let dataUrl = '';
+
+            if (qrCanvas) {
+                dataUrl = qrCanvas.toDataURL('image/png');
+            } else if (qrImg && qrImg.src) {
+                dataUrl = qrImg.src;
+            }
+
+            if (!dataUrl) {
+                showToast('Không thể xuất ảnh QR, vui lòng thử lại.', 'error');
+                return;
+            }
+
+            const a = document.createElement('a');
+            const safeTitle = (APP_STATE.config.title || 'QR_Album').replace(/[^a-zA-Z0-9-_]/g, '_');
+            a.href = dataUrl;
+            a.download = `QR_${safeTitle}.png`;
+            a.click();
+            showToast('Đã tải xuống ảnh mã QR!', 'success');
+        }
+
+        function previewClientGallery() {
+            switchTab('client', false);
+        }
+
+        // --- TAB 1: PHOTOGRAPHER SETUP ACTIONS ---
+        function toggleApiKeyVisibility() {
+            const input = document.getElementById('input-api-key');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function toggleAdvancedSettings() {
+            const panel = document.getElementById('advanced-settings-panel');
+            const chevron = document.getElementById('advanced-chevron');
+            panel.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        function debouncedAutoScanDrive() {
+            clearTimeout(autoScanTimer);
+            const rawUrl = document.getElementById('input-drive-url').value.trim();
+            const folderId = extractDriveFolderId(rawUrl);
+            if (!folderId || rawUrl.includes('DEMO_ALBUM')) return;
+            autoScanTimer = setTimeout(() => {
+                scanDriveFolderPreview(true);
+            }, 650);
+        }
+
+        async function scanDriveFolderPreview(silent = false) {
+            const rawUrl = document.getElementById('input-drive-url').value.trim();
+            const apiKey = document.getElementById('input-api-key').value.trim();
+            const statusBox = document.getElementById('drive-scan-status');
+            const statusIcon = document.getElementById('drive-scan-icon');
+            const statusTitle = document.getElementById('drive-scan-title');
+            const statusSub = document.getElementById('drive-scan-sub');
+            const statusBadge = document.getElementById('drive-scan-badge');
+
+            if (rawUrl.includes('DEMO_ALBUM')) {
+                statusBox.classList.remove('hidden');
+                statusIcon.className = 'w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0';
+                statusIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i>';
+                statusTitle.textContent = 'Sẵn sàng dữ liệu Demo mẫu';
+                statusSub.textContent = '12 ảnh cưới chất lượng cao';
+                statusBadge.textContent = '12 ảnh';
+                statusBadge.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            const folderId = extractDriveFolderId(rawUrl);
+            if (!folderId) {
+                if (!silent) showToast('Vui lòng dán đường link thư mục Google Drive hợp lệ!', 'error');
+                return;
+            }
+
+            statusBox.classList.remove('hidden');
+            statusBadge.classList.add('hidden');
+            statusIcon.className = 'w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0';
+            statusIcon.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>';
+            statusTitle.textContent = 'Đang kết nối & quét ảnh trong thư mục Drive...';
+            statusSub.textContent = `Folder ID: ${folderId}`;
+            lucide.createIcons();
+
+            try {
+                const photos = await fetchDriveImagesKeylessOrFallback(folderId, apiKey);
+                APP_STATE.cachedScannedPhotos = photos;
+                APP_STATE.config.folderId = folderId;
+
+                statusIcon.className = 'w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0';
+                statusIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i>';
+                statusTitle.textContent = 'Kết nối Google Drive thành công!';
+                statusSub.textContent = 'Thư mục đã mở quyền công khai, sẵn sàng gửi khách';
+                statusBadge.textContent = `${photos.length} ảnh`;
+                statusBadge.classList.remove('hidden');
+                lucide.createIcons();
+
+                if (!silent) showToast(`Đã tìm thấy ${photos.length} bức ảnh trong thư mục Drive!`, 'success');
+            } catch (err) {
+                APP_STATE.cachedScannedPhotos = [];
+                statusIcon.className = 'w-8 h-8 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0';
+                statusIcon.innerHTML = '<i data-lucide="alert-triangle" class="w-4 h-4"></i>';
+                statusTitle.textContent = 'Không đọc được danh sách ảnh';
+                statusSub.textContent = err.message;
+                lucide.createIcons();
+                if (!silent) showToast(err.message, 'error');
+            }
+        }
+
+        function loadDemoSetup(autoSwitchToClient = false) {
+            document.getElementById('input-drive-url').value = 'https://drive.google.com/drive/folders/DEMO_ALBUM_2026_STUDIO';
+            document.getElementById('input-album-title').value = 'Album Pre-Wedding Minh & Lan (Demo)';
+            document.getElementById('input-max-select').value = '6';
+            document.getElementById('input-password').value = '';
+            document.getElementById('input-message').value = 'Chào Minh & Lan! Studio gửi hai bạn bộ ảnh gốc. Hãy thả tim chọn 6 tấm ưng ý nhất để làm ảnh cổng & in album nhé!';
+            document.getElementById('input-allow-download').checked = true;
+
+            scanDriveFolderPreview(true);
+            generateClientLink(true);
+            showToast('Đã kích hoạt dữ liệu mẫu 12 ảnh cưới chất lượng cao!', 'success');
+
+            if (autoSwitchToClient) {
+                previewClientGallery();
+            }
+        }
+
+        function generateClientLink(isDemo = false) {
+            const rawUrl = document.getElementById('input-drive-url').value.trim();
+            const apiKey = document.getElementById('input-api-key').value.trim();
+            const title = document.getElementById('input-album-title').value.trim() || 'Album Ảnh Chọn Lọc';
+            const maxSelect = parseInt(document.getElementById('input-max-select').value) || 0;
+            const password = document.getElementById('input-password').value.trim();
+            const message = document.getElementById('input-message').value.trim();
+            const allowDownload = document.getElementById('input-allow-download').checked;
+
+            const demoMode = isDemo || rawUrl.includes('DEMO_ALBUM');
+            let folderId = 'DEMO_ALBUM';
+
+            if (!demoMode) {
+                folderId = extractDriveFolderId(rawUrl);
+                if (!folderId) {
+                    showToast('Vui lòng nhập Link thư mục Google Drive hợp lệ!', 'error');
+                    return;
+                }
+                if (apiKey) {
+                    localStorage.setItem('studioselect_gdrive_apikey', apiKey);
+                }
+            }
+
+            // Compact payload keys to keep URL short & clean
+            const payload = {
+                f: folderId,
+                k: demoMode ? '' : apiKey,
+                t: title,
+                m: maxSelect,
+                d: allowDownload ? 1 : 0,
+                p: password,
+                msg: message,
+                demo: demoMode ? 1 : 0
+            };
+
+            const encoded = encodePayload(payload);
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            const shareUrl = `${baseUrl}#album=${encoded}`;
+
+            // Update UI
+            document.getElementById('share-empty-state').classList.add('hidden');
+            document.getElementById('share-generated-state').classList.remove('hidden');
+            document.getElementById('generated-url-input').value = shareUrl;
+            document.getElementById('qr-caption').textContent = title;
+
+            // Render QR Code
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+            new QRCode(qrContainer, {
+                text: shareUrl,
+                width: 180,
+                height: 180,
+                colorDark: '#09090b',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+
+            // Store config into current state for immediate preview
+            APP_STATE.config = {
+                folderId,
+                apiKey,
+                title,
+                maxSelect,
+                allowDownload,
+                password,
+                message,
+                isDemo: demoMode
+            };
+
+            if (!isDemo) {
+                showToast('Đã tạo Link & Mã QR thành công!', 'success');
+                if (APP_STATE.cachedScannedPhotos.length === 0) {
+                    scanDriveFolderPreview(true);
+                }
+            }
+        }
+
+        // --- TAB 2: CLIENT GALLERY LOGIC ---
+        function initClientGallery(enforcePassword = true) {
+            const cfg = APP_STATE.config;
+            document.getElementById('client-album-name').textContent = cfg.title;
+            document.getElementById('client-album-message').textContent = cfg.message || 'Hãy thả tim vào những bức ảnh bạn yêu thích nhất nhé!';
+            
+            const demoBadge = document.getElementById('client-demo-badge');
+            if (cfg.isDemo) demoBadge.classList.remove('hidden');
+            else demoBadge.classList.add('hidden');
+
+            // Restore previously selected photo IDs from localStorage for this folder
+            const storageKey = `studioselect_picks_${cfg.folderId}`;
+            try {
+                const savedPicks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                APP_STATE.selectedIds = new Set(savedPicks);
+            } catch {
+                APP_STATE.selectedIds = new Set();
+            }
+
+            // Password check
+            if (enforcePassword && cfg.password) {
+                document.getElementById('gate-album-title').textContent = cfg.title;
+                document.getElementById('client-password-gate').classList.remove('hidden');
+                document.getElementById('client-gallery-main').classList.add('hidden');
+            } else {
+                document.getElementById('client-password-gate').classList.add('hidden');
+                document.getElementById('client-gallery-main').classList.remove('hidden');
+                fetchPhotosForGallery();
+            }
+        }
+
+        function verifyAlbumPassword() {
+            const entered = document.getElementById('gate-password-input').value.trim();
+            if (entered === APP_STATE.config.password) {
+                document.getElementById('client-password-gate').classList.add('hidden');
+                document.getElementById('client-gallery-main').classList.remove('hidden');
+                fetchPhotosForGallery();
+            } else {
+                showToast('Mật khẩu chưa chính xác, vui lòng thử lại!', 'error');
+            }
+        }
+
+        function parseFileParts(filename) {
+            const lastDot = filename.lastIndexOf('.');
+            if (lastDot === -1) return { baseName: filename, ext: '' };
+            return {
+                baseName: filename.substring(0, lastDot),
+                ext: filename.substring(lastDot)
+            };
+        }
+
+        // --- KEYLESS GOOGLE DRIVE FETCHER (EMBEDDED FOLDER VIEW + MULTI-PROXY FALLBACK) ---
+        function parseEmbeddedDriveHtml(htmlText) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlText, 'text/html');
+            const entries = doc.querySelectorAll('[id^="entry-"]');
+            const imageExts = /\.(jpe?g|png|webp|gif|heic|heif|bmp|tiff?)$/i;
+            const results = [];
+
+            entries.forEach(entry => {
+                const rawId = entry.getAttribute('id') || '';
+                const fileId = rawId.replace(/^entry-/, '').trim();
+                const titleEl = entry.querySelector('.flip-entry-title') || entry.querySelector('a');
+                const fileName = titleEl ? titleEl.textContent.trim() : '';
+
+                // Only include image files (skip subfolders or non-image docs unless clearly image)
+                if (fileId && fileName && imageExts.test(fileName)) {
+                    const parts = parseFileParts(fileName);
+                    results.push({
+                        id: fileId,
+                        name: fileName,
+                        baseName: parts.baseName,
+                        ext: parts.ext,
+                        thumbUrl: `https://lh3.googleusercontent.com/d/${fileId}=w800`,
+                        fullUrl: `https://lh3.googleusercontent.com/d/${fileId}=w1800`,
+                        downloadUrl: `https://drive.google.com/uc?export=download&id=${fileId}`
+                    });
+                }
+            });
+
+            return results;
+        }
+
+        async function fetchDriveViaPublicEmbed(folderId) {
+            const targetUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}#grid`;
+            const encodedTarget = encodeURIComponent(targetUrl);
+
+            // Multi-proxy resilient chain for static hosting (Netlify)
+            const proxyEndpoints = [
+                {
+                    url: `https://api.allorigins.win/get?url=${encodedTarget}`,
+                    extract: async (res) => {
+                        const data = await res.json();
+                        return data.contents || '';
+                    }
+                },
+                {
+                    url: `https://corsproxy.io/?${encodedTarget}`,
+                    extract: async (res) => await res.text()
+                },
+                {
+                    url: `https://api.codetabs.com/v1/proxy?quest=${encodedTarget}`,
+                    extract: async (res) => await res.text()
+                }
+            ];
+
+            let lastError = null;
+            for (const proxy of proxyEndpoints) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 12000);
+                    const res = await fetch(proxy.url, { signal: controller.signal });
+                    clearTimeout(timeoutId);
+
+                    if (!res.ok) continue;
+                    const html = await proxy.extract(res);
+                    if (!html || html.length < 200) continue;
+
+                    // Detect private / login-required Google Drive page
+                    if (html.includes('ServiceLogin') || html.includes('accounts.google.com/v3/signin')) {
+                        throw new Error('PRIVATE_FOLDER');
+                    }
+
+                    const parsed = parseEmbeddedDriveHtml(html);
+                    if (parsed.length > 0) {
+                        return parsed;
+                    }
+                } catch (err) {
+                    if (err.message === 'PRIVATE_FOLDER') {
+                        throw new Error('Thư mục Google Drive đang ở chế độ Riêng tư. Vui lòng bật quyền "Bất kỳ ai có đường liên kết đều có thể xem".');
+                    }
+                    lastError = err;
+                }
+            }
+
+            throw lastError || new Error('Không tìm thấy file ảnh nào trong thư mục Drive hoặc thư mục chưa bật quyền công khai.');
+        }
+
+        async function fetchDriveViaApiKey(folderId, apiKey) {
+            let allFiles = [];
+            let pageToken = '';
+            const query = encodeURIComponent(`'${folderId}' in parents and mimeType contains 'image/' and trashed = false`);
+            const fields = encodeURIComponent('nextPageToken, files(id, name, thumbnailLink, webContentLink)');
+
+            do {
+                const url = `https://www.googleapis.com/drive/v3/files?q=${query}&fields=${fields}&orderBy=name&pageSize=1000&key=${apiKey}${pageToken ? `&pageToken=${pageToken}` : ''}`;
+                const res = await fetch(url);
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error?.message || 'Lỗi kết nối Google Drive API dự phòng.');
+                }
+
+                if (data.files) {
+                    allFiles = allFiles.concat(data.files);
+                }
+                pageToken = data.nextPageToken || '';
+            } while (pageToken);
+
+            return allFiles.map(file => {
+                const parts = parseFileParts(file.name);
+                return {
+                    id: file.id,
+                    name: file.name,
+                    baseName: parts.baseName,
+                    ext: parts.ext,
+                    thumbUrl: `https://lh3.googleusercontent.com/d/${file.id}=w800`,
+                    fullUrl: `https://lh3.googleusercontent.com/d/${file.id}=w1800`,
+                    downloadUrl: file.webContentLink || `https://drive.google.com/uc?export=download&id=${file.id}`
+                };
+            });
+        }
+
+        async function fetchDriveImagesKeylessOrFallback(folderId, optionalApiKey = '') {
+            // If optional backup API Key is provided, use it first (supports >500 files pagination)
+            if (optionalApiKey) {
+                try {
+                    const apiPhotos = await fetchDriveViaApiKey(folderId, optionalApiKey);
+                    if (apiPhotos.length > 0) return apiPhotos;
+                } catch (e) {
+                    console.warn('Backup API key failed, falling back to keyless mode:', e);
+                }
+            }
+            // Primary Keyless Mode
+            return await fetchDriveViaPublicEmbed(folderId);
+        }
+
+        async function fetchPhotosForGallery() {
+            const cfg = APP_STATE.config;
+            const grid = document.getElementById('gallery-grid');
+            const loading = document.getElementById('gallery-loading');
+            const errorBox = document.getElementById('gallery-error');
+
+            grid.innerHTML = '';
+            errorBox.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            // Demo Mode
+            if (cfg.isDemo) {
+                setTimeout(() => {
+                    APP_STATE.photos = DEMO_PHOTOS.map(item => {
+                        const parts = parseFileParts(item.name);
+                        return {
+                            ...item,
+                            baseName: parts.baseName,
+                            ext: parts.ext,
+                            downloadUrl: item.fullUrl
+                        };
+                    });
+                    loading.classList.add('hidden');
+                    updateSelectionCounters();
+                    renderGalleryGrid();
+                }, 300);
+                return;
+            }
+
+            // Use pre-scanned cache if matching folderId
+            if (APP_STATE.cachedScannedPhotos.length > 0 && APP_STATE.config.folderId === cfg.folderId) {
+                APP_STATE.photos = APP_STATE.cachedScannedPhotos;
+                loading.classList.add('hidden');
+                updateSelectionCounters();
+                renderGalleryGrid();
+                return;
+            }
+
+            // Keyless Google Drive Fetch (with optional API key fallback)
+            try {
+                const photos = await fetchDriveImagesKeylessOrFallback(cfg.folderId, cfg.apiKey);
+                if (!photos || photos.length === 0) {
+                    throw new Error('Thư mục Google Drive này trống hoặc chưa bật quyền "Bất kỳ ai có đường liên kết đều có thể xem".');
+                }
+
+                APP_STATE.photos = photos;
+                loading.classList.add('hidden');
+                updateSelectionCounters();
+                renderGalleryGrid();
+            } catch (err) {
+                loading.classList.add('hidden');
+                errorBox.classList.remove('hidden');
+                document.getElementById('gallery-error-msg').textContent = err.message;
+            }
+        }
+
+        function setGalleryFilter(mode) {
+            APP_STATE.filterMode = mode;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-zinc-950');
+                btn.classList.add('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+            });
+            const active = document.getElementById(`filter-btn-${mode}`);
+            active.classList.add('bg-white', 'text-zinc-950');
+            active.classList.remove('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
+            renderGalleryGrid();
+        }
+
+        function getFilteredPhotos() {
+            const search = document.getElementById('gallery-search-input').value.trim().toLowerCase();
+            return APP_STATE.photos.filter(photo => {
+                const isSel = APP_STATE.selectedIds.has(photo.id);
+                if (APP_STATE.filterMode === 'selected' && !isSel) return false;
+                if (APP_STATE.filterMode === 'unselected' && isSel) return false;
+                if (search && !photo.name.toLowerCase().includes(search)) return false;
+                return true;
+            });
+        }
+
+        function renderGalleryGrid() {
+            const grid = document.getElementById('gallery-grid');
+            const emptyBox = document.getElementById('gallery-empty-filter');
+            const filtered = getFilteredPhotos();
+
+            if (filtered.length === 0 && APP_STATE.photos.length > 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            const allowDownload = APP_STATE.config.allowDownload;
+
+            grid.innerHTML = filtered.map((photo) => {
+                const isSelected = APP_STATE.selectedIds.has(photo.id);
+                const realIndex = APP_STATE.photos.findIndex(p => p.id === photo.id);
+
+                return `
+                <div class="photo-card group relative bg-studio-900 rounded-2xl overflow-hidden border transition-all duration-200 ${isSelected ? 'border-rose-500 ring-2 ring-rose-500/40' : 'border-zinc-800/90 hover:border-zinc-700'}">
+                    <!-- Image Container -->
+                    <div class="aspect-[4/5] w-full overflow-hidden bg-zinc-950 relative cursor-pointer" onclick="openLightbox(${realIndex})">
+                        <img src="${photo.thumbUrl}" alt="${photo.name}" loading="lazy"
+                            onerror="this.src='https://placehold.co/600x750/18181b/71717a?text=${encodeURIComponent(photo.name)}'"
+                            class="w-full h-full object-cover">
+                        
+                        <!-- Subtle Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 opacity-60 group-hover:opacity-90 transition-opacity"></div>
+
+                        <!-- Top Right Heart Button -->
+                        <button onclick="event.stopPropagation(); togglePhotoSelect('${photo.id}', this)" 
+                            class="absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md transition-all shadow-lg ${isSelected ? 'bg-rose-500 text-white scale-105' : 'bg-black/45 hover:bg-black/70 text-white/90 border border-white/15'}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="${isSelected ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        </button>
+
+                        <!-- Selected Badge -->
+                        ${isSelected ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-rose-500/90 text-white text-[10px] font-bold uppercase tracking-wider shadow">Đã chọn</span>` : ''}
+
+                        <!-- Bottom Quick Actions on Hover -->
+                        <div class="absolute bottom-3 right-3 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                            ${allowDownload ? `
+                            <a href="${photo.downloadUrl}" target="_blank" download="${photo.name}" onclick="event.stopPropagation()" title="Tải ảnh này"
+                                class="w-8 h-8 rounded-lg bg-black/65 hover:bg-amber-500 text-white hover:text-zinc-950 flex items-center justify-center backdrop-blur transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                            </a>` : ''}
+                            <button onclick="event.stopPropagation(); openLightbox(${realIndex})" title="Phóng to"
+                                class="w-8 h-8 rounded-lg bg-black/65 hover:bg-white text-white hover:text-zinc-950 flex items-center justify-center backdrop-blur transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Footer Filename -->
+                    <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-studio-900">
+                        <span class="text-xs font-mono font-medium truncate ${isSelected ? 'text-rose-300' : 'text-zinc-300'}" title="${photo.name}">${photo.name}</span>
+                        <button onclick="togglePhotoSelect('${photo.id}')" class="text-[11px] font-semibold shrink-0 ${isSelected ? 'text-rose-400' : 'text-zinc-500 hover:text-zinc-300'}">
+                            ${isSelected ? 'Bỏ chọn' : 'Chọn'}
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function togglePhotoSelect(photoId, btnEl = null) {
+            const max = APP_STATE.config.maxSelect;
+            if (APP_STATE.selectedIds.has(photoId)) {
+                APP_STATE.selectedIds.delete(photoId);
+            } else {
+                APP_STATE.selectedIds.add(photoId);
+                if (max > 0 && APP_STATE.selectedIds.size === max + 1) {
+                    showToast(`Lưu ý: Bạn đã chọn vượt gói ${max} ảnh (vẫn có thể chọn thêm nếu muốn in/retouch thêm).`, 'info');
+                }
+            }
+
+            // Persist selection in localStorage
+            const storageKey = `studioselect_picks_${APP_STATE.config.folderId}`;
+            localStorage.setItem(storageKey, JSON.stringify([...APP_STATE.selectedIds]));
+
+            updateSelectionCounters();
+            renderGalleryGrid();
+            updateLightboxUI();
+        }
+
+        function clearAllSelections() {
+            if (APP_STATE.selectedIds.size === 0) return;
+            APP_STATE.selectedIds.clear();
+            const storageKey = `studioselect_picks_${APP_STATE.config.folderId}`;
+            localStorage.removeItem(storageKey);
+            updateSelectionCounters();
+            renderGalleryGrid();
+            showToast('Đã đặt lại toàn bộ lựa chọn.', 'info');
+        }
+
+        function updateSelectionCounters() {
+            const total = APP_STATE.photos.length;
+            const selected = APP_STATE.selectedIds.size;
+            const max = APP_STATE.config.maxSelect;
+
+            document.getElementById('count-all').textContent = total;
+            document.getElementById('count-selected').textContent = selected;
+            document.getElementById('count-unselected').textContent = Math.max(0, total - selected);
+            document.getElementById('floating-count').textContent = selected;
+
+            const counterText = document.getElementById('selection-counter-text');
+            const progressBar = document.getElementById('selection-progress-bar');
+            const overWarning = document.getElementById('over-limit-warning');
+
+            if (max > 0) {
+                counterText.textContent = `${selected} / ${max} ảnh`;
+                const pct = Math.min(100, Math.round((selected / max) * 100));
+                progressBar.style.width = `${pct}%`;
+                if (selected > max) {
+                    counterText.classList.remove('text-amber-400');
+                    counterText.classList.add('text-rose-400');
+                    overWarning.classList.remove('hidden');
+                } else {
+                    counterText.classList.add('text-amber-400');
+                    counterText.classList.remove('text-rose-400');
+                    overWarning.classList.add('hidden');
+                }
+            } else {
+                counterText.textContent = `${selected} / ${total} ảnh`;
+                const pct = total > 0 ? Math.round((selected / total) * 100) : 0;
+                progressBar.style.width = `${pct}%`;
+                overWarning.classList.add('hidden');
+            }
+        }
+
+        // --- LIGHTBOX PREVIEW LOGIC ---
+        function openLightbox(index) {
+            if (index < 0 || index >= APP_STATE.photos.length) return;
+            APP_STATE.lightboxIndex = index;
+            APP_STATE.lightboxZoomed = false;
+            updateLightboxUI();
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightboxUI() {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal.classList.contains('hidden')) return;
+
+            const photo = APP_STATE.photos[APP_STATE.lightboxIndex];
+            if (!photo) return;
+
+            const img = document.getElementById('lb-image');
+            img.src = photo.fullUrl;
+            img.style.transform = APP_STATE.lightboxZoomed ? 'scale(1.75)' : 'scale(1)';
+            img.style.cursor = APP_STATE.lightboxZoomed ? 'zoom-out' : 'zoom-in';
+
+            document.getElementById('lb-counter').textContent = `${APP_STATE.lightboxIndex + 1} / ${APP_STATE.photos.length}`;
+            document.getElementById('lb-filename').textContent = photo.name;
+
+            const dlBtn = document.getElementById('lb-download-btn');
+            if (APP_STATE.config.allowDownload) dlBtn.classList.remove('hidden');
+            else dlBtn.classList.add('hidden');
+
+            const isSel = APP_STATE.selectedIds.has(photo.id);
+            const selBtn = document.getElementById('lb-select-btn');
+            const selText = document.getElementById('lb-select-text');
+            const heartIcon = document.getElementById('lb-heart-icon');
+
+            if (isSel) {
+                selBtn.classList.remove('bg-zinc-800', 'border-zinc-700');
+                selBtn.classList.add('bg-rose-500', 'border-rose-400');
+                selText.textContent = 'Đã chọn';
+                heartIcon.classList.add('fill-white');
+            } else {
+                selBtn.classList.add('bg-zinc-800', 'border-zinc-700');
+                selBtn.classList.remove('bg-rose-500', 'border-rose-400');
+                selText.textContent = 'Chọn ảnh';
+                heartIcon.classList.remove('fill-white');
+            }
+        }
+
+        function nextLightboxPhoto() {
+            APP_STATE.lightboxZoomed = false;
+            APP_STATE.lightboxIndex = (APP_STATE.lightboxIndex + 1) % APP_STATE.photos.length;
+            updateLightboxUI();
+        }
+
+        function prevLightboxPhoto() {
+            APP_STATE.lightboxZoomed = false;
+            APP_STATE.lightboxIndex = (APP_STATE.lightboxIndex - 1 + APP_STATE.photos.length) % APP_STATE.photos.length;
+            updateLightboxUI();
+        }
+
+        function toggleZoomLightbox() {
+            APP_STATE.lightboxZoomed = !APP_STATE.lightboxZoomed;
+            updateLightboxUI();
+        }
+
+        function toggleSelectCurrentLightboxPhoto() {
+            const photo = APP_STATE.photos[APP_STATE.lightboxIndex];
+            if (photo) togglePhotoSelect(photo.id);
+        }
+
+        function downloadCurrentLightboxPhoto() {
+            const photo = APP_STATE.photos[APP_STATE.lightboxIndex];
+            if (!photo) return;
+            window.open(photo.downloadUrl, '_blank');
+        }
+
+        // Touch Swipe Support for Lightbox
+        let touchStartX = 0;
+        document.getElementById('lb-viewport').addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.getElementById('lb-viewport').addEventListener('touchend', (e) => {
+            if (APP_STATE.lightboxZoomed) return;
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (diff < -50) nextLightboxPhoto();
+            if (diff > 50) prevLightboxPhoto();
+        }, { passive: true });
+
+        // --- FINISH & EXPORT SELECTION MODAL ---
+        function openFinishSelectionModal() {
+            if (APP_STATE.selectedIds.size === 0) {
+                showToast('Bạn chưa chọn bức ảnh nào! Hãy bấm vào biểu tượng trái tim trên ảnh.', 'error');
+                return;
+            }
+            document.getElementById('export-total-count').textContent = APP_STATE.selectedIds.size;
+            updateExportTextarea();
+            openModal('modal-finish-selection');
+        }
+
+        function updateExportTextarea() {
+            const extMode = document.getElementById('export-ext-mode').value;
+            const sepMode = document.getElementById('export-sep-mode').value;
+
+            const selectedPhotos = APP_STATE.photos.filter(p => APP_STATE.selectedIds.has(p.id));
+            const names = selectedPhotos.map(p => extMode === 'no-ext' ? p.baseName : p.name);
+
+            let formatted = '';
+            if (sepMode === 'newline') {
+                formatted = names.join('\n');
+            } else if (sepMode === 'comma') {
+                formatted = names.join(', ');
+            } else if (sepMode === 'lightroom') {
+                // Lightroom Library Filter accepts comma/space separated base names
+                formatted = selectedPhotos.map(p => p.baseName).join(', ');
+            }
+
+            document.getElementById('export-result-textarea').value = formatted;
+        }
+
+        function copyExportList() {
+            const textarea = document.getElementById('export-result-textarea');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast(`Đã copy danh sách ${APP_STATE.selectedIds.size} ảnh! Hãy dán gửi cho Studio.`, 'success');
+        }
+
+        function downloadExportTxt() {
+            const content = document.getElementById('export-result-textarea').value;
+            const header = `ALBUM: ${APP_STATE.config.title}\nSO LUONG CHON: ${APP_STATE.selectedIds.size} anh\n----------------------------------------\n`;
+            const blob = new Blob([header + content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = APP_STATE.config.title.replace(/[^a-zA-Z0-9-_]/g, '_') || 'Danh_Sach_Chon';
+            a.href = url;
+            a.download = `${safeName}_${APP_STATE.selectedIds.size}anh.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // --- TAB 3: DESKTOP FILE FILTER & COPY (FILE SYSTEM ACCESS API) ---
+        function importFromCurrentGallery() {
+            if (APP_STATE.selectedIds.size === 0) {
+                showToast('Chưa có ảnh nào được chọn ở Tab Giao diện Khách.', 'info');
+                return;
+            }
+            const selectedPhotos = APP_STATE.photos.filter(p => APP_STATE.selectedIds.has(p.id));
+            document.getElementById('desktop-filenames-input').value = selectedPhotos.map(p => p.name).join('\n');
+            parseDesktopFilenames();
+            showToast(`Đã nhập ${selectedPhotos.length} tên ảnh từ Tab Khách!`, 'success');
+        }
+
+        function parseDesktopFilenames() {
+            const raw = document.getElementById('desktop-filenames-input').value;
+            // Split by newlines, commas, semicolons, tabs, or multiple spaces
+            const tokens = raw
+                .split(/[\n\r,;\t]+/)
+                .map(t => t.trim())
+                .filter(t => t.length > 0 && !t.startsWith('---') && !t.startsWith('ALBUM:') && !t.startsWith('SO LUONG'));
+
+            // Deduplicate case-insensitively
+            const unique = [...new Set(tokens)];
+            APP_STATE.desktop.parsedTargets = unique;
+            document.getElementById('parsed-count-badge').textContent = unique.length;
+        }
+
+        function toggleCustomDest(show) {
+            const btn = document.getElementById('btn-pick-dest');
+            if (show) btn.classList.remove('hidden');
+            else btn.classList.add('hidden');
+        }
+
+        async function pickSourceDirectory() {
+            if (!('showDirectoryPicker' in window)) {
+                showToast('Trình duyệt của bạn không hỗ trợ chọn thư mục. Vui lòng dùng Chrome hoặc Edge trên máy tính!', 'error');
+                return;
+            }
+            try {
+                const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+                APP_STATE.desktop.sourceDirHandle = handle;
+                document.getElementById('source-folder-label').textContent = `Thư mục nguồn: ${handle.name}`;
+                document.getElementById('source-folder-label').classList.add('text-emerald-300', 'font-semibold');
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    showToast('Không thể mở thư mục: ' + err.message, 'error');
+                }
+            }
+        }
+
+        async function pickDestDirectory() {
+            if (!('showDirectoryPicker' in window)) return;
+            try {
+                const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+                APP_STATE.desktop.destDirHandle = handle;
+                document.getElementById('dest-folder-label').textContent = `Thư mục đích: ${handle.name}`;
+                document.getElementById('dest-folder-label').classList.add('text-amber-300', 'font-semibold');
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    showToast('Không thể mở thư mục đích: ' + err.message, 'error');
+                }
+            }
+        }
+
+        async function collectMatchingFilesRecursive(dirHandle, targetMap, ignoreExt, recursive, results = []) {
+            for await (const entry of dirHandle.values()) {
+                if (entry.kind === 'file') {
+                    const lowerName = entry.name.toLowerCase();
+                    const lookupKey = ignoreExt ? parseFileParts(lowerName).baseName : lowerName;
+                    if (targetMap.has(lookupKey)) {
+                        results.push(entry);
+                        targetMap.get(lookupKey).matched = true;
+                    }
+                } else if (entry.kind === 'directory' && recursive && entry.name !== 'Anh_Khach_Chon') {
+                    await collectMatchingFilesRecursive(entry, targetMap, ignoreExt, recursive, results);
+                }
+            }
+            return results;
+        }
+
+        async function startFilterAndCopy() {
+            parseDesktopFilenames();
+            const targets = APP_STATE.desktop.parsedTargets;
+            const sourceHandle = APP_STATE.desktop.sourceDirHandle;
+            const ignoreExt = document.getElementById('desktop-ignore-ext').checked;
+            const recursiveScan = document.getElementById('desktop-recursive-scan').checked;
+            const destMode = document.querySelector('input[name="dest-mode"]:checked').value;
+
+            if (targets.length === 0) {
+                showToast('Vui lòng dán danh sách tên ảnh khách đã chọn vào ô Bước 1!', 'error');
+                return;
+            }
+            if (!sourceHandle) {
+                showToast('Vui lòng chọn Thư mục nguồn chứa ảnh gốc trên máy tính!', 'error');
+                return;
+            }
+            if (destMode === 'custom' && !APP_STATE.desktop.destDirHandle) {
+                showToast('Vui lòng chọn Thư mục đích!', 'error');
+                return;
+            }
+
+            const btnRun = document.getElementById('btn-run-copy');
+            btnRun.disabled = true;
+            btnRun.classList.add('opacity-60');
+
+            const reportCard = document.getElementById('desktop-report-card');
+            reportCard.classList.remove('hidden');
+            document.getElementById('missing-files-box').classList.add('hidden');
+            document.getElementById('copy-status-title').textContent = 'Đang quét thư mục nguồn...';
+
+            try {
+                // Prepare destination directory handle
+                let targetDirHandle = APP_STATE.desktop.destDirHandle;
+                if (destMode === 'subfolder') {
+                    targetDirHandle = await sourceHandle.getDirectoryHandle('Anh_Khach_Chon', { create: true });
+                }
+
+                // Build normalized lookup map from target names
+                const targetMap = new Map();
+                targets.forEach(raw => {
+                    const lower = raw.toLowerCase();
+                    const key = ignoreExt ? parseFileParts(lower).baseName : lower;
+                    targetMap.set(key, { rawTarget: raw, matched: false });
+                });
+
+                // Scan files in source folder (supports recursive subfolder scan & RAW+JPG pairing)
+                const filesToCopy = await collectMatchingFilesRecursive(sourceHandle, targetMap, ignoreExt, recursiveScan, []);
+
+                // Copy matched files
+                let copiedCount = 0;
+                let totalBytes = 0;
+                const totalToCopy = filesToCopy.length;
+
+                document.getElementById('copy-status-title').textContent = `Đang chép ${totalToCopy} file ảnh...`;
+
+                for (let i = 0; i < totalToCopy; i++) {
+                    const fileHandle = filesToCopy[i];
+                    const file = await fileHandle.getFile();
+                    const newFileHandle = await targetDirHandle.getFileHandle(file.name, { create: true });
+                    const writable = await newFileHandle.createWritable();
+                    await writable.write(file);
+                    await writable.close();
+
+                    copiedCount++;
+                    totalBytes += file.size;
+
+                    const pct = Math.round((copiedCount / totalToCopy) * 100);
+                    document.getElementById('copy-progress-bar').style.width = `${pct}%`;
+                    document.getElementById('copy-percent-text').textContent = `${pct}%`;
+                    document.getElementById('stat-copied').textContent = copiedCount;
+                    document.getElementById('stat-size').textContent = formatBytes(totalBytes);
+                }
+
+                // Calculate missing targets
+                const missingList = [];
+                targetMap.forEach((val) => {
+                    if (!val.matched) missingList.push(val.rawTarget);
+                });
+
+                document.getElementById('stat-missing').textContent = missingList.length;
+                if (totalToCopy === 0) {
+                    document.getElementById('copy-progress-bar').style.width = '100%';
+                    document.getElementById('copy-percent-text').textContent = '100%';
+                }
+
+                if (missingList.length > 0) {
+                    document.getElementById('missing-files-box').classList.remove('hidden');
+                    document.getElementById('missing-files-list').textContent = missingList.join(', ');
+                }
+
+                document.getElementById('copy-status-title').textContent = `Hoàn tất! Đã chép vào thư mục "${targetDirHandle.name}"`;
+                showToast(`Hoàn tất! Đã lọc và chép thành công ${copiedCount} file ảnh.`, 'success');
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('copy-status-title').textContent = 'Có lỗi xảy ra khi chép file';
+                showToast('Lỗi: ' + err.message, 'error');
+            } finally {
+                btnRun.disabled = false;
+                btnRun.classList.remove('opacity-60');
+            }
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 MB';
+            const mb = bytes / (1024 * 1024);
+            if (mb >= 1024) return (mb / 1024).toFixed(2) + ' GB';
+            return mb.toFixed(1) + ' MB';
+        }
+
+        // --- MODAL & TOAST UTILITIES ---
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const colors = {
+                success: 'bg-zinc-900 border-emerald-500/50 text-emerald-200',
+                error: 'bg-zinc-900 border-rose-500/50 text-rose-200',
+                info: 'bg-zinc-900 border-amber-500/50 text-amber-200'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs font-medium transition-all duration-300 translate-x-4 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
