@@ -200,32 +200,10 @@
                                 </div>
                                 <div class="overflow-hidden">
                                     <p id="drive-scan-title" class="text-xs font-semibold text-zinc-200 truncate">Đang quét thư mục Google Drive...</p>
-                                    <p id="drive-scan-sub" class="text-[11px] text-zinc-500 truncate">Kết nối trực tiếp không cần API Key</p>
+                                    <p id="drive-scan-sub" class="text-[11px] text-zinc-500 truncate">Kết nối trực tiếp qua hệ thống Google Drive API</p>
                                 </div>
                             </div>
                             <span id="drive-scan-badge" class="hidden px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold shrink-0">0 ảnh</span>
-                        </div>
-
-                        <!-- Collapsible Advanced Settings (Optional Backup API Key for >500 files) -->
-                        <div class="pt-1">
-                            <button type="button" onclick="toggleAdvancedSettings()" class="text-xs text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5 transition">
-                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-zinc-500"></i>
-                                <span>Cài đặt nâng cao (Tùy chọn cho thư mục trên 500 ảnh)</span>
-                                <i data-lucide="chevron-down" id="advanced-chevron" class="w-3.5 h-3.5 transition-transform"></i>
-                            </button>
-                            <div id="advanced-settings-panel" class="hidden mt-3 p-3.5 rounded-xl bg-studio-950/80 border border-zinc-800/90 space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <label class="text-xs font-medium text-zinc-400">Google Drive API Key dự phòng (Không bắt buộc)</label>
-                                    <button type="button" onclick="openModal('modal-apikey-guide')" class="text-[11px] text-amber-400 hover:underline">Hướng dẫn</button>
-                                </div>
-                                <div class="relative">
-                                    <input type="password" id="input-api-key" placeholder="Chỉ cần nhập nếu thư mục có hơn 500 file ảnh..." 
-                                        class="w-full bg-studio-900 border border-zinc-700/80 focus:border-amber-500 rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-600 outline-none font-mono">
-                                    <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-2 top-1.5 text-[11px] text-zinc-400 hover:text-white px-2 py-0.5 rounded bg-zinc-800">
-                                        Hiện
-                                    </button>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -734,33 +712,6 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL: GOOGLE DRIVE API KEY GUIDE                                     -->
-    <!-- ===================================================================== -->
-    <div id="modal-apikey-guide" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-studio-900 border border-zinc-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
-            <div class="flex items-center justify-between pb-3 border-b border-zinc-800">
-                <h3 class="text-base font-bold text-white flex items-center gap-2">
-                    <i data-lucide="key" class="w-4 h-4 text-amber-400"></i>
-                    <span>Hướng dẫn lấy Google Drive API Key (Miễn phí)</span>
-                </h3>
-                <button onclick="closeModal('modal-apikey-guide')" class="text-zinc-400 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <ol class="mt-4 space-y-3 text-xs text-zinc-300 list-decimal list-inside leading-relaxed">
-                <li>Truy cập <a href="https://console.cloud.google.com/" target="_blank" class="text-amber-400 underline">Google Cloud Console</a> và đăng nhập bằng tài khoản Google của bạn.</li>
-                <li>Tạo một Project mới (VD: <code class="bg-zinc-800 px-1.5 py-0.5 rounded">StudioSelect</code>).</li>
-                <li>Vào menu <strong>APIs & Services &rarr; Library</strong>, tìm từ khóa <strong>"Google Drive API"</strong> và bấm <strong>Enable (Bật)</strong>.</li>
-                <li>Vào mục <strong>Credentials &rarr; Create Credentials &rarr; API Key</strong>.</li>
-                <li>Copy đoạn mã bắt đầu bằng <code class="text-emerald-400">AIzaSy...</code> và dán vào ô thiết lập. (Bạn chỉ cần làm việc này 1 lần duy nhất!).</li>
-            </ol>
-            <div class="mt-5 flex justify-end">
-                <button onclick="closeModal('modal-apikey-guide')" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs">Đã hiểu</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
     <!-- MODAL: NETLIFY DEPLOYMENT GUIDE                                       -->
     <!-- ===================================================================== -->
     <div id="modal-netlify" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -777,7 +728,7 @@
             <div class="mt-4 space-y-3 text-xs text-zinc-300 leading-relaxed">
                 <p>Ứng dụng này được thiết kế dưới dạng <strong>Single-Page Static App</strong> độc lập, không cần máy chủ backend hay cơ sở dữ liệu:</p>
                 <div class="bg-studio-950 border border-zinc-800 rounded-xl p-4 space-y-2.5">
-                    <p><strong class="text-teal-400">Bước 1:</strong> Lưu file này về máy tính với tên <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-white">index.html</code> (đặt trong 1 thư mục trống, VD: <code class="bg-zinc-800 px-1.5 py-0.5 rounded">studio-select</code>).</p>
+                    <p><strong class="text-teal-400">Bước 1:</strong> Mở file <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-white">index.html</code>, dán Google Drive API Key của bạn vào dòng <code class="text-amber-400">DEFAULT_GDRIVE_API_KEY</code> rồi lưu lại.</p>
                     <p><strong class="text-teal-400">Bước 2:</strong> Truy cập <a href="https://app.netlify.com/drop" target="_blank" class="text-amber-400 underline font-semibold">app.netlify.com/drop</a>.</p>
                     <p><strong class="text-teal-400">Bước 3:</strong> Kéo thả thư mục chứa file <code class="text-white">index.html</code> vào khung trình duyệt.</p>
                     <p><strong class="text-teal-400">Bước 4:</strong> Netlify sẽ cấp ngay cho bạn một tên miền miễn phí dạng <code class="text-emerald-400">https://ten-studio.netlify.app</code> (có sẵn HTTPS bảo mật) để sử dụng vĩnh viễn!</p>
@@ -793,13 +744,19 @@
     <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
     <!-- ===================================================================== -->
     <script>
+        // =====================================================================
+        // CẤU HÌNH GOOGLE DRIVE API KEY CỦA BẠN TẠI ĐÂY (DÁN 1 LẦN DUY NHẤT)
+        // Ví dụ: const DEFAULT_GDRIVE_API_KEY = "AIzaSyD-xxxxxxxxxxxxxxxxxxxxxx";
+        // =====================================================================
+        const DEFAULT_GDRIVE_API_KEY = "AIzaSyBCkZcE5w0VKVSWAYkKLMBjJ6tgH1n3IBA";
+
         // --- GLOBAL STATE ---
         const APP_STATE = {
             activeTab: 'setup',
             isClientSharedMode: false,
             config: {
                 folderId: '',
-                apiKey: '',
+                apiKey: DEFAULT_GDRIVE_API_KEY,
                 title: 'Album Ảnh Cưới Minh & Lan',
                 maxSelect: 0, // 0 = unlimited
                 allowDownload: true,
@@ -823,30 +780,10 @@
         let autoScanTimer = null;
 
         // --- DEMO PHOTOS DATASET (12 HIGH-RES WEDDING / PORTRAIT SAMPLES) ---
-        const DEMO_PHOTOS = [
-            { id: 'demo_01', name: 'IMG_1001_PreWedding.jpg', thumbUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_02', name: 'IMG_1002_PreWedding.jpg', thumbUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_03', name: 'IMG_1005_Sunset.jpg', thumbUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_04', name: 'IMG_1009_Portrait.jpg', thumbUrl: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_05', name: 'IMG_1014_Ceremony.jpg', thumbUrl: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_06', name: 'IMG_1018_Bride.jpg', thumbUrl: 'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_07', name: 'IMG_1022_CoupleWalk.jpg', thumbUrl: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_08', name: 'IMG_1027_RingsDetail.jpg', thumbUrl: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_09', name: 'IMG_1031_Bouquet.jpg', thumbUrl: 'https://images.unsplash.com/photo-1525258946800-98cfd641d0de?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1525258946800-98cfd641d0de?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_10', name: 'IMG_1036_FirstDance.jpg', thumbUrl: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_11', name: 'IMG_1040_Garden.jpg', thumbUrl: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1600&q=90' },
-            { id: 'demo_12', name: 'IMG_1045_Finale.jpg', thumbUrl: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80', fullUrl: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=90' }
-        ];
-
+// ... existing code ... -->
         // --- INITIALIZATION ON WINDOW LOAD ---
         window.onload = function () {
             lucide.createIcons();
-
-            // Restore saved optional API Key if any
-            const savedKey = localStorage.getItem('studioselect_gdrive_apikey');
-            if (savedKey) {
-                document.getElementById('input-api-key').value = savedKey;
-            }
 
             // Check File System Access API support for Desktop tab
             if (!('showDirectoryPicker' in window)) {
@@ -880,7 +817,7 @@
                     APP_STATE.isClientSharedMode = true;
                     APP_STATE.config = {
                         folderId: payload.f,
-                        apiKey: payload.k || '',
+                        apiKey: DEFAULT_GDRIVE_API_KEY,
                         title: payload.t || 'Album Ảnh Chọn Lọc',
                         maxSelect: parseInt(payload.m) || 0,
                         allowDownload: payload.d === 1,
@@ -898,120 +835,12 @@
         }
 
         // --- NAVIGATION & URL ENCODING HELPERS ---
-        function switchTab(tabName, isSharedLink = false) {
-            APP_STATE.activeTab = tabName;
-
-            ['setup', 'client', 'desktop'].forEach(t => {
-                const viewEl = document.getElementById(`view-${t}`);
-                const btnEl = document.getElementById(`tab-btn-${t}`);
-                if (t === tabName) {
-                    viewEl.classList.remove('hidden');
-                    if (btnEl) {
-                        btnEl.classList.add('bg-zinc-800', 'text-white', 'shadow-sm');
-                        btnEl.classList.remove('text-zinc-400', 'hover:text-zinc-200');
-                    }
-                } else {
-                    viewEl.classList.add('hidden');
-                    if (btnEl) {
-                        btnEl.classList.remove('bg-zinc-800', 'text-white', 'shadow-sm');
-                        btnEl.classList.add('text-zinc-400', 'hover:text-zinc-200');
-                    }
-                }
-            });
-
-            if (tabName === 'client') {
-                if (!APP_STATE.config.folderId && !APP_STATE.config.isDemo) {
-                    loadDemoSetup(true);
-                    return;
-                }
-                initClientGallery(isSharedLink);
-            }
-            lucide.createIcons();
-        }
-
-        function extractDriveFolderId(input) {
-            if (!input) return null;
-            const trimmed = input.trim();
-            if (/^[a-zA-Z0-9_-]{20,}$/.test(trimmed)) return trimmed;
-            const folderMatch = trimmed.match(/\/folders\/([a-zA-Z0-9_-]+)/);
-            if (folderMatch) return folderMatch[1];
-            const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            if (idParamMatch) return idParamMatch[1];
-            return null;
-        }
-
-        function encodePayload(obj) {
-            const jsonStr = JSON.stringify(obj);
-            const bytes = new TextEncoder().encode(jsonStr);
-            let binStr = '';
-            bytes.forEach(b => binStr += String.fromCharCode(b));
-            return btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-        }
-
-        function decodePayload(base64Url) {
-            try {
-                let b64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-                while (b64.length % 4) b64 += '=';
-                const binStr = atob(b64);
-                const bytes = new Uint8Array(binStr.length);
-                for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-                const jsonStr = new TextDecoder().decode(bytes);
-                return JSON.parse(jsonStr);
-            } catch (e) {
-                console.error('Lỗi giải mã link album:', e);
-                return null;
-            }
-        }
-
-        function copyShareUrl() {
-            const input = document.getElementById('generated-url-input');
-            input.select();
-            input.setSelectionRange(0, 99999);
-            document.execCommand('copy');
-            showToast('Đã copy đường link chọn ảnh! Bạn có thể gửi ngay qua Zalo/Messenger.', 'success');
-        }
-
-        function downloadQRCode() {
-            const qrImg = document.querySelector('#qrcode img');
-            const qrCanvas = document.querySelector('#qrcode canvas');
-            let dataUrl = '';
-
-            if (qrCanvas) {
-                dataUrl = qrCanvas.toDataURL('image/png');
-            } else if (qrImg && qrImg.src) {
-                dataUrl = qrImg.src;
-            }
-
-            if (!dataUrl) {
-                showToast('Không thể xuất ảnh QR, vui lòng thử lại.', 'error');
-                return;
-            }
-
-            const a = document.createElement('a');
-            const safeTitle = (APP_STATE.config.title || 'QR_Album').replace(/[^a-zA-Z0-9-_]/g, '_');
-            a.href = dataUrl;
-            a.download = `QR_${safeTitle}.png`;
-            a.click();
-            showToast('Đã tải xuống ảnh mã QR!', 'success');
-        }
-
+// ... existing code ... -->
         function previewClientGallery() {
             switchTab('client', false);
         }
 
         // --- TAB 1: PHOTOGRAPHER SETUP ACTIONS ---
-        function toggleApiKeyVisibility() {
-            const input = document.getElementById('input-api-key');
-            input.type = input.type === 'password' ? 'text' : 'password';
-        }
-
-        function toggleAdvancedSettings() {
-            const panel = document.getElementById('advanced-settings-panel');
-            const chevron = document.getElementById('advanced-chevron');
-            panel.classList.toggle('hidden');
-            chevron.classList.toggle('rotate-180');
-        }
-
         function debouncedAutoScanDrive() {
             clearTimeout(autoScanTimer);
             const rawUrl = document.getElementById('input-drive-url').value.trim();
@@ -1024,7 +853,7 @@
 
         async function scanDriveFolderPreview(silent = false) {
             const rawUrl = document.getElementById('input-drive-url').value.trim();
-            const apiKey = document.getElementById('input-api-key').value.trim();
+            const apiKey = DEFAULT_GDRIVE_API_KEY.trim();
             const statusBox = document.getElementById('drive-scan-status');
             const statusIcon = document.getElementById('drive-scan-icon');
             const statusTitle = document.getElementById('drive-scan-title');
@@ -1101,7 +930,7 @@
 
         function generateClientLink(isDemo = false) {
             const rawUrl = document.getElementById('input-drive-url').value.trim();
-            const apiKey = document.getElementById('input-api-key').value.trim();
+            const apiKey = DEFAULT_GDRIVE_API_KEY.trim();
             const title = document.getElementById('input-album-title').value.trim() || 'Album Ảnh Chọn Lọc';
             const maxSelect = parseInt(document.getElementById('input-max-select').value) || 0;
             const password = document.getElementById('input-password').value.trim();
@@ -1117,15 +946,11 @@
                     showToast('Vui lòng nhập Link thư mục Google Drive hợp lệ!', 'error');
                     return;
                 }
-                if (apiKey) {
-                    localStorage.setItem('studioselect_gdrive_apikey', apiKey);
-                }
             }
 
-            // Compact payload keys to keep URL short & clean
+            // Compact payload keys (API key is embedded in web code, never exposed in URL)
             const payload = {
                 f: folderId,
-                k: demoMode ? '' : apiKey,
                 t: title,
                 m: maxSelect,
                 d: allowDownload ? 1 : 0,
@@ -1177,765 +1002,4 @@
         }
 
         // --- TAB 2: CLIENT GALLERY LOGIC ---
-        function initClientGallery(enforcePassword = true) {
-            const cfg = APP_STATE.config;
-            document.getElementById('client-album-name').textContent = cfg.title;
-            document.getElementById('client-album-message').textContent = cfg.message || 'Hãy thả tim vào những bức ảnh bạn yêu thích nhất nhé!';
-            
-            const demoBadge = document.getElementById('client-demo-badge');
-            if (cfg.isDemo) demoBadge.classList.remove('hidden');
-            else demoBadge.classList.add('hidden');
-
-            // Restore previously selected photo IDs from localStorage for this folder
-            const storageKey = `studioselect_picks_${cfg.folderId}`;
-            try {
-                const savedPicks = JSON.parse(localStorage.getItem(storageKey) || '[]');
-                APP_STATE.selectedIds = new Set(savedPicks);
-            } catch {
-                APP_STATE.selectedIds = new Set();
-            }
-
-            // Password check
-            if (enforcePassword && cfg.password) {
-                document.getElementById('gate-album-title').textContent = cfg.title;
-                document.getElementById('client-password-gate').classList.remove('hidden');
-                document.getElementById('client-gallery-main').classList.add('hidden');
-            } else {
-                document.getElementById('client-password-gate').classList.add('hidden');
-                document.getElementById('client-gallery-main').classList.remove('hidden');
-                fetchPhotosForGallery();
-            }
-        }
-
-        function verifyAlbumPassword() {
-            const entered = document.getElementById('gate-password-input').value.trim();
-            if (entered === APP_STATE.config.password) {
-                document.getElementById('client-password-gate').classList.add('hidden');
-                document.getElementById('client-gallery-main').classList.remove('hidden');
-                fetchPhotosForGallery();
-            } else {
-                showToast('Mật khẩu chưa chính xác, vui lòng thử lại!', 'error');
-            }
-        }
-
-        function parseFileParts(filename) {
-            const lastDot = filename.lastIndexOf('.');
-            if (lastDot === -1) return { baseName: filename, ext: '' };
-            return {
-                baseName: filename.substring(0, lastDot),
-                ext: filename.substring(lastDot)
-            };
-        }
-
-        // --- KEYLESS GOOGLE DRIVE FETCHER (EMBEDDED FOLDER VIEW + MULTI-PROXY FALLBACK) ---
-        function parseEmbeddedDriveHtml(htmlText) {
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(htmlText, 'text/html');
-            const entries = doc.querySelectorAll('[id^="entry-"]');
-            const imageExts = /\.(jpe?g|png|webp|gif|heic|heif|bmp|tiff?)$/i;
-            const results = [];
-
-            entries.forEach(entry => {
-                const rawId = entry.getAttribute('id') || '';
-                const fileId = rawId.replace(/^entry-/, '').trim();
-                const titleEl = entry.querySelector('.flip-entry-title') || entry.querySelector('a');
-                const fileName = titleEl ? titleEl.textContent.trim() : '';
-
-                // Only include image files (skip subfolders or non-image docs unless clearly image)
-                if (fileId && fileName && imageExts.test(fileName)) {
-                    const parts = parseFileParts(fileName);
-                    results.push({
-                        id: fileId,
-                        name: fileName,
-                        baseName: parts.baseName,
-                        ext: parts.ext,
-                        thumbUrl: `https://lh3.googleusercontent.com/d/${fileId}=w800`,
-                        fullUrl: `https://lh3.googleusercontent.com/d/${fileId}=w1800`,
-                        downloadUrl: `https://drive.google.com/uc?export=download&id=${fileId}`
-                    });
-                }
-            });
-
-            return results;
-        }
-
-        async function fetchDriveViaPublicEmbed(folderId) {
-            const targetUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}#grid`;
-            const encodedTarget = encodeURIComponent(targetUrl);
-
-            // Multi-proxy resilient chain for static hosting (Netlify)
-            const proxyEndpoints = [
-                {
-                    url: `https://api.allorigins.win/get?url=${encodedTarget}`,
-                    extract: async (res) => {
-                        const data = await res.json();
-                        return data.contents || '';
-                    }
-                },
-                {
-                    url: `https://corsproxy.io/?${encodedTarget}`,
-                    extract: async (res) => await res.text()
-                },
-                {
-                    url: `https://api.codetabs.com/v1/proxy?quest=${encodedTarget}`,
-                    extract: async (res) => await res.text()
-                }
-            ];
-
-            let lastError = null;
-            for (const proxy of proxyEndpoints) {
-                try {
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 12000);
-                    const res = await fetch(proxy.url, { signal: controller.signal });
-                    clearTimeout(timeoutId);
-
-                    if (!res.ok) continue;
-                    const html = await proxy.extract(res);
-                    if (!html || html.length < 200) continue;
-
-                    // Detect private / login-required Google Drive page
-                    if (html.includes('ServiceLogin') || html.includes('accounts.google.com/v3/signin')) {
-                        throw new Error('PRIVATE_FOLDER');
-                    }
-
-                    const parsed = parseEmbeddedDriveHtml(html);
-                    if (parsed.length > 0) {
-                        return parsed;
-                    }
-                } catch (err) {
-                    if (err.message === 'PRIVATE_FOLDER') {
-                        throw new Error('Thư mục Google Drive đang ở chế độ Riêng tư. Vui lòng bật quyền "Bất kỳ ai có đường liên kết đều có thể xem".');
-                    }
-                    lastError = err;
-                }
-            }
-
-            throw lastError || new Error('Không tìm thấy file ảnh nào trong thư mục Drive hoặc thư mục chưa bật quyền công khai.');
-        }
-
-        async function fetchDriveViaApiKey(folderId, apiKey) {
-            let allFiles = [];
-            let pageToken = '';
-            const query = encodeURIComponent(`'${folderId}' in parents and mimeType contains 'image/' and trashed = false`);
-            const fields = encodeURIComponent('nextPageToken, files(id, name, thumbnailLink, webContentLink)');
-
-            do {
-                const url = `https://www.googleapis.com/drive/v3/files?q=${query}&fields=${fields}&orderBy=name&pageSize=1000&key=${apiKey}${pageToken ? `&pageToken=${pageToken}` : ''}`;
-                const res = await fetch(url);
-                const data = await res.json();
-
-                if (!res.ok) {
-                    throw new Error(data.error?.message || 'Lỗi kết nối Google Drive API dự phòng.');
-                }
-
-                if (data.files) {
-                    allFiles = allFiles.concat(data.files);
-                }
-                pageToken = data.nextPageToken || '';
-            } while (pageToken);
-
-            return allFiles.map(file => {
-                const parts = parseFileParts(file.name);
-                return {
-                    id: file.id,
-                    name: file.name,
-                    baseName: parts.baseName,
-                    ext: parts.ext,
-                    thumbUrl: `https://lh3.googleusercontent.com/d/${file.id}=w800`,
-                    fullUrl: `https://lh3.googleusercontent.com/d/${file.id}=w1800`,
-                    downloadUrl: file.webContentLink || `https://drive.google.com/uc?export=download&id=${file.id}`
-                };
-            });
-        }
-
-        async function fetchDriveImagesKeylessOrFallback(folderId, optionalApiKey = '') {
-            // If optional backup API Key is provided, use it first (supports >500 files pagination)
-            if (optionalApiKey) {
-                try {
-                    const apiPhotos = await fetchDriveViaApiKey(folderId, optionalApiKey);
-                    if (apiPhotos.length > 0) return apiPhotos;
-                } catch (e) {
-                    console.warn('Backup API key failed, falling back to keyless mode:', e);
-                }
-            }
-            // Primary Keyless Mode
-            return await fetchDriveViaPublicEmbed(folderId);
-        }
-
-        async function fetchPhotosForGallery() {
-            const cfg = APP_STATE.config;
-            const grid = document.getElementById('gallery-grid');
-            const loading = document.getElementById('gallery-loading');
-            const errorBox = document.getElementById('gallery-error');
-
-            grid.innerHTML = '';
-            errorBox.classList.add('hidden');
-            loading.classList.remove('hidden');
-
-            // Demo Mode
-            if (cfg.isDemo) {
-                setTimeout(() => {
-                    APP_STATE.photos = DEMO_PHOTOS.map(item => {
-                        const parts = parseFileParts(item.name);
-                        return {
-                            ...item,
-                            baseName: parts.baseName,
-                            ext: parts.ext,
-                            downloadUrl: item.fullUrl
-                        };
-                    });
-                    loading.classList.add('hidden');
-                    updateSelectionCounters();
-                    renderGalleryGrid();
-                }, 300);
-                return;
-            }
-
-            // Use pre-scanned cache if matching folderId
-            if (APP_STATE.cachedScannedPhotos.length > 0 && APP_STATE.config.folderId === cfg.folderId) {
-                APP_STATE.photos = APP_STATE.cachedScannedPhotos;
-                loading.classList.add('hidden');
-                updateSelectionCounters();
-                renderGalleryGrid();
-                return;
-            }
-
-            // Keyless Google Drive Fetch (with optional API key fallback)
-            try {
-                const photos = await fetchDriveImagesKeylessOrFallback(cfg.folderId, cfg.apiKey);
-                if (!photos || photos.length === 0) {
-                    throw new Error('Thư mục Google Drive này trống hoặc chưa bật quyền "Bất kỳ ai có đường liên kết đều có thể xem".');
-                }
-
-                APP_STATE.photos = photos;
-                loading.classList.add('hidden');
-                updateSelectionCounters();
-                renderGalleryGrid();
-            } catch (err) {
-                loading.classList.add('hidden');
-                errorBox.classList.remove('hidden');
-                document.getElementById('gallery-error-msg').textContent = err.message;
-            }
-        }
-
-        function setGalleryFilter(mode) {
-            APP_STATE.filterMode = mode;
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                btn.classList.remove('bg-white', 'text-zinc-950');
-                btn.classList.add('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
-            });
-            const active = document.getElementById(`filter-btn-${mode}`);
-            active.classList.add('bg-white', 'text-zinc-950');
-            active.classList.remove('bg-zinc-900', 'text-zinc-400', 'border', 'border-zinc-800');
-            renderGalleryGrid();
-        }
-
-        function getFilteredPhotos() {
-            const search = document.getElementById('gallery-search-input').value.trim().toLowerCase();
-            return APP_STATE.photos.filter(photo => {
-                const isSel = APP_STATE.selectedIds.has(photo.id);
-                if (APP_STATE.filterMode === 'selected' && !isSel) return false;
-                if (APP_STATE.filterMode === 'unselected' && isSel) return false;
-                if (search && !photo.name.toLowerCase().includes(search)) return false;
-                return true;
-            });
-        }
-
-        function renderGalleryGrid() {
-            const grid = document.getElementById('gallery-grid');
-            const emptyBox = document.getElementById('gallery-empty-filter');
-            const filtered = getFilteredPhotos();
-
-            if (filtered.length === 0 && APP_STATE.photos.length > 0) {
-                grid.innerHTML = '';
-                emptyBox.classList.remove('hidden');
-                return;
-            }
-
-            emptyBox.classList.add('hidden');
-            const allowDownload = APP_STATE.config.allowDownload;
-
-            grid.innerHTML = filtered.map((photo) => {
-                const isSelected = APP_STATE.selectedIds.has(photo.id);
-                const realIndex = APP_STATE.photos.findIndex(p => p.id === photo.id);
-
-                return `
-                <div class="photo-card group relative bg-studio-900 rounded-2xl overflow-hidden border transition-all duration-200 ${isSelected ? 'border-rose-500 ring-2 ring-rose-500/40' : 'border-zinc-800/90 hover:border-zinc-700'}">
-                    <!-- Image Container -->
-                    <div class="aspect-[4/5] w-full overflow-hidden bg-zinc-950 relative cursor-pointer" onclick="openLightbox(${realIndex})">
-                        <img src="${photo.thumbUrl}" alt="${photo.name}" loading="lazy"
-                            onerror="this.src='https://placehold.co/600x750/18181b/71717a?text=${encodeURIComponent(photo.name)}'"
-                            class="w-full h-full object-cover">
-                        
-                        <!-- Subtle Gradient Overlay -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 opacity-60 group-hover:opacity-90 transition-opacity"></div>
-
-                        <!-- Top Right Heart Button -->
-                        <button onclick="event.stopPropagation(); togglePhotoSelect('${photo.id}', this)" 
-                            class="absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md transition-all shadow-lg ${isSelected ? 'bg-rose-500 text-white scale-105' : 'bg-black/45 hover:bg-black/70 text-white/90 border border-white/15'}">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="${isSelected ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                        </button>
-
-                        <!-- Selected Badge -->
-                        ${isSelected ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-rose-500/90 text-white text-[10px] font-bold uppercase tracking-wider shadow">Đã chọn</span>` : ''}
-
-                        <!-- Bottom Quick Actions on Hover -->
-                        <div class="absolute bottom-3 right-3 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                            ${allowDownload ? `
-                            <a href="${photo.downloadUrl}" target="_blank" download="${photo.name}" onclick="event.stopPropagation()" title="Tải ảnh này"
-                                class="w-8 h-8 rounded-lg bg-black/65 hover:bg-amber-500 text-white hover:text-zinc-950 flex items-center justify-center backdrop-blur transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                            </a>` : ''}
-                            <button onclick="event.stopPropagation(); openLightbox(${realIndex})" title="Phóng to"
-                                class="w-8 h-8 rounded-lg bg-black/65 hover:bg-white text-white hover:text-zinc-950 flex items-center justify-center backdrop-blur transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Footer Filename -->
-                    <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-studio-900">
-                        <span class="text-xs font-mono font-medium truncate ${isSelected ? 'text-rose-300' : 'text-zinc-300'}" title="${photo.name}">${photo.name}</span>
-                        <button onclick="togglePhotoSelect('${photo.id}')" class="text-[11px] font-semibold shrink-0 ${isSelected ? 'text-rose-400' : 'text-zinc-500 hover:text-zinc-300'}">
-                            ${isSelected ? 'Bỏ chọn' : 'Chọn'}
-                        </button>
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function togglePhotoSelect(photoId, btnEl = null) {
-            const max = APP_STATE.config.maxSelect;
-            if (APP_STATE.selectedIds.has(photoId)) {
-                APP_STATE.selectedIds.delete(photoId);
-            } else {
-                APP_STATE.selectedIds.add(photoId);
-                if (max > 0 && APP_STATE.selectedIds.size === max + 1) {
-                    showToast(`Lưu ý: Bạn đã chọn vượt gói ${max} ảnh (vẫn có thể chọn thêm nếu muốn in/retouch thêm).`, 'info');
-                }
-            }
-
-            // Persist selection in localStorage
-            const storageKey = `studioselect_picks_${APP_STATE.config.folderId}`;
-            localStorage.setItem(storageKey, JSON.stringify([...APP_STATE.selectedIds]));
-
-            updateSelectionCounters();
-            renderGalleryGrid();
-            updateLightboxUI();
-        }
-
-        function clearAllSelections() {
-            if (APP_STATE.selectedIds.size === 0) return;
-            APP_STATE.selectedIds.clear();
-            const storageKey = `studioselect_picks_${APP_STATE.config.folderId}`;
-            localStorage.removeItem(storageKey);
-            updateSelectionCounters();
-            renderGalleryGrid();
-            showToast('Đã đặt lại toàn bộ lựa chọn.', 'info');
-        }
-
-        function updateSelectionCounters() {
-            const total = APP_STATE.photos.length;
-            const selected = APP_STATE.selectedIds.size;
-            const max = APP_STATE.config.maxSelect;
-
-            document.getElementById('count-all').textContent = total;
-            document.getElementById('count-selected').textContent = selected;
-            document.getElementById('count-unselected').textContent = Math.max(0, total - selected);
-            document.getElementById('floating-count').textContent = selected;
-
-            const counterText = document.getElementById('selection-counter-text');
-            const progressBar = document.getElementById('selection-progress-bar');
-            const overWarning = document.getElementById('over-limit-warning');
-
-            if (max > 0) {
-                counterText.textContent = `${selected} / ${max} ảnh`;
-                const pct = Math.min(100, Math.round((selected / max) * 100));
-                progressBar.style.width = `${pct}%`;
-                if (selected > max) {
-                    counterText.classList.remove('text-amber-400');
-                    counterText.classList.add('text-rose-400');
-                    overWarning.classList.remove('hidden');
-                } else {
-                    counterText.classList.add('text-amber-400');
-                    counterText.classList.remove('text-rose-400');
-                    overWarning.classList.add('hidden');
-                }
-            } else {
-                counterText.textContent = `${selected} / ${total} ảnh`;
-                const pct = total > 0 ? Math.round((selected / total) * 100) : 0;
-                progressBar.style.width = `${pct}%`;
-                overWarning.classList.add('hidden');
-            }
-        }
-
-        // --- LIGHTBOX PREVIEW LOGIC ---
-        function openLightbox(index) {
-            if (index < 0 || index >= APP_STATE.photos.length) return;
-            APP_STATE.lightboxIndex = index;
-            APP_STATE.lightboxZoomed = false;
-            updateLightboxUI();
-            document.getElementById('lightbox-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function updateLightboxUI() {
-            const modal = document.getElementById('lightbox-modal');
-            if (modal.classList.contains('hidden')) return;
-
-            const photo = APP_STATE.photos[APP_STATE.lightboxIndex];
-            if (!photo) return;
-
-            const img = document.getElementById('lb-image');
-            img.src = photo.fullUrl;
-            img.style.transform = APP_STATE.lightboxZoomed ? 'scale(1.75)' : 'scale(1)';
-            img.style.cursor = APP_STATE.lightboxZoomed ? 'zoom-out' : 'zoom-in';
-
-            document.getElementById('lb-counter').textContent = `${APP_STATE.lightboxIndex + 1} / ${APP_STATE.photos.length}`;
-            document.getElementById('lb-filename').textContent = photo.name;
-
-            const dlBtn = document.getElementById('lb-download-btn');
-            if (APP_STATE.config.allowDownload) dlBtn.classList.remove('hidden');
-            else dlBtn.classList.add('hidden');
-
-            const isSel = APP_STATE.selectedIds.has(photo.id);
-            const selBtn = document.getElementById('lb-select-btn');
-            const selText = document.getElementById('lb-select-text');
-            const heartIcon = document.getElementById('lb-heart-icon');
-
-            if (isSel) {
-                selBtn.classList.remove('bg-zinc-800', 'border-zinc-700');
-                selBtn.classList.add('bg-rose-500', 'border-rose-400');
-                selText.textContent = 'Đã chọn';
-                heartIcon.classList.add('fill-white');
-            } else {
-                selBtn.classList.add('bg-zinc-800', 'border-zinc-700');
-                selBtn.classList.remove('bg-rose-500', 'border-rose-400');
-                selText.textContent = 'Chọn ảnh';
-                heartIcon.classList.remove('fill-white');
-            }
-        }
-
-        function nextLightboxPhoto() {
-            APP_STATE.lightboxZoomed = false;
-            APP_STATE.lightboxIndex = (APP_STATE.lightboxIndex + 1) % APP_STATE.photos.length;
-            updateLightboxUI();
-        }
-
-        function prevLightboxPhoto() {
-            APP_STATE.lightboxZoomed = false;
-            APP_STATE.lightboxIndex = (APP_STATE.lightboxIndex - 1 + APP_STATE.photos.length) % APP_STATE.photos.length;
-            updateLightboxUI();
-        }
-
-        function toggleZoomLightbox() {
-            APP_STATE.lightboxZoomed = !APP_STATE.lightboxZoomed;
-            updateLightboxUI();
-        }
-
-        function toggleSelectCurrentLightboxPhoto() {
-            const photo = APP_STATE.photos[APP_STATE.lightboxIndex];
-            if (photo) togglePhotoSelect(photo.id);
-        }
-
-        function downloadCurrentLightboxPhoto() {
-            const photo = APP_STATE.photos[APP_STATE.lightboxIndex];
-            if (!photo) return;
-            window.open(photo.downloadUrl, '_blank');
-        }
-
-        // Touch Swipe Support for Lightbox
-        let touchStartX = 0;
-        document.getElementById('lb-viewport').addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        document.getElementById('lb-viewport').addEventListener('touchend', (e) => {
-            if (APP_STATE.lightboxZoomed) return;
-            const diff = e.changedTouches[0].screenX - touchStartX;
-            if (diff < -50) nextLightboxPhoto();
-            if (diff > 50) prevLightboxPhoto();
-        }, { passive: true });
-
-        // --- FINISH & EXPORT SELECTION MODAL ---
-        function openFinishSelectionModal() {
-            if (APP_STATE.selectedIds.size === 0) {
-                showToast('Bạn chưa chọn bức ảnh nào! Hãy bấm vào biểu tượng trái tim trên ảnh.', 'error');
-                return;
-            }
-            document.getElementById('export-total-count').textContent = APP_STATE.selectedIds.size;
-            updateExportTextarea();
-            openModal('modal-finish-selection');
-        }
-
-        function updateExportTextarea() {
-            const extMode = document.getElementById('export-ext-mode').value;
-            const sepMode = document.getElementById('export-sep-mode').value;
-
-            const selectedPhotos = APP_STATE.photos.filter(p => APP_STATE.selectedIds.has(p.id));
-            const names = selectedPhotos.map(p => extMode === 'no-ext' ? p.baseName : p.name);
-
-            let formatted = '';
-            if (sepMode === 'newline') {
-                formatted = names.join('\n');
-            } else if (sepMode === 'comma') {
-                formatted = names.join(', ');
-            } else if (sepMode === 'lightroom') {
-                // Lightroom Library Filter accepts comma/space separated base names
-                formatted = selectedPhotos.map(p => p.baseName).join(', ');
-            }
-
-            document.getElementById('export-result-textarea').value = formatted;
-        }
-
-        function copyExportList() {
-            const textarea = document.getElementById('export-result-textarea');
-            textarea.select();
-            textarea.setSelectionRange(0, 99999);
-            document.execCommand('copy');
-            showToast(`Đã copy danh sách ${APP_STATE.selectedIds.size} ảnh! Hãy dán gửi cho Studio.`, 'success');
-        }
-
-        function downloadExportTxt() {
-            const content = document.getElementById('export-result-textarea').value;
-            const header = `ALBUM: ${APP_STATE.config.title}\nSO LUONG CHON: ${APP_STATE.selectedIds.size} anh\n----------------------------------------\n`;
-            const blob = new Blob([header + content], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            const safeName = APP_STATE.config.title.replace(/[^a-zA-Z0-9-_]/g, '_') || 'Danh_Sach_Chon';
-            a.href = url;
-            a.download = `${safeName}_${APP_STATE.selectedIds.size}anh.txt`;
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        // --- TAB 3: DESKTOP FILE FILTER & COPY (FILE SYSTEM ACCESS API) ---
-        function importFromCurrentGallery() {
-            if (APP_STATE.selectedIds.size === 0) {
-                showToast('Chưa có ảnh nào được chọn ở Tab Giao diện Khách.', 'info');
-                return;
-            }
-            const selectedPhotos = APP_STATE.photos.filter(p => APP_STATE.selectedIds.has(p.id));
-            document.getElementById('desktop-filenames-input').value = selectedPhotos.map(p => p.name).join('\n');
-            parseDesktopFilenames();
-            showToast(`Đã nhập ${selectedPhotos.length} tên ảnh từ Tab Khách!`, 'success');
-        }
-
-        function parseDesktopFilenames() {
-            const raw = document.getElementById('desktop-filenames-input').value;
-            // Split by newlines, commas, semicolons, tabs, or multiple spaces
-            const tokens = raw
-                .split(/[\n\r,;\t]+/)
-                .map(t => t.trim())
-                .filter(t => t.length > 0 && !t.startsWith('---') && !t.startsWith('ALBUM:') && !t.startsWith('SO LUONG'));
-
-            // Deduplicate case-insensitively
-            const unique = [...new Set(tokens)];
-            APP_STATE.desktop.parsedTargets = unique;
-            document.getElementById('parsed-count-badge').textContent = unique.length;
-        }
-
-        function toggleCustomDest(show) {
-            const btn = document.getElementById('btn-pick-dest');
-            if (show) btn.classList.remove('hidden');
-            else btn.classList.add('hidden');
-        }
-
-        async function pickSourceDirectory() {
-            if (!('showDirectoryPicker' in window)) {
-                showToast('Trình duyệt của bạn không hỗ trợ chọn thư mục. Vui lòng dùng Chrome hoặc Edge trên máy tính!', 'error');
-                return;
-            }
-            try {
-                const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
-                APP_STATE.desktop.sourceDirHandle = handle;
-                document.getElementById('source-folder-label').textContent = `Thư mục nguồn: ${handle.name}`;
-                document.getElementById('source-folder-label').classList.add('text-emerald-300', 'font-semibold');
-            } catch (err) {
-                if (err.name !== 'AbortError') {
-                    showToast('Không thể mở thư mục: ' + err.message, 'error');
-                }
-            }
-        }
-
-        async function pickDestDirectory() {
-            if (!('showDirectoryPicker' in window)) return;
-            try {
-                const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
-                APP_STATE.desktop.destDirHandle = handle;
-                document.getElementById('dest-folder-label').textContent = `Thư mục đích: ${handle.name}`;
-                document.getElementById('dest-folder-label').classList.add('text-amber-300', 'font-semibold');
-            } catch (err) {
-                if (err.name !== 'AbortError') {
-                    showToast('Không thể mở thư mục đích: ' + err.message, 'error');
-                }
-            }
-        }
-
-        async function collectMatchingFilesRecursive(dirHandle, targetMap, ignoreExt, recursive, results = []) {
-            for await (const entry of dirHandle.values()) {
-                if (entry.kind === 'file') {
-                    const lowerName = entry.name.toLowerCase();
-                    const lookupKey = ignoreExt ? parseFileParts(lowerName).baseName : lowerName;
-                    if (targetMap.has(lookupKey)) {
-                        results.push(entry);
-                        targetMap.get(lookupKey).matched = true;
-                    }
-                } else if (entry.kind === 'directory' && recursive && entry.name !== 'Anh_Khach_Chon') {
-                    await collectMatchingFilesRecursive(entry, targetMap, ignoreExt, recursive, results);
-                }
-            }
-            return results;
-        }
-
-        async function startFilterAndCopy() {
-            parseDesktopFilenames();
-            const targets = APP_STATE.desktop.parsedTargets;
-            const sourceHandle = APP_STATE.desktop.sourceDirHandle;
-            const ignoreExt = document.getElementById('desktop-ignore-ext').checked;
-            const recursiveScan = document.getElementById('desktop-recursive-scan').checked;
-            const destMode = document.querySelector('input[name="dest-mode"]:checked').value;
-
-            if (targets.length === 0) {
-                showToast('Vui lòng dán danh sách tên ảnh khách đã chọn vào ô Bước 1!', 'error');
-                return;
-            }
-            if (!sourceHandle) {
-                showToast('Vui lòng chọn Thư mục nguồn chứa ảnh gốc trên máy tính!', 'error');
-                return;
-            }
-            if (destMode === 'custom' && !APP_STATE.desktop.destDirHandle) {
-                showToast('Vui lòng chọn Thư mục đích!', 'error');
-                return;
-            }
-
-            const btnRun = document.getElementById('btn-run-copy');
-            btnRun.disabled = true;
-            btnRun.classList.add('opacity-60');
-
-            const reportCard = document.getElementById('desktop-report-card');
-            reportCard.classList.remove('hidden');
-            document.getElementById('missing-files-box').classList.add('hidden');
-            document.getElementById('copy-status-title').textContent = 'Đang quét thư mục nguồn...';
-
-            try {
-                // Prepare destination directory handle
-                let targetDirHandle = APP_STATE.desktop.destDirHandle;
-                if (destMode === 'subfolder') {
-                    targetDirHandle = await sourceHandle.getDirectoryHandle('Anh_Khach_Chon', { create: true });
-                }
-
-                // Build normalized lookup map from target names
-                const targetMap = new Map();
-                targets.forEach(raw => {
-                    const lower = raw.toLowerCase();
-                    const key = ignoreExt ? parseFileParts(lower).baseName : lower;
-                    targetMap.set(key, { rawTarget: raw, matched: false });
-                });
-
-                // Scan files in source folder (supports recursive subfolder scan & RAW+JPG pairing)
-                const filesToCopy = await collectMatchingFilesRecursive(sourceHandle, targetMap, ignoreExt, recursiveScan, []);
-
-                // Copy matched files
-                let copiedCount = 0;
-                let totalBytes = 0;
-                const totalToCopy = filesToCopy.length;
-
-                document.getElementById('copy-status-title').textContent = `Đang chép ${totalToCopy} file ảnh...`;
-
-                for (let i = 0; i < totalToCopy; i++) {
-                    const fileHandle = filesToCopy[i];
-                    const file = await fileHandle.getFile();
-                    const newFileHandle = await targetDirHandle.getFileHandle(file.name, { create: true });
-                    const writable = await newFileHandle.createWritable();
-                    await writable.write(file);
-                    await writable.close();
-
-                    copiedCount++;
-                    totalBytes += file.size;
-
-                    const pct = Math.round((copiedCount / totalToCopy) * 100);
-                    document.getElementById('copy-progress-bar').style.width = `${pct}%`;
-                    document.getElementById('copy-percent-text').textContent = `${pct}%`;
-                    document.getElementById('stat-copied').textContent = copiedCount;
-                    document.getElementById('stat-size').textContent = formatBytes(totalBytes);
-                }
-
-                // Calculate missing targets
-                const missingList = [];
-                targetMap.forEach((val) => {
-                    if (!val.matched) missingList.push(val.rawTarget);
-                });
-
-                document.getElementById('stat-missing').textContent = missingList.length;
-                if (totalToCopy === 0) {
-                    document.getElementById('copy-progress-bar').style.width = '100%';
-                    document.getElementById('copy-percent-text').textContent = '100%';
-                }
-
-                if (missingList.length > 0) {
-                    document.getElementById('missing-files-box').classList.remove('hidden');
-                    document.getElementById('missing-files-list').textContent = missingList.join(', ');
-                }
-
-                document.getElementById('copy-status-title').textContent = `Hoàn tất! Đã chép vào thư mục "${targetDirHandle.name}"`;
-                showToast(`Hoàn tất! Đã lọc và chép thành công ${copiedCount} file ảnh.`, 'success');
-
-            } catch (err) {
-                console.error(err);
-                document.getElementById('copy-status-title').textContent = 'Có lỗi xảy ra khi chép file';
-                showToast('Lỗi: ' + err.message, 'error');
-            } finally {
-                btnRun.disabled = false;
-                btnRun.classList.remove('opacity-60');
-            }
-        }
-
-        function formatBytes(bytes) {
-            if (bytes === 0) return '0 MB';
-            const mb = bytes / (1024 * 1024);
-            if (mb >= 1024) return (mb / 1024).toFixed(2) + ' GB';
-            return mb.toFixed(1) + ' MB';
-        }
-
-        // --- MODAL & TOAST UTILITIES ---
-        function openModal(id) {
-            document.getElementById(id).classList.remove('hidden');
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-
-            const colors = {
-                success: 'bg-zinc-900 border-emerald-500/50 text-emerald-200',
-                error: 'bg-zinc-900 border-rose-500/50 text-rose-200',
-                info: 'bg-zinc-900 border-amber-500/50 text-amber-200'
-            };
-
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs font-medium transition-all duration-300 translate-x-4 opacity-0 ${colors[type] || colors.info}`;
-            toast.innerHTML = `<span>${message}</span>`;
-
-            container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-x-4', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-x-4');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-    </script>
-</body>
-</html>
+// ... existing code ... -->
