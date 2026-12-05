@@ -1,1 +1,1603 @@
-const _0x539871=_0x73e3;(function(_0x520b8d,_0x4513aa){const _0xe76510=_0x73e3,_0x49e084=_0x520b8d();while(!![]){try{const _0x569319=parseInt(_0xe76510(0x31b))/0x1*(-parseInt(_0xe76510(0x173))/0x2)+-parseInt(_0xe76510(0x278))/0x3*(parseInt(_0xe76510(0x2e5))/0x4)+parseInt(_0xe76510(0x2ed))/0x5*(-parseInt(_0xe76510(0x2e3))/0x6)+parseInt(_0xe76510(0x20e))/0x7+parseInt(_0xe76510(0x35e))/0x8*(-parseInt(_0xe76510(0x26b))/0x9)+-parseInt(_0xe76510(0x24b))/0xa+parseInt(_0xe76510(0x176))/0xb;if(_0x569319===_0x4513aa)break;else _0x49e084['push'](_0x49e084['shift']());}catch(_0x4d6eee){_0x49e084['push'](_0x49e084['shift']());}}}(_0x333c,0x69cf5));const DEFAULT_GDRIVE_API_KEY='AIzaSyBCkZcE5w0VKVSWAYkKLMBjJ6tgH1n3IBA';function refreshIcons(){const _0x363529=_0x73e3;try{window[_0x363529(0x218)]&&typeof window[_0x363529(0x218)][_0x363529(0x1db)]===_0x363529(0x2a1)&&window['lucide']['createIcons']();}catch(_0x2e1164){console[_0x363529(0x188)]('Lucide\x20icon\x20render\x20skipped:',_0x2e1164);}}const DEMO_PHOTOS=[{'id':_0x539871(0x32d),'name':'MINIMAL_0101.JPG','baseName':_0x539871(0x2e4),'folderName':_0x539871(0x307),'thumbUrl':_0x539871(0x180),'fullUrl':_0x539871(0x18d),'downloadUrl':_0x539871(0x18d)},{'id':_0x539871(0x241),'name':_0x539871(0x33b),'baseName':_0x539871(0x260),'folderName':_0x539871(0x307),'thumbUrl':_0x539871(0x20b),'fullUrl':'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600&q=90','downloadUrl':'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600&q=90'},{'id':'demo_03','name':'MINIMAL_0103.JPG','baseName':_0x539871(0x35a),'folderName':_0x539871(0x307),'thumbUrl':'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=700&q=80','fullUrl':_0x539871(0x19f),'downloadUrl':'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=90'},{'id':_0x539871(0x362),'name':_0x539871(0x2d5),'baseName':_0x539871(0x261),'folderName':_0x539871(0x307),'thumbUrl':'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80','fullUrl':_0x539871(0x1e8),'downloadUrl':_0x539871(0x1e8)},{'id':_0x539871(0x250),'name':_0x539871(0x1d7),'baseName':_0x539871(0x2b2),'folderName':'02.\x20Ngoại\x20Cảnh','thumbUrl':_0x539871(0x340),'fullUrl':_0x539871(0x319),'downloadUrl':_0x539871(0x319)},{'id':'demo_06','name':'MINIMAL_0202.JPG','baseName':'MINIMAL_0202','folderName':_0x539871(0x211),'thumbUrl':'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=80','fullUrl':'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1600&q=90','downloadUrl':_0x539871(0x359)},{'id':'demo_07','name':_0x539871(0x1bf),'baseName':'MINIMAL_0203','folderName':'02.\x20Ngoại\x20Cảnh','thumbUrl':_0x539871(0x2cc),'fullUrl':_0x539871(0x1d0),'downloadUrl':_0x539871(0x1d0)},{'id':_0x539871(0x26f),'name':_0x539871(0x1b1),'baseName':_0x539871(0x32e),'folderName':'02.\x20Ngoại\x20Cảnh','thumbUrl':_0x539871(0x177),'fullUrl':_0x539871(0x343),'downloadUrl':'https://images.unsplash.com/photo-1529636798458-92182e662485?w=1600&q=90'},{'id':_0x539871(0x234),'name':_0x539871(0x1d6),'baseName':_0x539871(0x164),'folderName':_0x539871(0x26e),'thumbUrl':'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=80','fullUrl':_0x539871(0x168),'downloadUrl':'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=90'},{'id':_0x539871(0x28e),'name':_0x539871(0x16d),'baseName':'MINIMAL_0302','folderName':_0x539871(0x26e),'thumbUrl':'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=700&q=80','fullUrl':_0x539871(0x1f8),'downloadUrl':_0x539871(0x1f8)},{'id':_0x539871(0x253),'name':_0x539871(0x2c4),'baseName':_0x539871(0x318),'folderName':_0x539871(0x26e),'thumbUrl':_0x539871(0x1c4),'fullUrl':_0x539871(0x1c8),'downloadUrl':_0x539871(0x1c8)},{'id':_0x539871(0x239),'name':_0x539871(0x2bd),'baseName':_0x539871(0x20d),'folderName':_0x539871(0x26e),'thumbUrl':_0x539871(0x2dc),'fullUrl':_0x539871(0x1d1),'downloadUrl':'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600&q=90'}],APP_STATE={'currentTab':_0x539871(0x353),'albumConfig':{'title':_0x539871(0x195),'studio':'Minimal\x20Studio','folderId':'','maxSelect':0x0,'password':'','allowDownload':!![],'showFilename':!![],'note':'','isDemo':![]},'photos':[],'folderTabs':[],'activeFolderTab':_0x539871(0x2d9),'selectedIds':new Set(),'currentFilter':_0x539871(0x1ee),'lightboxIndex':0x0,'filteredPhotosCache':[],'sourceDirHandle':null,'destDirHandle':null,'parsedFilterTargets':new Set(),'lastMissingNames':[],'driveCheckTimer':null,'detectedDriveFolderName':'','mobileGridCols':0x2};function toggleMobileGridColumns(){const _0x33e882=_0x539871,_0x3bf873=document[_0x33e882(0x2e7)]('gallery-photo-grid'),_0x8feb51=document[_0x33e882(0x2e7)](_0x33e882(0x345));if(!_0x3bf873||!_0x8feb51)return;APP_STATE[_0x33e882(0x1b8)]===0x2?(APP_STATE['mobileGridCols']=0x1,_0x3bf873['classList'][_0x33e882(0x27f)](_0x33e882(0x1c7)),_0x3bf873[_0x33e882(0x20f)]['add'](_0x33e882(0x191)),_0x8feb51[_0x33e882(0x26a)]=_0x33e882(0x1c2)):(APP_STATE[_0x33e882(0x1b8)]=0x2,_0x3bf873[_0x33e882(0x20f)][_0x33e882(0x27f)](_0x33e882(0x191)),_0x3bf873[_0x33e882(0x20f)][_0x33e882(0x246)](_0x33e882(0x1c7)),_0x8feb51[_0x33e882(0x26a)]=_0x33e882(0x1f0));}window[_0x539871(0x1b6)]=function(){const _0x5124aa=_0x539871;initAntiDevToolsProtection(),refreshIcons();if(!('showDirectoryPicker'in window)){const _0x424438=document[_0x5124aa(0x2e7)](_0x5124aa(0x1b7));if(_0x424438)_0x424438['classList'][_0x5124aa(0x27f)](_0x5124aa(0x356));}handleUrlHashRouting(),window[_0x5124aa(0x257)](_0x5124aa(0x1ac),handleUrlHashRouting),window['addEventListener']('popstate',handleUrlHashRouting),setupKeyboardAndTouchListeners();};function _0x73e3(_0x1b9446,_0x251879){_0x1b9446=_0x1b9446-0x159;const _0x333c25=_0x333c();let _0x73e3c5=_0x333c25[_0x1b9446];return _0x73e3c5;}function initAntiDevToolsProtection(){const _0x140975=_0x539871;document[_0x140975(0x257)](_0x140975(0x2a6),function(_0x5668c2){const _0x54599d=_0x140975,_0x70d995=_0x5668c2[_0x54599d(0x237)]&&_0x5668c2[_0x54599d(0x237)][_0x54599d(0x25c)]?_0x5668c2['target'][_0x54599d(0x25c)]['toUpperCase']():'';if(_0x70d995===_0x54599d(0x2b0)||_0x70d995==='TEXTAREA')return;_0x5668c2['preventDefault']();}),document['addEventListener'](_0x140975(0x29d),function(_0x1afd20){const _0x5badd3=_0x140975,_0x3a5070=(_0x1afd20[_0x5badd3(0x210)]||'')['toUpperCase']();if(_0x1afd20['keyCode']===0x7b||_0x3a5070===_0x5badd3(0x18b))return _0x1afd20[_0x5badd3(0x360)](),_0x1afd20[_0x5badd3(0x2c2)](),![];if((_0x1afd20[_0x5badd3(0x2ba)]||_0x1afd20['metaKey'])&&_0x1afd20[_0x5badd3(0x1ba)]&&['I','J','C','K'][_0x5badd3(0x32a)](_0x3a5070))return _0x1afd20[_0x5badd3(0x360)](),_0x1afd20['stopPropagation'](),![];if(_0x1afd20[_0x5badd3(0x186)]&&_0x1afd20['altKey']&&['I','J','C','U'][_0x5badd3(0x32a)](_0x3a5070))return _0x1afd20['preventDefault'](),_0x1afd20[_0x5badd3(0x2c2)](),![];if((_0x1afd20[_0x5badd3(0x2ba)]||_0x1afd20[_0x5badd3(0x186)])&&['U','S']['includes'](_0x3a5070))return _0x1afd20[_0x5badd3(0x360)](),_0x1afd20[_0x5badd3(0x2c2)](),![];},!![]);const _0x7f5837=function(){},_0x3c00ce=['log','debug','info',_0x140975(0x188),_0x140975(0x1d2),_0x140975(0x2eb),_0x140975(0x299),_0x140975(0x309),_0x140975(0x283),'group',_0x140975(0x1fd),_0x140975(0x223),_0x140975(0x17e),_0x140975(0x1ab),_0x140975(0x2d6),'profileEnd',_0x140975(0x314)];try{_0x3c00ce[_0x140975(0x32c)](function(_0x56c28f){const _0x366ae2=_0x140975;window[_0x366ae2(0x2ad)]&&typeof window[_0x366ae2(0x2ad)][_0x56c28f]===_0x366ae2(0x2a1)&&(window[_0x366ae2(0x2ad)][_0x56c28f]=_0x7f5837);});}catch(_0x4a8695){}let _0x5ba41b=![];const _0x201441=function(){const _0x5e2478=_0x140975;if(!_0x5ba41b){_0x5ba41b=!![];try{console[_0x5e2478(0x2b4)]();}catch(_0x473666){}const _0x1fcade=document['createElement'](_0x5e2478(0x30b));_0x1fcade['id']=_0x5e2478(0x2ca),_0x1fcade[_0x5e2478(0x1da)]['cssText']=_0x5e2478(0x22f),_0x1fcade['innerHTML']=_0x5e2478(0x2e6),document[_0x5e2478(0x28c)][_0x5e2478(0x1a8)](_0x1fcade);}(function(){return![];}['constructor'](_0x5e2478(0x31f))[_0x5e2478(0x310)]());};setInterval(function(){const _0x397c7a=_0x140975,_0xd7afd9=window[_0x397c7a(0x2e0)]-window['innerWidth']>0xaa,_0x5a58bf=window[_0x397c7a(0x30c)]-window[_0x397c7a(0x16e)]>0xaa;(_0xd7afd9||_0x5a58bf)&&_0x201441();},0x3e8);const _0x16378f=new Image();Object[_0x140975(0x317)](_0x16378f,'id',{'get':function(){return _0x201441(),'';}}),setInterval(function(){const _0x5968db=_0x140975;try{_0x7f5837(_0x16378f),window['console']&&window['console'][_0x5968db(0x309)]&&window['console'][_0x5968db(0x309)](_0x16378f);}catch(_0x12adda){}},0x5dc);}function showToast(_0x33f27b,_0x1f6f1c=_0x539871(0x2ff)){const _0x47f164=_0x539871,_0x5645d5=document[_0x47f164(0x2e7)]('toast-container');if(!_0x5645d5)return;const _0x54d302=document[_0x47f164(0x2c0)](_0x47f164(0x30b)),_0x4a6161={'success':'bg-emerald-950/95\x20border-emerald-500/50\x20text-emerald-200','error':'bg-rose-950/95\x20border-rose-500/50\x20text-rose-200','warning':_0x47f164(0x171),'info':_0x47f164(0x23f)},_0x44b9ac={'success':'check-circle-2','error':_0x47f164(0x25d),'warning':'alert-triangle','info':_0x47f164(0x2ff)};_0x54d302[_0x47f164(0x1e0)]='pointer-events-auto\x20flex\x20items-center\x20gap-2.5\x20px-4\x20py-3\x20rounded-xl\x20border\x20shadow-xl\x20text-xs\x20font-medium\x20backdrop-blur-md\x20transition-all\x20duration-300\x20'[_0x47f164(0x198)](_0x4a6161[_0x1f6f1c]||_0x4a6161[_0x47f164(0x2ff)]),_0x54d302[_0x47f164(0x331)]=_0x47f164(0x316)['concat'](_0x44b9ac[_0x1f6f1c]||_0x47f164(0x2ff),_0x47f164(0x22d))[_0x47f164(0x198)](_0x33f27b,'</span>'),_0x5645d5[_0x47f164(0x1a8)](_0x54d302),refreshIcons(),setTimeout(()=>{const _0x3930a2=_0x47f164;_0x54d302[_0x3930a2(0x1da)]['opacity']='0',_0x54d302['style'][_0x3930a2(0x2e2)]=_0x3930a2(0x178),setTimeout(()=>_0x54d302['remove'](),0x12c);},0xdac);}function switchTab(_0x5923af){const _0x550765=_0x539871;APP_STATE[_0x550765(0x255)]=_0x5923af,[_0x550765(0x353),_0x550765(0x275),_0x550765(0x19b)][_0x550765(0x32c)](_0x442aaf=>{const _0x5c3683=_0x550765,_0x1f8370=document[_0x5c3683(0x2e7)]('view-'[_0x5c3683(0x198)](_0x442aaf)),_0x51676d=document['getElementById'](_0x5c3683(0x2bc)[_0x5c3683(0x198)](_0x442aaf));if(_0x1f8370)_0x1f8370[_0x5c3683(0x20f)][_0x5c3683(0x267)](_0x5c3683(0x356),_0x442aaf!==_0x5923af);_0x51676d&&(_0x442aaf===_0x5923af?_0x51676d[_0x5c3683(0x1e0)]=_0x5c3683(0x204):_0x51676d[_0x5c3683(0x1e0)]='nav-tab-btn\x20px-2\x20sm:px-4\x20py-2\x20sm:py-1.5\x20rounded-lg\x20text-[11px]\x20sm:text-sm\x20font-medium\x20transition-all\x20flex\x20items-center\x20justify-center\x20gap-1.5\x20whitespace-nowrap\x20text-zinc-400\x20hover:text-white');}),_0x5923af===_0x550765(0x275)&&APP_STATE[_0x550765(0x2b6)][_0x550765(0x268)]===0x0&&!APP_STATE[_0x550765(0x336)][_0x550765(0x1c5)]&&loadDemoGallery(!![]),refreshIcons();}function extractDriveFolderId(_0x13c4e1){const _0x1f3e01=_0x539871;if(!_0x13c4e1)return'';const _0x89c98c=_0x13c4e1[_0x1f3e01(0x292)]();if(/^[a-zA-Z0-9_-]{20,}$/['test'](_0x89c98c))return _0x89c98c;const _0x571bea=_0x89c98c[_0x1f3e01(0x295)](/\/folders\/([a-zA-Z0-9_-]+)/);if(_0x571bea&&_0x571bea[0x1])return _0x571bea[0x1];const _0xdee04b=_0x89c98c['match'](/[?&]id=([a-zA-Z0-9_-]+)/);if(_0xdee04b&&_0xdee04b[0x1])return _0xdee04b[0x1];return'';}function debouncedCheckDriveLink(){const _0x541521=_0x539871;clearTimeout(APP_STATE['driveCheckTimer']);const _0x5a810b=document[_0x541521(0x2e7)]('cfg-drive-link')['value'],_0x407e0e=document[_0x541521(0x2e7)](_0x541521(0x1ec)),_0x5288da=extractDriveFolderId(_0x5a810b);APP_STATE[_0x541521(0x249)]='';if(!_0x5a810b[_0x541521(0x292)]()){_0x407e0e[_0x541521(0x26a)]=_0x541521(0x311),_0x407e0e['className']=_0x541521(0x324);return;}if(!_0x5288da){_0x407e0e[_0x541521(0x26a)]=_0x541521(0x16b),_0x407e0e['className']=_0x541521(0x1a3);return;}_0x407e0e[_0x541521(0x26a)]=_0x541521(0x1c9),_0x407e0e['className']='text-[11px]\x20font-medium\x20text-amber-400',APP_STATE[_0x541521(0x26d)]=setTimeout(async()=>{const _0x280ad1=_0x541521;try{const [_0x1f6129,_0x34a623]=await Promise[_0x280ad1(0x1ee)]([fetchDriveRootFolderName(_0x5288da),fetchDriveAlbumStructure(_0x5288da)]);if(_0x1f6129){APP_STATE[_0x280ad1(0x249)]=_0x1f6129;const _0x1d261a=document[_0x280ad1(0x2e7)]('cfg-album-title');_0x1d261a&&!_0x1d261a[_0x280ad1(0x1ea)][_0x280ad1(0x292)]()&&(_0x1d261a['placeholder']=_0x280ad1(0x256)[_0x280ad1(0x198)](_0x1f6129));}if(_0x34a623&&_0x34a623[_0x280ad1(0x268)]>0x0){const _0x35f9a3=new Set(_0x34a623[_0x280ad1(0x327)](_0x22a609=>_0x22a609['folderName']))[_0x280ad1(0x355)],_0x8fc02e=_0x35f9a3>0x1?'\x20('['concat'](_0x35f9a3,_0x280ad1(0x297)):'',_0x1057cd=_0x1f6129?'\x22'[_0x280ad1(0x198)](_0x1f6129,_0x280ad1(0x259)):'';_0x407e0e[_0x280ad1(0x26a)]='✓\x20'[_0x280ad1(0x198)](_0x1057cd,_0x280ad1(0x1c6))['concat'](_0x34a623[_0x280ad1(0x268)],'\x20ảnh')[_0x280ad1(0x198)](_0x8fc02e),_0x407e0e[_0x280ad1(0x1e0)]=_0x280ad1(0x280);}else _0x407e0e[_0x280ad1(0x26a)]=_0x1f6129?_0x280ad1(0x1fc)['concat'](_0x1f6129,_0x280ad1(0x1b4)):_0x280ad1(0x31a),_0x407e0e[_0x280ad1(0x1e0)]=_0x280ad1(0x1b2);}catch(_0x5090e6){_0x407e0e[_0x280ad1(0x26a)]=_0x280ad1(0x34e),_0x407e0e[_0x280ad1(0x1e0)]=_0x280ad1(0x1d5);}},0x258);}function encodePayload(_0x2be1df){const _0x4de271=_0x539871,_0x34e5ee={'f':_0x2be1df['f']};if(_0x2be1df['t'])_0x34e5ee['t']=_0x2be1df['t'];if(_0x2be1df['s']&&_0x2be1df['s']!==_0x4de271(0x1ca))_0x34e5ee['s']=_0x2be1df['s'];if(_0x2be1df['m']&&_0x2be1df['m']>0x0)_0x34e5ee['m']=_0x2be1df['m'];if(_0x2be1df['p'])_0x34e5ee['p']=_0x2be1df['p'];if(_0x2be1df['d']===0x0)_0x34e5ee['d']=0x0;if(_0x2be1df['fn']===0x0)_0x34e5ee['fn']=0x0;if(_0x2be1df['n'])_0x34e5ee['n']=_0x2be1df['n'];if(Object[_0x4de271(0x294)](_0x34e5ee)[_0x4de271(0x268)]===0x1)return _0x34e5ee['f'];const _0x206957=JSON['stringify'](_0x34e5ee);if(window[_0x4de271(0x2b3)]&&typeof LZString[_0x4de271(0x364)]===_0x4de271(0x2a1))return'z_'[_0x4de271(0x198)](LZString[_0x4de271(0x364)](_0x206957));const _0x47bcaf=new TextEncoder()[_0x4de271(0x1cf)](_0x206957);let _0x3fafd2='';return _0x47bcaf[_0x4de271(0x32c)](_0x2f2918=>_0x3fafd2+=String[_0x4de271(0x15e)](_0x2f2918)),btoa(_0x3fafd2)['replace'](/\+/g,'-')['replace'](/\//g,'_')[_0x4de271(0x1cd)](/=+$/,'');}function decodePayload(_0x5016b1){const _0xdf5732=_0x539871;if(/^[a-zA-Z0-9_-]{20,}$/[_0xdf5732(0x1fe)](_0x5016b1))return{'f':_0x5016b1};if(_0x5016b1['startsWith']('f:'))return{'f':_0x5016b1[_0xdf5732(0x236)](0x2)};if((_0x5016b1[_0xdf5732(0x205)]('z_')||_0x5016b1['startsWith']('z:'))&&window[_0xdf5732(0x2b3)]&&typeof LZString[_0xdf5732(0x35f)]===_0xdf5732(0x2a1)){const _0x5492a4=LZString[_0xdf5732(0x35f)](_0x5016b1[_0xdf5732(0x236)](0x2));if(_0x5492a4)return JSON['parse'](_0x5492a4);}let _0x217f8c=_0x5016b1[_0xdf5732(0x1cd)](/-/g,'+')['replace'](/_/g,'/');while(_0x217f8c[_0xdf5732(0x268)]%0x4)_0x217f8c+='=';const _0x1ed0d0=atob(_0x217f8c),_0x50e2a2=new Uint8Array(_0x1ed0d0[_0xdf5732(0x268)]);for(let _0x245a4f=0x0;_0x245a4f<_0x1ed0d0[_0xdf5732(0x268)];_0x245a4f++)_0x50e2a2[_0x245a4f]=_0x1ed0d0['charCodeAt'](_0x245a4f);return JSON[_0xdf5732(0x263)](new TextDecoder()['decode'](_0x50e2a2));}async function generateSharePage(){const _0x84e8f4=_0x539871,_0x1e7dc6=document[_0x84e8f4(0x2e7)](_0x84e8f4(0x2a3))[_0x84e8f4(0x1ea)][_0x84e8f4(0x292)](),_0x390334=extractDriveFolderId(_0x1e7dc6);if(!_0x390334){showToast(_0x84e8f4(0x2f4),_0x84e8f4(0x1d2)),document[_0x84e8f4(0x2e7)](_0x84e8f4(0x2a3))[_0x84e8f4(0x19d)]();return;}let _0x184c56=document[_0x84e8f4(0x2e7)]('cfg-album-title')[_0x84e8f4(0x1ea)][_0x84e8f4(0x292)]();if(!_0x184c56){const _0x14c5eb=APP_STATE['detectedDriveFolderName']||await fetchDriveRootFolderName(_0x390334);_0x14c5eb&&(APP_STATE['detectedDriveFolderName']=_0x14c5eb,_0x184c56=_0x14c5eb);}const _0x58a809=_0x184c56||_0x84e8f4(0x195),_0x11134a=document['getElementById']('cfg-studio-name')['value'][_0x84e8f4(0x292)]()||'Minimal\x20Studio',_0x3070d1=document[_0x84e8f4(0x2e7)](_0x84e8f4(0x2ce))[_0x84e8f4(0x1ea)]['trim'](),_0x2be35e=_0x3070d1===''?0x0:parseInt(_0x3070d1,0xa)||0x0,_0x3546a4=document['getElementById']('cfg-password')[_0x84e8f4(0x1ea)]['trim'](),_0x31696e=document['getElementById'](_0x84e8f4(0x34f))[_0x84e8f4(0x1a2)],_0xc9db6c=document[_0x84e8f4(0x2e7)](_0x84e8f4(0x342))[_0x84e8f4(0x1a2)],_0x5eaaaf=document['getElementById'](_0x84e8f4(0x34b))['value'][_0x84e8f4(0x292)](),_0x2eeae9=document[_0x84e8f4(0x2e7)](_0x84e8f4(0x1f4));_0x2eeae9&&!_0x2eeae9['value']['trim']()&&_0x184c56&&(_0x2eeae9[_0x84e8f4(0x1ea)]=''[_0x84e8f4(0x198)](_0x184c56,_0x84e8f4(0x1df)));const _0x3641ab=document[_0x84e8f4(0x2e7)](_0x84e8f4(0x2fe))[_0x84e8f4(0x1ea)][_0x84e8f4(0x292)](),_0x5d67d0={'t':_0x3641ab,'s':_0x11134a,'f':_0x390334,'m':_0x2be35e,'p':_0x3546a4,'d':_0x31696e?0x1:0x0,'fn':_0xc9db6c?0x1:0x0,'n':_0x5eaaaf},_0xc8c790=encodePayload(_0x5d67d0),_0x66f9f1=''[_0x84e8f4(0x198)](window['location'][_0x84e8f4(0x183)])['concat'](window[_0x84e8f4(0x33c)][_0x84e8f4(0x201)])['replace'](/\/index\.html$/i,'/'),_0x5d8d33=''['concat'](_0x66f9f1,'?a=')[_0x84e8f4(0x198)](_0xc8c790),_0x303b2e=document[_0x84e8f4(0x2e7)](_0x84e8f4(0x245));_0x303b2e[_0x84e8f4(0x1ea)]=_0x5d8d33,_0x303b2e[_0x84e8f4(0x2ae)][_0x84e8f4(0x27c)]=_0x5d8d33;const _0x5ddbff=document[_0x84e8f4(0x2e7)]('short-link-badge');_0x5ddbff&&(_0x5ddbff['textContent']='Tên\x20miền\x20chính\x20chủ\x20•\x20'[_0x84e8f4(0x198)](_0x5d8d33[_0x84e8f4(0x268)],_0x84e8f4(0x207)),_0x5ddbff[_0x84e8f4(0x1e0)]=_0x84e8f4(0x280));document[_0x84e8f4(0x2e7)](_0x84e8f4(0x29f))[_0x84e8f4(0x20f)][_0x84e8f4(0x246)](_0x84e8f4(0x356)),document['getElementById'](_0x84e8f4(0x167))['classList'][_0x84e8f4(0x27f)](_0x84e8f4(0x356)),renderQRCodeBox(_0x5d8d33),APP_STATE['albumConfig']={'title':_0x58a809,'studio':_0x11134a,'folderId':_0x390334,'maxSelect':_0x2be35e,'password':_0x3546a4,'allowDownload':_0x31696e,'showFilename':_0xc9db6c,'note':_0x5eaaaf,'isDemo':![]},refreshIcons();if(window['innerWidth']<0x400){const _0x469ecd=document[_0x84e8f4(0x2e7)](_0x84e8f4(0x21b));if(_0x469ecd)_0x469ecd[_0x84e8f4(0x285)]({'behavior':'smooth','block':_0x84e8f4(0x30f)});}showToast(_0x84e8f4(0x251),_0x84e8f4(0x221));}function renderQRCodeBox(_0xe0009a){const _0x3a6652=_0x539871,_0x5c7f12=document[_0x3a6652(0x2e7)]('qrcode-canvas');if(!_0x5c7f12)return;_0x5c7f12[_0x3a6652(0x331)]='',new QRCode(_0x5c7f12,{'text':_0xe0009a,'width':0xb8,'height':0xb8,'colorDark':_0x3a6652(0x1e6),'colorLight':'#ffffff','correctLevel':QRCode[_0x3a6652(0x1ef)]['M']});}function copyShareUrl(){const _0x3dd2b7=_0x539871,_0x445057=document['getElementById'](_0x3dd2b7(0x245));if(!_0x445057||!_0x445057['value']){showToast(_0x3dd2b7(0x338),_0x3dd2b7(0x335));return;}_0x445057[_0x3dd2b7(0x19d)](),_0x445057[_0x3dd2b7(0x322)](),_0x445057[_0x3dd2b7(0x2b7)](0x0,0x1869f);try{const _0x1fa2bc=document[_0x3dd2b7(0x24c)](_0x3dd2b7(0x326));_0x1fa2bc?showToast(_0x3dd2b7(0x351),_0x3dd2b7(0x221)):showToast('Không\x20thể\x20tự\x20động\x20copy,\x20vui\x20lòng\x20giữ\x20vào\x20ô\x20link\x20để\x20sao\x20chép.','warning');}catch(_0xd167ce){showToast('Không\x20thể\x20tự\x20động\x20copy,\x20vui\x20lòng\x20sao\x20chép\x20thủ\x20công.',_0x3dd2b7(0x335));}}function downloadQRCode(){const _0x56bade=_0x539871,_0x4f9f74=document[_0x56bade(0x2e7)](_0x56bade(0x17d));if(!_0x4f9f74)return;const _0x4389ba=_0x4f9f74[_0x56bade(0x2a7)](_0x56bade(0x2df)),_0x17cba0=_0x4f9f74[_0x56bade(0x2a7)](_0x56bade(0x1bd)),_0x3ea1dd=(APP_STATE[_0x56bade(0x336)][_0x56bade(0x162)]||_0x56bade(0x1b5))[_0x56bade(0x1cd)](/[<>:"/\\|?*\x00-\x1F]/g,'')[_0x56bade(0x1cd)](/\s+/g,'_'),_0x3edacc=_0x4126ba=>{const _0x506e1f=_0x56bade,_0x20ec9b=document[_0x506e1f(0x2c0)]('a');_0x20ec9b[_0x506e1f(0x1dd)]=_0x4126ba,_0x20ec9b[_0x506e1f(0x1a7)]=_0x506e1f(0x15a)['concat'](_0x3ea1dd,'.png'),document[_0x506e1f(0x28c)][_0x506e1f(0x1a8)](_0x20ec9b),_0x20ec9b[_0x506e1f(0x181)](),document[_0x506e1f(0x28c)][_0x506e1f(0x214)](_0x20ec9b),showToast(_0x506e1f(0x304),_0x506e1f(0x221));},_0x3b754e=_0x237e2f=>{const _0x164b14=_0x56bade,_0x47a001=0x18,_0x5013b7=_0x237e2f[_0x164b14(0x1c1)]||0xb8,_0x5a5c2e=_0x237e2f['height']||0xb8,_0x491206=document[_0x164b14(0x2c0)]('canvas');_0x491206[_0x164b14(0x1c1)]=_0x5013b7+_0x47a001*0x2,_0x491206[_0x164b14(0x1e1)]=_0x5a5c2e+_0x47a001*0x2;const _0x9cb5bf=_0x491206[_0x164b14(0x17a)]('2d');_0x9cb5bf[_0x164b14(0x22a)]=_0x164b14(0x34c),_0x9cb5bf[_0x164b14(0x25e)](0x0,0x0,_0x491206['width'],_0x491206['height']),_0x9cb5bf[_0x164b14(0x212)](_0x237e2f,_0x47a001,_0x47a001,_0x5013b7,_0x5a5c2e),_0x3edacc(_0x491206[_0x164b14(0x2f8)](_0x164b14(0x357)));};if(_0x4389ba)_0x3b754e(_0x4389ba);else _0x17cba0&&_0x17cba0['src']?_0x17cba0[_0x56bade(0x1f2)]&&_0x17cba0['naturalWidth']>0x0?_0x3b754e(_0x17cba0):_0x17cba0['onload']=()=>_0x3b754e(_0x17cba0):showToast(_0x56bade(0x2ec),'warning');}function previewClientGallery(){const _0x27239f=_0x539871;if(!APP_STATE[_0x27239f(0x336)][_0x27239f(0x1c5)]){showToast(_0x27239f(0x363),_0x27239f(0x335));return;}APP_STATE[_0x27239f(0x290)][_0x27239f(0x2b4)](),switchTab(_0x27239f(0x275)),initClientGalleryUI(),window[_0x27239f(0x33f)]({'top':0x0,'behavior':_0x27239f(0x2a5)});}function loadDemoGallery(_0x1a751c=![]){const _0x4a0bed=_0x539871;APP_STATE['albumConfig']={'title':_0x4a0bed(0x1c3),'studio':'Minimal\x20Studio','folderId':'demo','maxSelect':0x5,'password':'','allowDownload':!![],'showFilename':!![],'note':_0x4a0bed(0x308),'isDemo':!![]},APP_STATE[_0x4a0bed(0x2b6)]=[...DEMO_PHOTOS],APP_STATE[_0x4a0bed(0x290)]=new Set([_0x4a0bed(0x32d),'demo_05','demo_09']),switchTab(_0x4a0bed(0x275)),initClientGalleryUI();if(!_0x1a751c)showToast(_0x4a0bed(0x185),_0x4a0bed(0x2ff));}function handleUrlHashRouting(){const _0x1e832e=_0x539871,_0x53cb3e=new URLSearchParams(window['location'][_0x1e832e(0x182)]),_0x2cd298=_0x53cb3e['get']('a')||_0x53cb3e[_0x1e832e(0x208)]('album'),_0xb95afa=window[_0x1e832e(0x33c)]['hash'],_0x50543a=_0xb95afa&&(_0xb95afa[_0x1e832e(0x205)](_0x1e832e(0x277))||_0xb95afa[_0x1e832e(0x205)]('#album='))?_0xb95afa['replace'](/^#(a|album)=/,'')['trim']():'',_0x335f3f=(_0x2cd298||_0x50543a||'')['trim']();if(!_0x335f3f)return;try{const _0xd3f337=decodePayload(_0x335f3f);APP_STATE[_0x1e832e(0x336)]={'title':_0xd3f337['t']||'','studio':_0xd3f337['s']||_0x1e832e(0x1ca),'folderId':_0xd3f337['f']||'','maxSelect':typeof _0xd3f337['m']===_0x1e832e(0x219)&&_0xd3f337['m']>0x0?_0xd3f337['m']:0x0,'password':_0xd3f337['p']||'','allowDownload':_0xd3f337['d']!==0x0,'showFilename':_0xd3f337['fn']!==0x0,'note':_0xd3f337['n']||'','isDemo':![]};const _0x1f0211=document['getElementById']('studio-nav-tabs');if(_0x1f0211)_0x1f0211[_0x1e832e(0x20f)]['add']('hidden');switchTab('client'),initClientGalleryUI();}catch(_0x61cfe7){showToast(_0x1e832e(0x349),'error');}}function buildFolderTabsFromPhotos(){const _0x2054d3=_0x539871,_0x4936da=new Map();APP_STATE['photos']['forEach'](_0xd62a48=>{const _0x19107f=_0x73e3,_0x1f2fd0=_0xd62a48[_0x19107f(0x2da)]||_0x19107f(0x302);_0x4936da[_0x19107f(0x1d8)](_0x1f2fd0,(_0x4936da[_0x19107f(0x208)](_0x1f2fd0)||0x0)+0x1);}),APP_STATE['folderTabs']=[..._0x4936da[_0x2054d3(0x2a8)]()][_0x2054d3(0x327)](([_0x2fef43,_0x294719])=>({'name':_0x2fef43,'count':_0x294719})),APP_STATE[_0x2054d3(0x2f2)]=_0x2054d3(0x2d9),renderFolderTabsBar();}function renderFolderTabsBar(){const _0x2bc4ef=_0x539871,_0x5d2c6e=document[_0x2bc4ef(0x2e7)](_0x2bc4ef(0x2fd));if(!_0x5d2c6e)return;if(APP_STATE['folderTabs'][_0x2bc4ef(0x268)]<=0x1){_0x5d2c6e[_0x2bc4ef(0x20f)][_0x2bc4ef(0x246)]('hidden'),_0x5d2c6e[_0x2bc4ef(0x331)]='';return;}_0x5d2c6e['classList']['remove'](_0x2bc4ef(0x356));const _0x2a1910=APP_STATE[_0x2bc4ef(0x2b6)][_0x2bc4ef(0x268)],_0x3c2823=APP_STATE[_0x2bc4ef(0x290)][_0x2bc4ef(0x355)],_0x1d80ec=APP_STATE['activeFolderTab']===_0x2bc4ef(0x2d9),_0x46ea56=_0x2bc4ef(0x27a)[_0x2bc4ef(0x198)](_0x1d80ec?_0x2bc4ef(0x30a):'bg-studio-900\x20text-zinc-300\x20hover:text-white\x20border-zinc-800',_0x2bc4ef(0x1f3))[_0x2bc4ef(0x198)](_0x2a1910,_0x2bc4ef(0x1bb))[_0x2bc4ef(0x198)](_0x3c2823>0x0?'<span\x20class=\x22px-1.5\x20py-0.2\x20rounded-full\x20text-[10px]\x20font-bold\x20'[_0x2bc4ef(0x198)](_0x1d80ec?'bg-zinc-950\x20text-amber-400':'bg-rose-500/20\x20text-rose-400',_0x2bc4ef(0x1e2))[_0x2bc4ef(0x198)](_0x3c2823,_0x2bc4ef(0x175)):'','\x0a\x20\x20\x20\x20\x20\x20\x20\x20</button>\x0a\x20\x20\x20\x20'),_0x4247c7=APP_STATE['folderTabs'][_0x2bc4ef(0x327)](_0x2558d2=>{const _0x48b6a8=_0x2bc4ef,_0x2f93b5=APP_STATE[_0x48b6a8(0x2f2)]===_0x2558d2['name'],_0x2b8675=_0x2558d2[_0x48b6a8(0x1a1)]['replace'](/\\/g,'\x5c\x5c')['replace'](/'/g,'\x5c\x27'),_0x901a6f=APP_STATE[_0x48b6a8(0x2b6)][_0x48b6a8(0x19b)](_0x5bdbbe=>(_0x5bdbbe[_0x48b6a8(0x2da)]||_0x48b6a8(0x302))===_0x2558d2[_0x48b6a8(0x1a1)]&&APP_STATE[_0x48b6a8(0x290)][_0x48b6a8(0x235)](_0x5bdbbe['id']))['length'];return _0x48b6a8(0x2a4)[_0x48b6a8(0x198)](_0x2b8675,_0x48b6a8(0x332))[_0x48b6a8(0x198)](_0x2f93b5?_0x48b6a8(0x30a):_0x48b6a8(0x361),_0x48b6a8(0x172))['concat'](_0x2f93b5?'text-zinc-950':_0x48b6a8(0x15c),'\x22></i>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span>')[_0x48b6a8(0x198)](_0x2558d2[_0x48b6a8(0x1a1)],'\x20(')[_0x48b6a8(0x198)](_0x2558d2[_0x48b6a8(0x314)],_0x48b6a8(0x34a))[_0x48b6a8(0x198)](_0x901a6f>0x0?_0x48b6a8(0x323)[_0x48b6a8(0x198)](_0x2f93b5?_0x48b6a8(0x17f):'bg-rose-500/20\x20text-rose-400','\x22>♥\x20')[_0x48b6a8(0x198)](_0x901a6f,_0x48b6a8(0x175)):'',_0x48b6a8(0x20a));})[_0x2bc4ef(0x213)]('');_0x5d2c6e['innerHTML']=_0x46ea56+_0x4247c7,refreshIcons();}function selectClientFolderTab(_0x57d1b5){const _0x631c2=_0x539871;APP_STATE[_0x631c2(0x2f2)]=_0x57d1b5,renderFolderTabsBar(),updateSelectionCounters(),renderGalleryGrid();}async function initClientGalleryUI(){const _0x20a41b=_0x539871,_0x500e84=APP_STATE[_0x20a41b(0x336)],_0xb0962e=_0x500e84[_0x20a41b(0x162)]||_0x20a41b(0x195);document['getElementById']('gallery-studio-name')[_0x20a41b(0x26a)]=_0x500e84[_0x20a41b(0x31e)],document[_0x20a41b(0x2e7)](_0x20a41b(0x238))['textContent']=_0xb0962e,document[_0x20a41b(0x162)]=''[_0x20a41b(0x198)](_0xb0962e,_0x20a41b(0x2f0))[_0x20a41b(0x198)](_0x500e84[_0x20a41b(0x31e)]);_0x500e84['note']&&(document[_0x20a41b(0x2e7)]('gallery-client-note')[_0x20a41b(0x26a)]=_0x500e84[_0x20a41b(0x230)]);const _0x51091c=document[_0x20a41b(0x2e7)](_0x20a41b(0x1f9));_0x51091c['classList'][_0x20a41b(0x267)](_0x20a41b(0x356),!_0x500e84[_0x20a41b(0x25f)]);if(_0x500e84[_0x20a41b(0x15f)]){document[_0x20a41b(0x2e7)]('client-password-gate')[_0x20a41b(0x20f)]['remove']('hidden'),document[_0x20a41b(0x2e7)]('client-gallery-main')[_0x20a41b(0x20f)][_0x20a41b(0x246)]('hidden'),document[_0x20a41b(0x2e7)](_0x20a41b(0x35c))['classList'][_0x20a41b(0x246)]('hidden');return;}document[_0x20a41b(0x2e7)](_0x20a41b(0x18a))['classList'][_0x20a41b(0x246)](_0x20a41b(0x356)),document[_0x20a41b(0x2e7)](_0x20a41b(0x2cb))[_0x20a41b(0x20f)][_0x20a41b(0x27f)](_0x20a41b(0x356)),document[_0x20a41b(0x2e7)](_0x20a41b(0x35c))[_0x20a41b(0x20f)][_0x20a41b(0x27f)](_0x20a41b(0x356));if(_0x500e84[_0x20a41b(0x16a)]){restoreSelectionsFromStorage(),buildFolderTabsFromPhotos(),updateSelectionCounters(),renderGalleryGrid();return;}await loadPhotosFromGoogleDrive();}function unlockClientAlbum(){const _0x505abd=_0x539871,_0x5b1980=document[_0x505abd(0x2e7)](_0x505abd(0x2b1))[_0x505abd(0x1ea)]['trim']();_0x5b1980===APP_STATE['albumConfig'][_0x505abd(0x15f)]?(APP_STATE[_0x505abd(0x336)][_0x505abd(0x15f)]='',initClientGalleryUI(),showToast('Mở\x20khóa\x20album\x20thành\x20công!',_0x505abd(0x221))):showToast(_0x505abd(0x1e5),'error');}async function loadPhotosFromGoogleDrive(){const _0x4f7da9=_0x539871,_0x290827=APP_STATE['albumConfig'],_0x4d7af1=document[_0x4f7da9(0x2e7)](_0x4f7da9(0x1ce)),_0x1bcd03=document[_0x4f7da9(0x2e7)](_0x4f7da9(0x1e9)),_0x3c7d3b=document[_0x4f7da9(0x2e7)](_0x4f7da9(0x2d1));_0x4d7af1['classList'][_0x4f7da9(0x27f)](_0x4f7da9(0x356)),_0x1bcd03[_0x4f7da9(0x20f)][_0x4f7da9(0x246)]('hidden'),_0x3c7d3b[_0x4f7da9(0x331)]='';try{if(!_0x290827['title']){const _0x373b39=await fetchDriveRootFolderName(_0x290827[_0x4f7da9(0x1c5)]);_0x373b39?(_0x290827[_0x4f7da9(0x162)]=_0x373b39,document[_0x4f7da9(0x2e7)]('gallery-album-title')[_0x4f7da9(0x26a)]=_0x373b39,document[_0x4f7da9(0x162)]=''[_0x4f7da9(0x198)](_0x373b39,_0x4f7da9(0x2f0))[_0x4f7da9(0x198)](_0x290827[_0x4f7da9(0x31e)])):document[_0x4f7da9(0x2e7)](_0x4f7da9(0x238))[_0x4f7da9(0x26a)]=_0x4f7da9(0x195);}const _0x76f3a=await fetchDriveAlbumStructure(_0x290827['folderId']);_0x4d7af1[_0x4f7da9(0x20f)][_0x4f7da9(0x246)](_0x4f7da9(0x356));if(!_0x76f3a||_0x76f3a[_0x4f7da9(0x268)]===0x0){_0x1bcd03[_0x4f7da9(0x20f)]['remove']('hidden'),document[_0x4f7da9(0x2e7)](_0x4f7da9(0x24f))['textContent']=_0x4f7da9(0x19a);return;}APP_STATE['photos']=_0x76f3a,restoreSelectionsFromStorage(),buildFolderTabsFromPhotos(),updateSelectionCounters(),renderGalleryGrid();}catch(_0x3ca285){console[_0x4f7da9(0x1d2)](_0x4f7da9(0x28d),_0x3ca285),_0x4d7af1[_0x4f7da9(0x20f)]['add'](_0x4f7da9(0x356)),_0x1bcd03[_0x4f7da9(0x20f)][_0x4f7da9(0x27f)](_0x4f7da9(0x356)),document[_0x4f7da9(0x2e7)]('gallery-error-message')[_0x4f7da9(0x26a)]=_0x3ca285['message']||_0x4f7da9(0x21c);}}async function fetchDriveRootFolderName(_0x3f1ae4){const _0x5c53f9=_0x539871;if(!_0x3f1ae4||_0x3f1ae4===_0x5c53f9(0x1b0))return'';try{if(DEFAULT_GDRIVE_API_KEY&&DEFAULT_GDRIVE_API_KEY[_0x5c53f9(0x292)]()['length']>0xa){const _0x1e47be=_0x5c53f9(0x346)['concat'](encodeURIComponent(_0x3f1ae4),_0x5c53f9(0x19c))[_0x5c53f9(0x198)](encodeURIComponent(DEFAULT_GDRIVE_API_KEY[_0x5c53f9(0x292)]())),_0x5eddcb=await fetch(_0x1e47be);if(_0x5eddcb['ok']){const _0x41315e=await _0x5eddcb['json']();if(_0x41315e&&_0x41315e['name'])return _0x41315e[_0x5c53f9(0x1a1)][_0x5c53f9(0x292)]();}}const _0x1d3194='https://drive.google.com/embeddedfolderview?id='[_0x5c53f9(0x198)](encodeURIComponent(_0x3f1ae4),_0x5c53f9(0x330)),_0x320cb1=[_0x21c55c=>_0x5c53f9(0x2c6)[_0x5c53f9(0x198)](encodeURIComponent(_0x21c55c)),_0x235cf4=>_0x5c53f9(0x224)[_0x5c53f9(0x198)](encodeURIComponent(_0x235cf4)),_0xbba3fb=>_0x5c53f9(0x293)[_0x5c53f9(0x198)](encodeURIComponent(_0xbba3fb))];for(const _0x411853 of _0x320cb1){try{const _0x219171=await fetch(_0x411853(_0x1d3194));if(_0x219171['ok']){const _0x27ef1c=await _0x219171[_0x5c53f9(0x192)](),_0x97bb21=new DOMParser()['parseFromString'](_0x27ef1c,_0x5c53f9(0x24e)),_0x124cc6=(_0x97bb21[_0x5c53f9(0x2a7)](_0x5c53f9(0x162))?.[_0x5c53f9(0x26a)]||'')[_0x5c53f9(0x292)](),_0x53e047=_0x124cc6[_0x5c53f9(0x1cd)](/\s*-\s*Google\s*Drive\s*$/i,'')[_0x5c53f9(0x292)]();if(_0x53e047&&!/^Google\s*Drive$/i[_0x5c53f9(0x1fe)](_0x53e047))return _0x53e047;}}catch(_0x2fbd4c){}}}catch(_0x596aee){console['warn']('Không\x20lấy\x20được\x20tên\x20thư\x20mục\x20Drive:',_0x596aee);}return'';}async function fetchDriveAlbumStructure(_0x30085a){const _0x4acae1=_0x539871;if(DEFAULT_GDRIVE_API_KEY&&DEFAULT_GDRIVE_API_KEY[_0x4acae1(0x292)]()[_0x4acae1(0x268)]>0xa)return await fetchDriveWithOfficialApi(_0x30085a,DEFAULT_GDRIVE_API_KEY[_0x4acae1(0x292)]());return await fetchDrivePublicWithSubfolders(_0x30085a);}async function fetchDriveWithOfficialApi(_0x4d9bf1,_0x4952ce){const _0x384e56=_0x539871,_0x3495d3=[];let _0x5dbf1b='';do{const _0x2ae3c5=encodeURIComponent('\x27'[_0x384e56(0x198)](_0x4d9bf1,'\x27\x20in\x20parents\x20and\x20mimeType\x20=\x20\x27application/vnd.google-apps.folder\x27\x20and\x20trashed\x20=\x20false')),_0x14ed1b=_0x384e56(0x313)[_0x384e56(0x198)](_0x2ae3c5,_0x384e56(0x287))[_0x384e56(0x198)](encodeURIComponent(_0x4952ce))[_0x384e56(0x198)](_0x5dbf1b?_0x384e56(0x232)[_0x384e56(0x198)](_0x5dbf1b):''),_0x9e75cf=await fetch(_0x14ed1b);if(!_0x9e75cf['ok'])throw new Error(_0x384e56(0x300));const _0x1243f3=await _0x9e75cf['json']();if(_0x1243f3[_0x384e56(0x1a6)])_0x3495d3[_0x384e56(0x296)](..._0x1243f3['files']);_0x5dbf1b=_0x1243f3['nextPageToken']||'';}while(_0x5dbf1b);const _0x172d74=_0x3495d3[_0x384e56(0x268)]>0x0?_0x3495d3[_0x384e56(0x327)](_0x4f4864=>({'id':_0x4f4864['id'],'name':_0x4f4864[_0x384e56(0x1a1)]})):[{'id':_0x4d9bf1,'name':_0x384e56(0x367)}],_0x5a97ef=[];for(const _0x385c9a of _0x172d74){let _0x5de8e6='';do{const _0x51e33e=encodeURIComponent('\x27'[_0x384e56(0x198)](_0x385c9a['id'],_0x384e56(0x229))),_0x284c02='https://www.googleapis.com/drive/v3/files?q='[_0x384e56(0x198)](_0x51e33e,'&fields=nextPageToken,files(id,name,mimeType)&orderBy=name&pageSize=1000&key=')['concat'](encodeURIComponent(_0x4952ce))['concat'](_0x5de8e6?_0x384e56(0x232)[_0x384e56(0x198)](_0x5de8e6):''),_0x2af478=await fetch(_0x284c02);if(!_0x2af478['ok'])break;const _0x375540=await _0x2af478['json']();(_0x375540['files']||[])['forEach'](_0x2c1d1c=>{const _0x513d84=_0x384e56;_0x5a97ef[_0x513d84(0x296)](buildDrivePhotoObject(_0x2c1d1c['id'],_0x2c1d1c['name'],_0x385c9a[_0x513d84(0x1a1)]));}),_0x5de8e6=_0x375540[_0x384e56(0x160)]||'';}while(_0x5de8e6);}return _0x5a97ef;}async function fetchDrivePublicWithSubfolders(_0x29c8f8){const _0x2b09a0=_0x539871,_0xb7855c=await scrapeSingleDriveEmbeddedFolder(_0x29c8f8),_0x227705=_0xb7855c[_0x2b09a0(0x19b)](_0x257a5f=>_0x257a5f[_0x2b09a0(0x264)]),_0x34748b=_0xb7855c[_0x2b09a0(0x19b)](_0x58a4e3=>!_0x58a4e3[_0x2b09a0(0x264)]),_0x41ff99=[];if(_0x34748b[_0x2b09a0(0x268)]>0x0){const _0x49af9d=_0x227705[_0x2b09a0(0x268)]>0x0?_0x2b09a0(0x254):_0x2b09a0(0x367);_0x34748b['forEach'](_0x40250a=>{const _0x238ed8=_0x2b09a0;_0x41ff99[_0x238ed8(0x296)](buildDrivePhotoObject(_0x40250a['id'],_0x40250a[_0x238ed8(0x1a1)],_0x49af9d));});}if(_0x227705[_0x2b09a0(0x268)]>0x0){_0x227705[_0x2b09a0(0x252)]((_0x21c243,_0x2c819e)=>_0x21c243[_0x2b09a0(0x1a1)][_0x2b09a0(0x1a4)](_0x2c819e['name'],undefined,{'numeric':!![]}));const _0x25d606=await Promise['all'](_0x227705[_0x2b09a0(0x327)](async _0x45d14=>{const _0x1734e5=_0x2b09a0,_0x4d1b80=await scrapeSingleDriveEmbeddedFolder(_0x45d14['id']);return _0x4d1b80[_0x1734e5(0x19b)](_0x58be4e=>!_0x58be4e['isFolder'])[_0x1734e5(0x327)](_0x2f2293=>buildDrivePhotoObject(_0x2f2293['id'],_0x2f2293[_0x1734e5(0x1a1)],_0x45d14['name']));}));_0x25d606[_0x2b09a0(0x32c)](_0xf0ee97=>_0x41ff99[_0x2b09a0(0x296)](..._0xf0ee97));}return _0x41ff99;}async function scrapeSingleDriveEmbeddedFolder(_0x3247aa){const _0x5ce0dd=_0x539871,_0x46948f='https://drive.google.com/embeddedfolderview?id='[_0x5ce0dd(0x198)](encodeURIComponent(_0x3247aa),_0x5ce0dd(0x330)),_0x187c3f=[_0x57d2ea=>_0x5ce0dd(0x2c6)[_0x5ce0dd(0x198)](encodeURIComponent(_0x57d2ea)),_0x499db8=>_0x5ce0dd(0x224)['concat'](encodeURIComponent(_0x499db8)),_0x34a6c1=>_0x5ce0dd(0x293)[_0x5ce0dd(0x198)](encodeURIComponent(_0x34a6c1))];let _0xb690a3='';for(const _0x356d09 of _0x187c3f){try{const _0x494ce4=await fetch(_0x356d09(_0x46948f));if(_0x494ce4['ok']){const _0x2a5745=await _0x494ce4[_0x5ce0dd(0x192)]();if(_0x2a5745&&(_0x2a5745[_0x5ce0dd(0x32a)](_0x5ce0dd(0x29b))||_0x2a5745[_0x5ce0dd(0x32a)](_0x5ce0dd(0x21e)))){_0xb690a3=_0x2a5745;break;}}}catch(_0x11b25b){}}if(!_0xb690a3)return[];const _0x3dad24=new DOMParser(),_0x587a97=_0x3dad24[_0x5ce0dd(0x19e)](_0xb690a3,_0x5ce0dd(0x24e)),_0x3689f7=_0x587a97['querySelectorAll']('.flip-entry'),_0x3e91f4=[],_0x29fd0d=new Set();return _0x3689f7[_0x5ce0dd(0x32c)](_0x2f70dd=>{const _0x18d8dd=_0x5ce0dd,_0x39c73c=_0x2f70dd['id']||'',_0x28bafb=_0x39c73c[_0x18d8dd(0x1cd)](/^entry-/,'')[_0x18d8dd(0x292)](),_0x220035=_0x2f70dd[_0x18d8dd(0x2a7)](_0x18d8dd(0x1d3)),_0x96dab7=_0x220035?_0x220035[_0x18d8dd(0x26a)]['trim']():'',_0x3fd11d=_0x2f70dd[_0x18d8dd(0x2a7)]('a'),_0x2b9daf=_0x3fd11d?_0x3fd11d[_0x18d8dd(0x2db)](_0x18d8dd(0x1dd))||'':'',_0x26baf1=_0x2b9daf['includes'](_0x18d8dd(0x288))||_0x2b9daf['includes'](_0x18d8dd(0x272));_0x28bafb&&_0x96dab7&&!_0x29fd0d['has'](_0x28bafb)&&(_0x29fd0d[_0x18d8dd(0x246)](_0x28bafb),(_0x26baf1||/\.(jpe?g|png|webp|gif|heic|heif|bmp|tiff?)$/i[_0x18d8dd(0x1fe)](_0x96dab7))&&_0x3e91f4[_0x18d8dd(0x296)]({'id':_0x28bafb,'name':_0x96dab7,'isFolder':_0x26baf1}));}),_0x3e91f4[_0x5ce0dd(0x252)]((_0x5f10fa,_0xbbf8e5)=>_0x5f10fa['name']['localeCompare'](_0xbbf8e5[_0x5ce0dd(0x1a1)],undefined,{'numeric':!![],'sensitivity':_0x5ce0dd(0x266)})),_0x3e91f4;}function buildDrivePhotoObject(_0x21c271,_0x56475c,_0x1bf137=_0x539871(0x367)){const _0xbe2615=_0x539871;return{'id':_0x21c271,'name':_0x56475c,'folderName':_0x1bf137,'baseName':_0x56475c[_0xbe2615(0x1cd)](/\.[^/.]+$/,''),'thumbUrl':_0xbe2615(0x329)[_0xbe2615(0x198)](_0x21c271,_0xbe2615(0x303)),'fullUrl':_0xbe2615(0x329)[_0xbe2615(0x198)](_0x21c271,_0xbe2615(0x2c8)),'downloadUrl':_0xbe2615(0x23a)[_0xbe2615(0x198)](_0x21c271)};}function getStorageKey(){const _0xd3d851=_0x539871;return _0xd3d851(0x334)[_0xd3d851(0x198)](APP_STATE[_0xd3d851(0x336)][_0xd3d851(0x1c5)]||_0xd3d851(0x1b0));}function saveSelectionsToStorage(){const _0x52371b=_0x539871;try{localStorage[_0x52371b(0x2d3)](getStorageKey(),JSON[_0x52371b(0x1aa)]([...APP_STATE['selectedIds']]));}catch(_0x1a792b){}}function restoreSelectionsFromStorage(){const _0x1394a4=_0x539871;try{const _0x39953a=localStorage[_0x1394a4(0x298)](getStorageKey());if(_0x39953a){const _0x11a4af=JSON[_0x1394a4(0x263)](_0x39953a),_0x3f07fd=new Set(APP_STATE[_0x1394a4(0x2b6)][_0x1394a4(0x327)](_0x52f7a2=>_0x52f7a2['id']));APP_STATE[_0x1394a4(0x290)]=new Set(_0x11a4af['filter'](_0x47fa87=>_0x3f07fd['has'](_0x47fa87)));}}catch(_0x2d6946){}}function setGalleryFilter(_0x570f31){const _0x5046aa=_0x539871;APP_STATE[_0x5046aa(0x170)]=_0x570f31,[_0x5046aa(0x1ee),_0x5046aa(0x258),_0x5046aa(0x29e)]['forEach'](_0x17700b=>{const _0xbe891f=_0x5046aa,_0x46bfec=document[_0xbe891f(0x2e7)](_0xbe891f(0x33a)[_0xbe891f(0x198)](_0x17700b));if(!_0x46bfec)return;_0x17700b===_0x570f31?_0x46bfec['className']=_0xbe891f(0x315):_0x46bfec[_0xbe891f(0x1e0)]=_0xbe891f(0x15d);}),renderGalleryGrid();}function updateSelectionCounters(){const _0x15561c=_0x539871,_0x1346b4=APP_STATE[_0x15561c(0x2f2)]===_0x15561c(0x2d9)?APP_STATE[_0x15561c(0x2b6)]:APP_STATE[_0x15561c(0x2b6)]['filter'](_0x57b9c0=>(_0x57b9c0[_0x15561c(0x2da)]||_0x15561c(0x302))===APP_STATE['activeFolderTab']),_0x45e5ab=_0x1346b4[_0x15561c(0x268)],_0x55d15d=_0x1346b4[_0x15561c(0x19b)](_0x288012=>APP_STATE[_0x15561c(0x290)][_0x15561c(0x235)](_0x288012['id']))[_0x15561c(0x268)],_0x4141a0=Math['max'](0x0,_0x45e5ab-_0x55d15d),_0x5c55e8=APP_STATE[_0x15561c(0x290)]['size'],_0x1b9c53=APP_STATE[_0x15561c(0x336)][_0x15561c(0x2ac)];document[_0x15561c(0x2e7)](_0x15561c(0x325))[_0x15561c(0x26a)]=_0x45e5ab,document['getElementById'](_0x15561c(0x166))[_0x15561c(0x26a)]=_0x55d15d,document[_0x15561c(0x2e7)](_0x15561c(0x1ed))[_0x15561c(0x26a)]=_0x4141a0,document[_0x15561c(0x2e7)](_0x15561c(0x35b))[_0x15561c(0x26a)]=_0x5c55e8;const _0x4e4f21=document[_0x15561c(0x2e7)]('bar-max-limit-text'),_0x26cc36=document[_0x15561c(0x2e7)]('bar-over-limit-badge'),_0x355964=document[_0x15561c(0x2e7)](_0x15561c(0x200));if(_0x1b9c53>0x0){_0x4e4f21['textContent']=_0x15561c(0x22c)[_0x15561c(0x198)](_0x1b9c53);const _0x2c0b36=Math['min'](0x64,Math[_0x15561c(0x354)](_0x5c55e8/_0x1b9c53*0x64));_0x355964[_0x15561c(0x1da)][_0x15561c(0x1c1)]=''[_0x15561c(0x198)](_0x2c0b36,'%'),_0x26cc36[_0x15561c(0x20f)]['toggle'](_0x15561c(0x356),_0x5c55e8<=_0x1b9c53);}else _0x4e4f21[_0x15561c(0x26a)]='\x20ảnh',_0x355964[_0x15561c(0x1da)][_0x15561c(0x1c1)]=_0x5c55e8>0x0?_0x15561c(0x282):'0%',_0x26cc36['classList'][_0x15561c(0x246)](_0x15561c(0x356));}function renderGalleryGrid(){const _0x21450f=_0x539871,_0x4ae60e=document[_0x21450f(0x2e7)](_0x21450f(0x2d1)),_0x2a329c=(document[_0x21450f(0x2e7)](_0x21450f(0x30e))[_0x21450f(0x1ea)]||'')[_0x21450f(0x292)]()[_0x21450f(0x247)](),_0x35933c=APP_STATE['albumConfig'][_0x21450f(0x29c)],_0x1585a4=APP_STATE[_0x21450f(0x336)]['allowDownload'],_0x308314=APP_STATE['photos']['filter'](_0x327929=>{const _0x570847=_0x21450f;if(APP_STATE['activeFolderTab']!==_0x570847(0x2d9)&&(_0x327929[_0x570847(0x2da)]||_0x570847(0x302))!==APP_STATE[_0x570847(0x2f2)])return![];const _0x4933f9=APP_STATE[_0x570847(0x290)][_0x570847(0x235)](_0x327929['id']);if(APP_STATE[_0x570847(0x170)]===_0x570847(0x258)&&!_0x4933f9)return![];if(APP_STATE[_0x570847(0x170)]===_0x570847(0x29e)&&_0x4933f9)return![];if(_0x2a329c&&!_0x327929['name'][_0x570847(0x247)]()[_0x570847(0x32a)](_0x2a329c))return![];return!![];});APP_STATE[_0x21450f(0x24a)]=_0x308314;if(_0x308314['length']===0x0){_0x4ae60e[_0x21450f(0x331)]=_0x21450f(0x1fa);return;}_0x4ae60e['innerHTML']=_0x308314['map']((_0x574560,_0x2e40e9)=>{const _0x433b18=_0x21450f,_0x5e187b=APP_STATE[_0x433b18(0x290)]['has'](_0x574560['id']),_0x304aab=_0x5e187b?_0x433b18(0x328):_0x433b18(0x1eb);return'\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22photo-card\x20group\x20relative\x20rounded-2xl\x20overflow-hidden\x20bg-studio-900\x20border\x20transition-all\x20duration-200\x20flex\x20flex-col\x20'[_0x433b18(0x198)](_0x304aab,_0x433b18(0x2f9))[_0x433b18(0x198)](_0x2e40e9,_0x433b18(0x358))[_0x433b18(0x198)](_0x574560[_0x433b18(0x366)],_0x433b18(0x35d))['concat'](_0x574560[_0x433b18(0x1a1)],'\x22\x20loading=\x22lazy\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20onerror=\x22this.onerror=null;\x20this.src=\x27https://placehold.co/600x800/18181c/a1a1aa?text=')['concat'](encodeURIComponent(_0x574560[_0x433b18(0x1a1)]),_0x433b18(0x23c))[_0x433b18(0x198)](_0x574560['id'],_0x433b18(0x281))[_0x433b18(0x198)](_0x5e187b?_0x433b18(0x2ef):_0x433b18(0x159),_0x433b18(0x233))[_0x433b18(0x198)](_0x5e187b?_0x433b18(0x196):_0x433b18(0x337),_0x433b18(0x30d))[_0x433b18(0x198)](_0x5e187b?'fill-white':'',_0x433b18(0x26c))[_0x433b18(0x198)](_0x5e187b?_0x433b18(0x1f7):'',_0x433b18(0x2a2))[_0x433b18(0x198)](_0x35933c||_0x1585a4?_0x433b18(0x2c1)[_0x433b18(0x198)](_0x574560['name'],'\x22>')[_0x433b18(0x198)](_0x35933c?_0x574560['name']:'',_0x433b18(0x21a))[_0x433b18(0x198)](APP_STATE[_0x433b18(0x270)][_0x433b18(0x268)]>0x1&&APP_STATE[_0x433b18(0x2f2)]==='ALL'?_0x433b18(0x1f6)[_0x433b18(0x198)](_0x574560[_0x433b18(0x2da)],_0x433b18(0x175)):'','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20')[_0x433b18(0x198)](_0x1585a4?_0x433b18(0x227)[_0x433b18(0x198)](_0x574560[_0x433b18(0x23e)],_0x433b18(0x2e9)):'','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20'):'',_0x433b18(0x225));})['join'](''),refreshIcons();}function togglePhotoSelection(_0x33c7ce,_0x5246ec=null){const _0x124a26=_0x539871;if(APP_STATE[_0x124a26(0x290)][_0x124a26(0x235)](_0x33c7ce))APP_STATE['selectedIds'][_0x124a26(0x2a9)](_0x33c7ce);else{APP_STATE['selectedIds']['add'](_0x33c7ce);if(_0x5246ec)_0x5246ec['classList'][_0x124a26(0x246)](_0x124a26(0x22b));}saveSelectionsToStorage(),renderFolderTabsBar(),updateSelectionCounters(),renderGalleryGrid(),updateLightboxSelectState();}function clearAllSelections(){const _0x726084=_0x539871;if(APP_STATE[_0x726084(0x290)][_0x726084(0x355)]===0x0)return;APP_STATE[_0x726084(0x290)]['clear'](),saveSelectionsToStorage(),renderFolderTabsBar(),updateSelectionCounters(),renderGalleryGrid(),showToast(_0x726084(0x2f5),'info');}function downloadSelectedPhotos(){const _0x1c8999=_0x539871,_0x145dda=APP_STATE[_0x1c8999(0x2b6)][_0x1c8999(0x19b)](_0x6ebe31=>APP_STATE[_0x1c8999(0x290)][_0x1c8999(0x235)](_0x6ebe31['id']));if(_0x145dda['length']===0x0){showToast(_0x1c8999(0x197),_0x1c8999(0x335));return;}if(_0x145dda['length']===0x1){window[_0x1c8999(0x228)](_0x145dda[0x0][_0x1c8999(0x23e)],_0x1c8999(0x18c));return;}showToast('Đang\x20mở\x20tải\x20xuống\x20'[_0x1c8999(0x198)](Math['min'](_0x145dda['length'],0x5),'\x20ảnh\x20đầu\x20tiên\x20(vui\x20lòng\x20cho\x20phép\x20pop-up\x20trình\x20duyệt)...'),_0x1c8999(0x2ff)),_0x145dda['slice'](0x0,0x5)[_0x1c8999(0x32c)]((_0x13bbeb,_0x46762b)=>{const _0x5afd0f=_0x1c8999;setTimeout(()=>window['open'](_0x13bbeb[_0x5afd0f(0x23e)],_0x5afd0f(0x18c)),_0x46762b*0x1c2);});}function openLightbox(_0x132ac3){const _0x264e52=_0x539871;APP_STATE[_0x264e52(0x21f)]=_0x132ac3,document[_0x264e52(0x2e7)]('lightbox-modal')[_0x264e52(0x20f)][_0x264e52(0x27f)](_0x264e52(0x356)),renderLightboxContent();}function _0x333c(){const _0x3ef752=['rw2','demo','MINIMAL_0204.JPG','text-[11px]\x20font-medium\x20text-amber-400','abs','\x22\x20(Chưa\x20thấy\x20ảnh\x20công\x20khai)','Album','onload','fs-api-warning','mobileGridCols','jpg','shiftKey',')</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','src','img','filter-overwrite-mode','MINIMAL_0203.JPG','close','width','1\x20cột','Cưới\x20Minh\x20&\x20Lan\x20(Demo\x203\x20Folder)','https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=700&q=80','folderId','Tìm\x20thấy\x20','grid-cols-2','https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=1600&q=90','Đang\x20quét\x20kiểm\x20tra\x20folder...','Minimal\x20Studio','path','\x20file\x20(','replace','gallery-loading-state','encode','https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=90','https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600&q=90','error','.flip-entry-title','Bạn\x20chưa\x20chọn\x20bức\x20ảnh\x20nào!\x20Hãy\x20bấm\x20biểu\x20tượng\x20trái\x20tim\x20trên\x20ảnh.','text-[11px]\x20font-medium\x20text-zinc-400','MINIMAL_0301.JPG','MINIMAL_0201.JPG','set','Vui\x20lòng\x20dán\x20danh\x20sách\x20tên\x20ảnh\x20cần\x20lọc!','style','createIcons','handle','href','.txt','_DaChon','className','height','\x22>♥\x20','lightbox-select-label','arw','Mật\x20khẩu\x20không\x20chính\x20xác!','#09090b','\x20OR\x20','https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1600&q=90','gallery-error-state','value','border-zinc-800/90\x20hover:border-zinc-700','drive-check-badge','count-unselected','all','CorrectLevel','2\x20cột','flex-1\x20sm:flex-initial\x20justify-center\x20px-5\x20sm:px-6\x20py-3\x20sm:py-2.5\x20rounded-full\x20font-bold\x20text-xs\x20sm:text-sm\x20transition\x20flex\x20items-center\x20gap-2\x20bg-zinc-800\x20hover:bg-zinc-700\x20text-white\x20border\x20border-zinc-700','complete','\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<i\x20data-lucide=\x22layers\x22\x20class=\x22w-3.5\x20h-3.5\x22></i>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span>Tất\x20cả\x20(','filter-subfolder-name','custom','<span\x20class=\x22block\x20text-[10px]\x20text-amber-400/80\x20truncate\x20mt-0.5\x22>','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22absolute\x20top-2.5\x20left-2.5\x20px-2\x20py-0.5\x20rounded-md\x20bg-amber-400\x20text-zinc-950\x20text-[10px]\x20font-extrabold\x20tracking-wide\x20uppercase\x20shadow\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20Đã\x20chọn\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1600&q=90','btn-download-selected','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22col-span-full\x20py-16\x20text-center\x20text-zinc-500\x20text-sm\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20Không\x20có\x20bức\x20ảnh\x20nào\x20khớp\x20với\x20bộ\x20lọc\x20hiện\x20tại.\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20','Chưa\x20có\x20ảnh\x20nào\x20được\x20chọn\x20ở\x20Tab\x20Giao\x20diện\x20khách.','✓\x20\x22','groupCollapsed','test','requestPermission','bar-progress-fill','pathname','Đang\x20quét\x20thư\x20mục\x20nguồn...','lastMissingNames','nav-tab-btn\x20px-2\x20sm:px-4\x20py-2\x20sm:py-1.5\x20rounded-lg\x20text-[11px]\x20sm:text-sm\x20font-medium\x20transition-all\x20flex\x20items-center\x20justify-center\x20gap-1.5\x20whitespace-nowrap\x20bg-amber-500\x20text-zinc-950\x20shadow-sm','startsWith','readwrite','\x20ký\x20tự','get','nrw','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20','https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=80','srw','MINIMAL_0304','4206146JyrjGO','classList','key','02.\x20Ngoại\x20Cảnh','drawImage','join','removeChild','file',',\x20bỏ\x20qua\x20','0.4','lucide','number','</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','share-output-card','Không\x20thể\x20kết\x20nối\x20đến\x20thư\x20mục\x20Google\x20Drive.','AbortError','drive.google.com','lightboxIndex','text-emerald-400','success','Vui\x20lòng\x20chọn\x20Thư\x20mục\x20đích\x20để\x20lưu\x20ảnh\x20đã\x20lọc!','groupEnd','https://corsproxy.io/?','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20','text-zinc-500','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<a\x20href=\x22','open','\x27\x20in\x20parents\x20and\x20mimeType\x20contains\x20\x27image/\x27\x20and\x20trashed\x20=\x20false','fillStyle','animate-heart','\x20/\x20','\x22\x20class=\x22w-4\x20h-4\x20shrink-0\x22></i><span>','\x20file','position:fixed;inset:0;z-index:2147483647;background:#09090b;color:#f4f4f5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Inter,sans-serif;','note','onerror','&pageToken=','\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20class=\x22absolute\x20top-2.5\x20right-2.5\x20w-9\x20h-9\x20rounded-full\x20flex\x20items-center\x20justify-center\x20backdrop-blur-md\x20transition-all\x20shadow-md\x20','demo_09','has','slice','target','gallery-album-title','demo_12','https://drive.google.com/uc?export=download&id=','Đã\x20chọn\x20(Bấm\x20bỏ\x20chọn)','\x27;\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20class=\x22photo-card-img\x20w-full\x20h-full\x20object-cover\x22>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22absolute\x20inset-0\x20bg-gradient-to-t\x20from-black/75\x20via-transparent\x20to-black/25\x20opacity-60\x20group-hover:opacity-90\x20transition-opacity\x22></div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<!--\x20Select\x20Heart\x20Button\x20-->\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20onclick=\x22event.stopPropagation();\x20togglePhotoSelection(\x27','lightbox-stage','downloadUrl','bg-zinc-900/95\x20border-zinc-700\x20text-zinc-200','changedTouches','demo_02','lightbox-filename','export-result-textarea','\x20ảnh):\x0a','generated-share-url','add','toLowerCase','heic','detectedDriveFolderName','filteredPhotosCache','1985520pniHdj','execCommand','jpg-only','text/html','gallery-error-message','demo_05','Đã\x20tạo\x20link\x20gọn\x20trên\x20tên\x20miền\x20của\x20bạn\x20&\x20mã\x20QR!','sort','demo_11','Ảnh\x20chung','currentTab','Tự\x20lấy:\x20','addEventListener','selected','\x22\x20•\x20','\x20MB).','text-amber-300','tagName','alert-circle','fillRect','allowDownload','MINIMAL_0102','MINIMAL_0104','export-modal','parse','isFolder','opacity','base','toggle','length','filter-status-label','textContent','13779wbDrql','\x22></i>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</button>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','driveCheckTimer','03.\x20Tiệc\x20Tối','demo_08','folderTabs','\x22...','embeddedfolderview','raw-only','\x20\x20•\x20','client','10%','#a=','3IKvydg','lightbox-download-btn','\x0a\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20onclick=\x22selectClientFolderTab(\x27ALL\x27)\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20class=\x22px-3.5\x20py-2\x20rounded-xl\x20text-xs\x20font-semibold\x20transition\x20flex\x20items-center\x20gap-2\x20shrink-0\x20border\x20','jpeg','fullUrl','filter-log-box','Không\x20thể\x20mở\x20thư\x20mục\x20nguồn.','remove','text-[11px]\x20font-medium\x20text-emerald-400','\x27,\x20this)\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20title=\x22','100%','dirxml','Đang\x20xử\x20lý\x20(','scrollIntoView','contains','&fields=nextPageToken,files(id,name)&orderBy=name&pageSize=100&key=','/folders/','kind','quét\x20kiểm\x20tra','createObjectURL','body','Lỗi\x20tải\x20ảnh\x20Drive:','demo_10','toUpperCase','selectedIds','\x20file\x20vào\x20\x22','trim','https://api.codetabs.com/v1/proxy?quest=','keys','match','push','\x20folder\x20con)','getItem','trace','\x20file\x20khớp\x20(Tổng\x20dung\x20lượng\x20~','flip-entry','showFilename','keydown','unselected','share-empty-state','ArrowRight','function','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<!--\x20Bottom\x20Filename\x20&\x20Download\x20Bar\x20-->\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','cfg-drive-link','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20onclick=\x22selectClientFolderTab(\x27','smooth','contextmenu','querySelector','entries','delete','showDirectoryPicker','cr2','maxSelect','console','dataset','nef','INPUT','client-password-input','MINIMAL_0201','LZString','clear','pop','photos','setSelectionRange','textarea','subfolder','ctrlKey','sourceDirHandle','nav-tab-','MINIMAL_0304.JPG','\x20MB)','):\x20','createElement','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22px-3\x20py-2\x20flex\x20items-center\x20justify-between\x20gap-2\x20bg-studio-900\x20border-t\x20border-zinc-800/80\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22min-w-0\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22block\x20text-[11px]\x20font-mono\x20text-zinc-300\x20truncate\x22\x20title=\x22','stopPropagation','!\x20Lưu\x20ý:\x20Không\x20tìm\x20thấy\x20','MINIMAL_0303.JPG','scrollHeight','https://api.allorigins.win/raw?url=','✓\x20Đã\x20chép:\x20','=w1800','write','devtools-block-screen','client-gallery-main','https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=80','\x20MB):','cfg-max-select','message','dest-subfolder-box','gallery-photo-grid','newline','setItem','\x20tên\x20ảnh\x20từ\x20phiên\x20làm\x20việc\x20hiện\x20tại.','MINIMAL_0104.JPG','profile','Không\x20tìm\x20thấy\x20file\x20nào\x20trùng\x20tên','!\x20Thiếu\x20','ALL','folderName','getAttribute','https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700&q=80','\x20file\x20khớp.\x20Bắt\x20đầu\x20sao\x20chép...','lightbox-select-btn','canvas','outerWidth','Đã\x20nhập\x20','transform','72laFBLw','MINIMAL_0101','736532riRaJm','<div\x20style=\x22max-width:420px;\x22><div\x20style=\x22font-size:40px;margin-bottom:12px;\x22>🔒</div><h2\x20style=\x22font-size:18px;font-weight:700;margin-bottom:8px;color:#fbbf24;\x22>Truy\x20Cập\x20Bị\x20Hạn\x20Chế</h2><p\x20style=\x22font-size:13px;color:#a1a1aa;line-height:1.6;\x22>Vui\x20lòng\x20đóng\x20công\x20cụ\x20dành\x20cho\x20nhà\x20phát\x20triển\x20(DevTools)\x20và\x20tải\x20lại\x20trang\x20để\x20tiếp\x20tục\x20sử\x20dụng.</p></div>','getElementById','✓\x20Tìm\x20thấy\x20','\x22\x20target=\x22_blank\x22\x20rel=\x22noopener\x22\x20onclick=\x22event.stopPropagation()\x22\x20title=\x22Tải\x20ảnh\x20này\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20class=\x22p-1.5\x20rounded-lg\x20bg-zinc-800\x20hover:bg-zinc-700\x20text-zinc-300\x20hover:text-amber-400\x20transition\x20shrink-0\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<i\x20data-lucide=\x22download\x22\x20class=\x22w-3.5\x20h-3.5\x22></i>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</a>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','export-sep-mode','table','Vui\x20lòng\x20tạo\x20mã\x20QR\x20trước\x20khi\x20tải!','316525XwGNLk','png','Bỏ\x20chọn\x20ảnh\x20này','\x20—\x20','Đã\x20copy\x20danh\x20sách\x20tên\x20ảnh!\x20Hãy\x20dán\x20gửi\x20cho\x20Studio.','activeFolderTab','parsedFilterTargets','Vui\x20lòng\x20dán\x20đường\x20link\x20thư\x20mục\x20Google\x20Drive\x20hợp\x20lệ!','Đã\x20bỏ\x20chọn\x20toàn\x20bộ\x20ảnh.','Escape','getFileHandle','toDataURL','\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<!--\x20Image\x20Clickable\x20Area\x20-->\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20onclick=\x22openLightbox(','cr3','filter-progress-percent','Không\x20tìm\x20thấy\x20file\x20nào\x20khớp\x20tên\x20trong\x20thư\x20mục\x20nguồn.','client-folder-tabs-bar','cfg-album-title','info','Không\x20thể\x20truy\x20cập\x20Google\x20Drive\x20API.','\x20file\x20khác.','Thư\x20mục\x20chính','=w700','Đã\x20tải\x20ảnh\x20mã\x20QR\x20về\x20máy!','screenX','!\x20Không\x20tìm\x20thấy\x20file\x20nào\x20khớp\x20với\x20danh\x20sách\x20yêu\x20cầu.','01.\x20Lễ\x20Gia\x20Tiên','Chuyển\x20đổi\x20giữa\x20các\x20Tab\x20thư\x20mục\x20bên\x20dưới\x20(01.\x20Lễ\x20Gia\x20Tiên,\x2002.\x20Ngoại\x20Cảnh,\x2003.\x20Tiệc\x20Tối)\x20để\x20xem\x20và\x20thả\x20tim\x20chọn\x20ảnh!','dir','bg-amber-500\x20text-zinc-950\x20border-amber-400\x20shadow-md\x20shadow-amber-500/20','div','outerHeight','\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<i\x20data-lucide=\x22heart\x22\x20class=\x22w-4\x20h-4\x20','gallery-search-input','start','call','Chưa\x20kiểm\x20tra','Đã\x20copy\x20','https://www.googleapis.com/drive/v3/files?q=','count','filter-pill\x20px-3\x20py-1.5\x20rounded-lg\x20text-xs\x20font-medium\x20bg-zinc-800\x20text-white\x20transition\x20flex\x20items-center\x20gap-1.5','<i\x20data-lucide=\x22','defineProperty','MINIMAL_0303','https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1600&q=90','Không\x20thấy\x20ảnh\x20(kiểm\x20tra\x20quyền\x20xem)','3331UGeqRn','text-zinc-200','Lỗi\x20khi\x20truy\x20cập\x20hoặc\x20ghi\x20file\x20trên\x20ổ\x20cứng.','studio','debugger','flex-1\x20sm:flex-initial\x20justify-center\x20px-5\x20sm:px-6\x20py-3\x20sm:py-2.5\x20rounded-full\x20font-bold\x20text-xs\x20sm:text-sm\x20transition\x20flex\x20items-center\x20gap-2\x20bg-rose-500\x20text-white\x20shadow-lg\x20shadow-rose-500/30','filter-ext-type','select','<span\x20class=\x22px-1.5\x20py-0.2\x20rounded-full\x20text-[10px]\x20font-bold\x20','text-[11px]\x20font-medium\x20text-zinc-500','count-all','copy','map','ring-2\x20ring-amber-400\x20border-amber-400/80\x20shadow-lg\x20shadow-amber-500/15','https://lh3.googleusercontent.com/d/','includes','parsed-target-count','forEach','demo_01','MINIMAL_0204','lightroom','#list','innerHTML','\x27)\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20class=\x22px-3.5\x20py-2\x20rounded-xl\x20text-xs\x20font-semibold\x20transition\x20flex\x20items-center\x20gap-2\x20shrink-0\x20border\x20','revokeObjectURL','minimal_sel_','warning','albumConfig','bg-black/55\x20hover:bg-black/80\x20text-zinc-200\x20border\x20border-white/15','Chưa\x20có\x20đường\x20dẫn\x20để\x20sao\x20chép!','text-emerald-300','filter-pill-','MINIMAL_0102.JPG','location','Đang\x20quét\x20thử\x20thư\x20mục\x20nguồn...','Vui\x20lòng\x20nhập\x20tên\x20thư\x20mục\x20con\x20cần\x20tạo\x20trong\x20thư\x20mục\x20nguồn!','scrollTo','https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=700&q=80','toFixed','cfg-show-filename','https://images.unsplash.com/photo-1529636798458-92182e662485?w=1600&q=90','Trình\x20duyệt\x20không\x20hỗ\x20trợ\x20chọn\x20thư\x20mục.\x20Hãy\x20dùng\x20Chrome/Edge\x20trên\x20máy\x20tính.','mobile-cols-label','https://www.googleapis.com/drive/v3/files/','source-folder-name','Đã\x20chọn\x20thư\x20mục\x20đích:\x20','Đường\x20dẫn\x20album\x20không\x20hợp\x20lệ\x20hoặc\x20bị\x20thiếu\x20ký\x20tự.',')</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','cfg-note','#ffffff','skip','Sẽ\x20quét\x20khi\x20mở\x20album','cfg-allow-download','Vui\x20lòng\x20cấp\x20quyền\x20ghi\x20vào\x20thư\x20mục\x20nguồn\x20để\x20tự\x20động\x20tạo\x20thư\x20mục\x20con!','Đã\x20copy\x20đường\x20dẫn\x20gửi\x20khách!','text-rose-400','creator','round','size','hidden','image/png',')\x22\x20class=\x22relative\x20aspect-[3/4]\x20bg-studio-950\x20overflow-hidden\x20cursor-zoom-in\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<img\x20src=\x22','https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1600&q=90','MINIMAL_0103','bar-selected-count','client-bottom-bar','\x22\x20alt=\x22','1448SprFDF','decompressFromEncodedURIComponent','preventDefault','bg-studio-900\x20text-zinc-300\x20hover:text-white\x20border-zinc-800','demo_04','Vui\x20lòng\x20nhập\x20link\x20thư\x20mục\x20Google\x20Drive\x20và\x20bấm\x20Tạo\x20Trang\x20trước!','compressToEncodedURIComponent','dest-folder-name','thumbUrl','Tất\x20cả\x20ảnh','Chọn\x20ảnh\x20này','QR_','text/plain;charset=utf-8','text-amber-400','filter-pill\x20px-3\x20py-1.5\x20rounded-lg\x20text-xs\x20font-medium\x20text-zinc-400\x20hover:text-white\x20transition\x20flex\x20items-center\x20gap-1.5','fromCharCode','password','nextPageToken','touchstart','title','Không\x20thể\x20tạo\x20thư\x20mục\x20con\x20trong\x20thư\x20mục\x20nguồn.\x20Hãy\x20chọn\x20lại\x20thư\x20mục\x20nguồn\x20và\x20cấp\x20quyền\x20chỉnh\x20sửa.','MINIMAL_0301','lightbox-img','count-selected-pill','share-result-state','https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=90','raf','isDemo','Link\x20Drive\x20chưa\x20hợp\x20lệ','text-zinc-300','MINIMAL_0302.JPG','innerHeight','Đã\x20chọn\x20thư\x20mục\x20nguồn:\x20','currentFilter','bg-amber-950/95\x20border-amber-500/50\x20text-amber-200','\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<i\x20data-lucide=\x22folder\x22\x20class=\x22w-3.5\x20h-3.5\x20','198NQxjYd','getDirectoryHandle','</span>','17399184EjDTBu','https://images.unsplash.com/photo-1529636798458-92182e662485?w=700&q=80','translateY(-6px)','values','getContext','touchend','tiff','qrcode-canvas','time','bg-zinc-950\x20text-amber-400','https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80','click','search','origin','ArrowLeft','Đang\x20xem\x20album\x20Demo\x20với\x203\x20thư\x20mục\x20con\x20mẫu!','metaKey','📁\x20','warn','Quét\x20thử\x20xong:\x20khớp\x20','client-password-gate','F12','_blank','https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=90','\x20trong\x20\x22','destDirHandle','\x20mã\x20ảnh:\x20','grid-cols-1','text','lightbox-modal','export-modal-count','Album\x20Chọn\x20Ảnh','bg-rose-500\x20text-white\x20scale-105','Vui\x20lòng\x20chọn\x20ít\x20nhất\x201\x20ảnh\x20trước\x20khi\x20tải!','concat','heif','Không\x20tìm\x20thấy\x20ảnh\x20nào\x20trong\x20thư\x20mục\x20này.\x20Hãy\x20đảm\x20bảo\x20thư\x20mục\x20Google\x20Drive\x20đã\x20bật\x20\x22Bất\x20kỳ\x20ai\x20có\x20đường\x20liên\x20kết\x20đều\x20có\x20thể\x20xem\x22\x20và\x20có\x20chứa\x20file\x20ảnh\x20(JPG,\x20PNG,\x20WEBP...).','filter','?fields=name&key=','focus','parseFromString','https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=90','read','name','checked','text-[11px]\x20font-medium\x20text-rose-400','localeCompare','input[name=\x22dest-mode\x22]:checked','files','download','appendChild','split','stringify','timeEnd','hashchange','Đã\x20tải\x20file\x20.TXT\x20danh\x20sách\x20ảnh!','Thành\x20công!\x20Đã\x20chép\x20'];_0x333c=function(){return _0x3ef752;};return _0x333c();}function closeLightbox(){const _0x509976=_0x539871;document['getElementById'](_0x509976(0x193))['classList'][_0x509976(0x246)](_0x509976(0x356));}function navigateLightbox(_0x5494ee){const _0x24bec3=_0x539871,_0x4a3791=APP_STATE[_0x24bec3(0x24a)]['length'];if(_0x4a3791===0x0)return;APP_STATE['lightboxIndex']=(APP_STATE['lightboxIndex']+_0x5494ee+_0x4a3791)%_0x4a3791,renderLightboxContent();}function renderLightboxContent(){const _0x4a84a2=_0x539871,_0xcdd989=APP_STATE[_0x4a84a2(0x24a)],_0x48dabe=_0xcdd989[APP_STATE[_0x4a84a2(0x21f)]];if(!_0x48dabe)return;document[_0x4a84a2(0x2e7)]('lightbox-counter')['textContent']=''[_0x4a84a2(0x198)](APP_STATE[_0x4a84a2(0x21f)]+0x1,_0x4a84a2(0x22c))[_0x4a84a2(0x198)](_0xcdd989[_0x4a84a2(0x268)]),document['getElementById'](_0x4a84a2(0x242))[_0x4a84a2(0x26a)]=_0x48dabe[_0x4a84a2(0x1a1)];const _0x3b5fcc=document[_0x4a84a2(0x2e7)]('lightbox-folder-badge');APP_STATE[_0x4a84a2(0x270)][_0x4a84a2(0x268)]>0x1?(_0x3b5fcc[_0x4a84a2(0x26a)]=_0x48dabe[_0x4a84a2(0x2da)],_0x3b5fcc[_0x4a84a2(0x20f)]['remove'](_0x4a84a2(0x356))):_0x3b5fcc[_0x4a84a2(0x20f)][_0x4a84a2(0x246)](_0x4a84a2(0x356));const _0x26afd9=document[_0x4a84a2(0x2e7)](_0x4a84a2(0x165));_0x26afd9[_0x4a84a2(0x1da)][_0x4a84a2(0x265)]=_0x4a84a2(0x217),_0x26afd9[_0x4a84a2(0x1b6)]=()=>{const _0x32d613=_0x4a84a2;_0x26afd9[_0x32d613(0x1da)][_0x32d613(0x265)]='1';},_0x26afd9[_0x4a84a2(0x231)]=()=>{const _0x51c8f2=_0x4a84a2;_0x26afd9[_0x51c8f2(0x1bc)]=_0x48dabe[_0x51c8f2(0x366)],_0x26afd9[_0x51c8f2(0x1da)]['opacity']='1';},_0x26afd9['src']=_0x48dabe['fullUrl'];const _0x380613=document[_0x4a84a2(0x2e7)](_0x4a84a2(0x279));_0x380613['href']=_0x48dabe[_0x4a84a2(0x23e)],_0x380613[_0x4a84a2(0x20f)][_0x4a84a2(0x267)](_0x4a84a2(0x356),!APP_STATE['albumConfig'][_0x4a84a2(0x25f)]),updateLightboxSelectState();}function updateLightboxSelectState(){const _0x4122c3=_0x539871,_0x549ca5=APP_STATE[_0x4122c3(0x24a)][APP_STATE[_0x4122c3(0x21f)]];if(!_0x549ca5)return;const _0x5baee6=APP_STATE[_0x4122c3(0x290)][_0x4122c3(0x235)](_0x549ca5['id']),_0x349256=document[_0x4122c3(0x2e7)](_0x4122c3(0x2de)),_0x573215=document['getElementById'](_0x4122c3(0x1e3));_0x5baee6?(_0x349256['className']=_0x4122c3(0x320),_0x573215[_0x4122c3(0x26a)]=_0x4122c3(0x23b)):(_0x349256[_0x4122c3(0x1e0)]=_0x4122c3(0x1f1),_0x573215[_0x4122c3(0x26a)]=_0x4122c3(0x159)),refreshIcons();}function toggleCurrentLightboxSelection(){const _0x5eb7d4=_0x539871,_0x44f1d4=APP_STATE[_0x5eb7d4(0x24a)][APP_STATE['lightboxIndex']];if(!_0x44f1d4)return;togglePhotoSelection(_0x44f1d4['id']);}function setupKeyboardAndTouchListeners(){const _0x1d9dd1=_0x539871;document[_0x1d9dd1(0x257)](_0x1d9dd1(0x29d),_0x6462f=>{const _0x15e1c2=_0x1d9dd1,_0x356f99=document[_0x15e1c2(0x2e7)]('lightbox-modal');if(_0x356f99[_0x15e1c2(0x20f)][_0x15e1c2(0x286)]('hidden'))return;if(_0x6462f[_0x15e1c2(0x210)]===_0x15e1c2(0x2f6))closeLightbox();if(_0x6462f[_0x15e1c2(0x210)]===_0x15e1c2(0x184))navigateLightbox(-0x1);if(_0x6462f['key']===_0x15e1c2(0x2a0))navigateLightbox(0x1);_0x6462f[_0x15e1c2(0x210)]==='\x20'&&(_0x6462f['preventDefault'](),toggleCurrentLightboxSelection());});let _0x1a31a0=0x0;const _0x41ea66=document[_0x1d9dd1(0x2e7)](_0x1d9dd1(0x23d));_0x41ea66['addEventListener'](_0x1d9dd1(0x161),_0x47a483=>{const _0x440de2=_0x1d9dd1;_0x1a31a0=_0x47a483[_0x440de2(0x240)][0x0][_0x440de2(0x305)];},{'passive':!![]}),_0x41ea66[_0x1d9dd1(0x257)](_0x1d9dd1(0x17b),_0x575ac7=>{const _0x54bd4d=_0x1d9dd1,_0x507c41=_0x575ac7[_0x54bd4d(0x240)][0x0][_0x54bd4d(0x305)]-_0x1a31a0;Math[_0x54bd4d(0x1b3)](_0x507c41)>0x2d&&navigateLightbox(_0x507c41<0x0?0x1:-0x1);},{'passive':!![]});}function openExportSelectionModal(){const _0x11f169=_0x539871;if(APP_STATE[_0x11f169(0x290)]['size']===0x0){showToast(_0x11f169(0x1d4),'warning');return;}document[_0x11f169(0x2e7)](_0x11f169(0x194))[_0x11f169(0x26a)]=APP_STATE['selectedIds'][_0x11f169(0x355)],APP_STATE[_0x11f169(0x270)]['length']>0x1&&(document[_0x11f169(0x2e7)](_0x11f169(0x2ea))[_0x11f169(0x1ea)]='by-folder'),updateExportTextarea(),document[_0x11f169(0x2e7)](_0x11f169(0x262))[_0x11f169(0x20f)]['remove']('hidden'),refreshIcons();}function closeExportModal(){const _0x46d574=_0x539871;document[_0x46d574(0x2e7)](_0x46d574(0x262))[_0x46d574(0x20f)]['add'](_0x46d574(0x356));}function updateExportTextarea(){const _0x3a4d10=_0x539871,_0x41afd1=document[_0x3a4d10(0x2e7)]('export-ext-mode')['value'],_0x44b745=document[_0x3a4d10(0x2e7)](_0x3a4d10(0x2ea))['value'],_0x5f1fc8=APP_STATE['photos'][_0x3a4d10(0x19b)](_0x439b3a=>APP_STATE[_0x3a4d10(0x290)][_0x3a4d10(0x235)](_0x439b3a['id'])),_0x3d7d08=_0x41b4c3=>_0x41afd1==='no-ext'?_0x41b4c3['baseName']:_0x41b4c3['name'],_0x5475bd=_0x5f1fc8[_0x3a4d10(0x327)](_0x3d7d08);let _0x441f8f='';if(_0x44b745===_0x3a4d10(0x2d2))_0x441f8f=_0x5475bd['join']('\x0a');else{if(_0x44b745==='comma')_0x441f8f=_0x5475bd[_0x3a4d10(0x213)](',\x20');else{if(_0x44b745===_0x3a4d10(0x32f))_0x441f8f=_0x5475bd[_0x3a4d10(0x213)](_0x3a4d10(0x1e7));else{if(_0x44b745==='by-folder'){const _0x42e00e=new Map();_0x5f1fc8['forEach'](_0x5e3d95=>{const _0x321f6b=_0x3a4d10,_0x2dd9e8=_0x5e3d95[_0x321f6b(0x2da)]||_0x321f6b(0x302);if(!_0x42e00e['has'](_0x2dd9e8))_0x42e00e[_0x321f6b(0x1d8)](_0x2dd9e8,[]);_0x42e00e[_0x321f6b(0x208)](_0x2dd9e8)['push'](_0x3d7d08(_0x5e3d95));}),_0x441f8f=[..._0x42e00e['entries']()][_0x3a4d10(0x327)](([_0xc6425f,_0x28645e])=>_0x3a4d10(0x187)[_0x3a4d10(0x198)](_0xc6425f,'\x20(')[_0x3a4d10(0x198)](_0x28645e[_0x3a4d10(0x268)],_0x3a4d10(0x244))[_0x3a4d10(0x198)](_0x28645e['join']('\x0a')))['join']('\x0a\x0a');}}}}document[_0x3a4d10(0x2e7)](_0x3a4d10(0x243))['value']=_0x441f8f;}function copyExportedList(){const _0x527383=_0x539871,_0x599484=document['getElementById'](_0x527383(0x243));_0x599484[_0x527383(0x322)](),_0x599484['setSelectionRange'](0x0,0x1869f),document[_0x527383(0x24c)](_0x527383(0x326)),showToast(_0x527383(0x2f1),'success');}function downloadTxtList(){const _0x522d9e=_0x539871,_0x37b870=document[_0x522d9e(0x2e7)](_0x522d9e(0x243))[_0x522d9e(0x1ea)],_0x3f5567=new Blob([_0x37b870],{'type':_0x522d9e(0x15b)}),_0x1e17fa=URL[_0x522d9e(0x28b)](_0x3f5567),_0x3fac58=document[_0x522d9e(0x2c0)]('a');_0x3fac58['href']=_0x1e17fa,_0x3fac58[_0x522d9e(0x1a7)]='DanhSachAnhChon_'['concat']((APP_STATE[_0x522d9e(0x336)]['title']||'Album')['replace'](/\s+/g,'_'),_0x522d9e(0x1de)),document[_0x522d9e(0x28c)][_0x522d9e(0x1a8)](_0x3fac58),_0x3fac58[_0x522d9e(0x181)](),document[_0x522d9e(0x28c)][_0x522d9e(0x214)](_0x3fac58),URL[_0x522d9e(0x333)](_0x1e17fa),showToast(_0x522d9e(0x1ad),'success');}function importCurrentSessionSelections(){const _0x44c2bd=_0x539871,_0x28f162=APP_STATE[_0x44c2bd(0x2b6)][_0x44c2bd(0x19b)](_0x416282=>APP_STATE[_0x44c2bd(0x290)][_0x44c2bd(0x235)](_0x416282['id']));if(_0x28f162[_0x44c2bd(0x268)]===0x0){showToast(_0x44c2bd(0x1fb),_0x44c2bd(0x335));return;}document[_0x44c2bd(0x2e7)]('filter-names-input')[_0x44c2bd(0x1ea)]=_0x28f162['map'](_0x1b227e=>_0x1b227e['name'])[_0x44c2bd(0x213)]('\x0a'),parseFilterInputNames(),showToast(_0x44c2bd(0x2e1)[_0x44c2bd(0x198)](_0x28f162[_0x44c2bd(0x268)],_0x44c2bd(0x2d4)),_0x44c2bd(0x221));}function parseFilterInputNames(){const _0x22e3a8=_0x539871,_0x428914=document['getElementById']('filter-names-input')[_0x22e3a8(0x1ea)]||'',_0x876bc4=_0x428914[_0x22e3a8(0x1a9)](/\r?\n/)[_0x22e3a8(0x19b)](_0x269b1c=>!_0x269b1c['trim']()[_0x22e3a8(0x205)]('📁'))['join']('\x0a'),_0x35f416=_0x876bc4[_0x22e3a8(0x1a9)](/[\n,;|\t]+/)[_0x22e3a8(0x327)](_0x4b9bcd=>_0x4b9bcd[_0x22e3a8(0x292)]())[_0x22e3a8(0x19b)](_0x24bcb9=>_0x24bcb9[_0x22e3a8(0x268)]>0x0&&_0x24bcb9[_0x22e3a8(0x28f)]()!=='OR'),_0x20c5fa=new Set();_0x35f416[_0x22e3a8(0x32c)](_0x20de46=>{const _0xe47a4d=_0x22e3a8,_0x254240=_0x20de46[_0xe47a4d(0x1a9)](/[\\/]/)[_0xe47a4d(0x2b5)]()[_0xe47a4d(0x292)]()[_0xe47a4d(0x247)]();_0x254240&&(_0x20c5fa[_0xe47a4d(0x246)](_0x254240),_0x20c5fa['add'](_0x254240[_0xe47a4d(0x1cd)](/\.[^/.]+$/,'')));});const _0x1a4967=new Set(_0x35f416['map'](_0x20aa2f=>_0x20aa2f[_0x22e3a8(0x1a9)](/[\\/]/)[_0x22e3a8(0x2b5)]()[_0x22e3a8(0x292)]()[_0x22e3a8(0x247)]()[_0x22e3a8(0x1cd)](/\.[^/.]+$/,''))['filter'](Boolean));return APP_STATE[_0x22e3a8(0x2f3)]=_0x20c5fa,document[_0x22e3a8(0x2e7)](_0x22e3a8(0x32b))[_0x22e3a8(0x26a)]=_0x1a4967['size'],_0x1a4967;}async function pickSourceDirectory(){const _0x432530=_0x539871;if(!(_0x432530(0x2aa)in window)){showToast(_0x432530(0x344),_0x432530(0x1d2));return;}try{const _0x13590e=document[_0x432530(0x2a7)](_0x432530(0x1a5))?.[_0x432530(0x1ea)]||_0x432530(0x2b9);APP_STATE[_0x432530(0x2bb)]=await window[_0x432530(0x2aa)]({'mode':_0x13590e==='subfolder'?_0x432530(0x206):_0x432530(0x1a0)}),document['getElementById']('source-folder-name')[_0x432530(0x26a)]=_0x432530(0x187)[_0x432530(0x198)](APP_STATE[_0x432530(0x2bb)][_0x432530(0x1a1)]),document['getElementById'](_0x432530(0x347))[_0x432530(0x20f)]['replace']('text-zinc-500',_0x432530(0x25b)),showToast(_0x432530(0x16f)[_0x432530(0x198)](APP_STATE[_0x432530(0x2bb)][_0x432530(0x1a1)]),_0x432530(0x221));}catch(_0x52956c){if(_0x52956c[_0x432530(0x1a1)]!==_0x432530(0x21d))showToast(_0x432530(0x27e),_0x432530(0x1d2));}}function toggleDestFolderMode(){const _0x1f2b46=_0x539871,_0x409f90=document[_0x1f2b46(0x2a7)](_0x1f2b46(0x1a5))?.[_0x1f2b46(0x1ea)]||_0x1f2b46(0x2b9),_0x31dada=document[_0x1f2b46(0x2e7)](_0x1f2b46(0x2d0)),_0x2ed2fa=document[_0x1f2b46(0x2e7)]('dest-custom-box');if(_0x31dada)_0x31dada[_0x1f2b46(0x20f)][_0x1f2b46(0x267)]('hidden',_0x409f90!==_0x1f2b46(0x2b9));if(_0x2ed2fa)_0x2ed2fa['classList']['toggle'](_0x1f2b46(0x356),_0x409f90!==_0x1f2b46(0x1f5));}function sanitizeFolderName(_0x109265){const _0x350a02=_0x539871;return(_0x109265||'')[_0x350a02(0x1cd)](/[<>:"/\\|?*\x00-\x1F]/g,'_')[_0x350a02(0x1cd)](/\.+$/g,'')[_0x350a02(0x292)]();}async function pickDestDirectory(){const _0x33676d=_0x539871;if(!(_0x33676d(0x2aa)in window)){showToast('Trình\x20duyệt\x20không\x20hỗ\x20trợ\x20chọn\x20thư\x20mục.\x20Hãy\x20dùng\x20Chrome/Edge\x20trên\x20máy\x20tính.',_0x33676d(0x1d2));return;}try{APP_STATE[_0x33676d(0x18f)]=await window[_0x33676d(0x2aa)]({'mode':_0x33676d(0x206)}),document[_0x33676d(0x2e7)](_0x33676d(0x365))[_0x33676d(0x26a)]='📁\x20'[_0x33676d(0x198)](APP_STATE[_0x33676d(0x18f)][_0x33676d(0x1a1)]),document[_0x33676d(0x2e7)](_0x33676d(0x365))[_0x33676d(0x20f)]['replace'](_0x33676d(0x226),_0x33676d(0x339)),showToast(_0x33676d(0x348)['concat'](APP_STATE['destDirHandle'][_0x33676d(0x1a1)]),_0x33676d(0x221));}catch(_0x4a49c8){if(_0x4a49c8[_0x33676d(0x1a1)]!==_0x33676d(0x21d))showToast('Không\x20thể\x20mở\x20thư\x20mục\x20đích.',_0x33676d(0x1d2));}}function appendFilterLog(_0x229678,_0xc8e0c0='text-zinc-300'){const _0x4c14d1=_0x539871,_0x2323db=document[_0x4c14d1(0x2e7)](_0x4c14d1(0x27d)),_0x3fe103=document[_0x4c14d1(0x2c0)](_0x4c14d1(0x30b));_0x3fe103[_0x4c14d1(0x1e0)]=_0xc8e0c0,_0x3fe103[_0x4c14d1(0x26a)]=_0x229678,_0x2323db[_0x4c14d1(0x1a8)](_0x3fe103),_0x2323db['scrollTop']=_0x2323db[_0x4c14d1(0x2c5)];}function copyMissingNames(){const _0x188e7a=_0x539871;if(!APP_STATE[_0x188e7a(0x203)]||APP_STATE['lastMissingNames'][_0x188e7a(0x268)]===0x0)return;const _0x6e7f78=document[_0x188e7a(0x2c0)](_0x188e7a(0x2b8));_0x6e7f78[_0x188e7a(0x1ea)]=APP_STATE[_0x188e7a(0x203)]['join']('\x0a'),document[_0x188e7a(0x28c)][_0x188e7a(0x1a8)](_0x6e7f78),_0x6e7f78[_0x188e7a(0x322)](),document[_0x188e7a(0x24c)]('copy'),document[_0x188e7a(0x28c)][_0x188e7a(0x214)](_0x6e7f78),showToast(_0x188e7a(0x312)[_0x188e7a(0x198)](APP_STATE[_0x188e7a(0x203)][_0x188e7a(0x268)],'\x20mã\x20ảnh\x20bị\x20thiếu!'),_0x188e7a(0x221));}function matchesExtensionFilter(_0x4e9e5b,_0x4bf047){const _0x54d4da=_0x539871,_0x1c86e8=new Set([_0x54d4da(0x2ab),_0x54d4da(0x2fa),_0x54d4da(0x1e4),_0x54d4da(0x2af),_0x54d4da(0x209),_0x54d4da(0x169),'dng','orf',_0x54d4da(0x1af),'pef',_0x54d4da(0x20c)]),_0x401982=new Set([_0x54d4da(0x1b9),_0x54d4da(0x27b),_0x54d4da(0x2ee),'webp',_0x54d4da(0x248),_0x54d4da(0x199),'tif',_0x54d4da(0x17c),'bmp']);if(_0x4bf047===_0x54d4da(0x273))return _0x1c86e8[_0x54d4da(0x235)](_0x4e9e5b);if(_0x4bf047===_0x54d4da(0x24d))return _0x401982[_0x54d4da(0x235)](_0x4e9e5b);return!![];}async function runLocalFileFilter(_0x8cd6b7=![]){const _0x2b611c=_0x539871,_0x3bde3f=parseFilterInputNames();if(_0x3bde3f[_0x2b611c(0x355)]===0x0){showToast(_0x2b611c(0x1d9),_0x2b611c(0x335));return;}if(!APP_STATE[_0x2b611c(0x2bb)]){showToast('Vui\x20lòng\x20chọn\x20Thư\x20mục\x20nguồn\x20chứa\x20ảnh\x20gốc!','warning');return;}const _0x198839=document[_0x2b611c(0x2a7)](_0x2b611c(0x1a5))?.[_0x2b611c(0x1ea)]||_0x2b611c(0x2b9);let _0xe17035=null,_0x29b724='';if(!_0x8cd6b7){if(_0x198839===_0x2b611c(0x2b9)){const _0x32bee9=document[_0x2b611c(0x2e7)](_0x2b611c(0x1f4))[_0x2b611c(0x1ea)]['trim']();_0x29b724=sanitizeFolderName(_0x32bee9);if(!_0x29b724){showToast(_0x2b611c(0x33e),_0x2b611c(0x335)),document[_0x2b611c(0x2e7)](_0x2b611c(0x1f4))['focus']();return;}try{if(typeof APP_STATE[_0x2b611c(0x2bb)][_0x2b611c(0x1ff)]===_0x2b611c(0x2a1)){const _0x5d992c=await APP_STATE[_0x2b611c(0x2bb)][_0x2b611c(0x1ff)]({'mode':_0x2b611c(0x206)});if(_0x5d992c!=='granted'){showToast(_0x2b611c(0x350),'error');return;}}_0xe17035=await APP_STATE[_0x2b611c(0x2bb)][_0x2b611c(0x174)](_0x29b724,{'create':!![]});}catch(_0x566f4){showToast(_0x2b611c(0x163),_0x2b611c(0x1d2));return;}}else{if(!APP_STATE[_0x2b611c(0x18f)]){showToast(_0x2b611c(0x222),_0x2b611c(0x335));return;}_0xe17035=APP_STATE[_0x2b611c(0x18f)];}}const _0x546067=document[_0x2b611c(0x2e7)]('filter-recursive')['checked'],_0x116d57=document['getElementById']('filter-match-raw')[_0x2b611c(0x1a2)],_0x52a096=document[_0x2b611c(0x2e7)](_0x2b611c(0x321))[_0x2b611c(0x1ea)],_0x1323c8=document['getElementById'](_0x2b611c(0x1be))[_0x2b611c(0x1ea)],_0xeaebd=document[_0x2b611c(0x2e7)](_0x2b611c(0x27d)),_0x23283e=document[_0x2b611c(0x2e7)](_0x2b611c(0x269)),_0x2f1854=document['getElementById'](_0x2b611c(0x2fb)),_0x4c4632=document[_0x2b611c(0x2e7)]('filter-progress-bar'),_0x22db5f=document[_0x2b611c(0x2e7)]('btn-copy-missing-list');_0xeaebd[_0x2b611c(0x331)]='',_0x22db5f[_0x2b611c(0x20f)][_0x2b611c(0x246)](_0x2b611c(0x356)),_0x4c4632[_0x2b611c(0x1da)][_0x2b611c(0x1c1)]='10%',_0x2f1854[_0x2b611c(0x26a)]=_0x2b611c(0x276),_0x23283e['textContent']=_0x8cd6b7?_0x2b611c(0x33d):_0x2b611c(0x202),appendFilterLog('>\x20Bắt\x20đầu\x20'[_0x2b611c(0x198)](_0x8cd6b7?_0x2b611c(0x28a):'quét\x20&\x20lọc',_0x2b611c(0x18e))['concat'](APP_STATE[_0x2b611c(0x2bb)][_0x2b611c(0x1a1)],_0x2b611c(0x271)),'text-amber-300');const _0x50354e=[],_0x12bb7b=new Set();async function _0x46f043(_0xfa45a,_0x4ce32f=''){const _0x5eedc7=_0x2b611c;for await(const _0x12d988 of _0xfa45a[_0x5eedc7(0x179)]()){if(_0x12d988[_0x5eedc7(0x289)]===_0x5eedc7(0x215)){const _0xd0f57a=_0x12d988['name'][_0x5eedc7(0x247)](),_0x44a273=_0xd0f57a[_0x5eedc7(0x32a)]('.')?_0xd0f57a[_0x5eedc7(0x1a9)]('.')[_0x5eedc7(0x2b5)]():'';if(!matchesExtensionFilter(_0x44a273,_0x52a096))continue;const _0x59bfc6=_0xd0f57a[_0x5eedc7(0x1cd)](/\.[^/.]+$/,''),_0x2db79e=_0x116d57?APP_STATE[_0x5eedc7(0x2f3)][_0x5eedc7(0x235)](_0x59bfc6):APP_STATE[_0x5eedc7(0x2f3)]['has'](_0xd0f57a);_0x2db79e&&(_0x50354e[_0x5eedc7(0x296)]({'handle':_0x12d988,'name':_0x12d988[_0x5eedc7(0x1a1)],'path':_0x4ce32f}),_0x12bb7b[_0x5eedc7(0x246)](_0x59bfc6));}else{if(_0x12d988['kind']==='directory'&&_0x546067){if(_0x198839===_0x5eedc7(0x2b9)&&_0x29b724&&_0x12d988['name'][_0x5eedc7(0x247)]()===_0x29b724[_0x5eedc7(0x247)]())continue;await _0x46f043(_0x12d988,''[_0x5eedc7(0x198)](_0x4ce32f)['concat'](_0x12d988['name'],'/'));}}}}try{await _0x46f043(APP_STATE['sourceDirHandle']);const _0x5a0cbe=[..._0x3bde3f][_0x2b611c(0x19b)](_0x42037f=>!_0x12bb7b[_0x2b611c(0x235)](_0x42037f));APP_STATE[_0x2b611c(0x203)]=_0x5a0cbe;if(_0x50354e[_0x2b611c(0x268)]===0x0){_0x23283e[_0x2b611c(0x26a)]=_0x2b611c(0x2d7),_0x4c4632[_0x2b611c(0x1da)]['width']=_0x2b611c(0x282),_0x2f1854[_0x2b611c(0x26a)]='100%',appendFilterLog(_0x2b611c(0x306),'text-rose-400');if(_0x5a0cbe[_0x2b611c(0x268)]>0x0)_0x22db5f['classList'][_0x2b611c(0x27f)]('hidden');showToast(_0x2b611c(0x2fc),_0x2b611c(0x335));return;}if(_0x8cd6b7){let _0x1d8fd8=0x0;for(const _0x53f727 of _0x50354e){const _0x334633=await _0x53f727[_0x2b611c(0x1dc)]['getFile']();_0x1d8fd8+=_0x334633['size'];}const _0x16e8df=(_0x1d8fd8/(0x400*0x400))[_0x2b611c(0x341)](0x1);_0x4c4632[_0x2b611c(0x1da)][_0x2b611c(0x1c1)]=_0x2b611c(0x282),_0x2f1854[_0x2b611c(0x26a)]=_0x2b611c(0x282),_0x23283e[_0x2b611c(0x26a)]='Khớp\x20'[_0x2b611c(0x198)](_0x50354e[_0x2b611c(0x268)],_0x2b611c(0x1cc))['concat'](_0x16e8df,_0x2b611c(0x2be)),appendFilterLog(_0x2b611c(0x2e8)[_0x2b611c(0x198)](_0x50354e['length'],_0x2b611c(0x29a))[_0x2b611c(0x198)](_0x16e8df,_0x2b611c(0x2cd)),_0x2b611c(0x220)),_0x50354e[_0x2b611c(0x236)](0x0,0x28)['forEach'](_0x4e1e8a=>appendFilterLog(_0x2b611c(0x274)[_0x2b611c(0x198)](_0x4e1e8a[_0x2b611c(0x1cb)])[_0x2b611c(0x198)](_0x4e1e8a[_0x2b611c(0x1a1)]),_0x2b611c(0x16c)));_0x50354e[_0x2b611c(0x268)]>0x28&&appendFilterLog('\x20\x20...\x20và\x20'['concat'](_0x50354e[_0x2b611c(0x268)]-0x28,_0x2b611c(0x301)),'text-zinc-500');_0x5a0cbe[_0x2b611c(0x268)]>0x0&&(appendFilterLog(_0x2b611c(0x2d8)[_0x2b611c(0x198)](_0x5a0cbe[_0x2b611c(0x268)],_0x2b611c(0x190))[_0x2b611c(0x198)](_0x5a0cbe[_0x2b611c(0x213)](',\x20')),_0x2b611c(0x352)),_0x22db5f[_0x2b611c(0x20f)][_0x2b611c(0x27f)]('hidden'));showToast(_0x2b611c(0x189)['concat'](_0x50354e[_0x2b611c(0x268)],_0x2b611c(0x1cc))['concat'](_0x16e8df,_0x2b611c(0x25a)),_0x2b611c(0x221));return;}appendFilterLog('>\x20Tìm\x20thấy\x20'[_0x2b611c(0x198)](_0x50354e[_0x2b611c(0x268)],_0x2b611c(0x2dd)),_0x2b611c(0x220));let _0x597fe6=0x0,_0xf092d2=0x0;for(let _0x44b48a=0x0;_0x44b48a<_0x50354e[_0x2b611c(0x268)];_0x44b48a++){const _0x2a3fee=_0x50354e[_0x44b48a];_0x23283e[_0x2b611c(0x26a)]=_0x2b611c(0x284)[_0x2b611c(0x198)](_0x44b48a+0x1,'/')[_0x2b611c(0x198)](_0x50354e['length'],_0x2b611c(0x2bf))['concat'](_0x2a3fee[_0x2b611c(0x1a1)]);if(_0x1323c8===_0x2b611c(0x34d))try{await _0xe17035[_0x2b611c(0x2f7)](_0x2a3fee[_0x2b611c(0x1a1)],{'create':![]}),_0xf092d2++,appendFilterLog('-\x20Bỏ\x20qua\x20(đã\x20có):\x20'[_0x2b611c(0x198)](_0x2a3fee[_0x2b611c(0x1a1)]),_0x2b611c(0x226));continue;}catch(_0x2b2ce2){}const _0x460a9f=await _0x2a3fee[_0x2b611c(0x1dc)]['getFile'](),_0x2d1626=await _0xe17035[_0x2b611c(0x2f7)](_0x2a3fee[_0x2b611c(0x1a1)],{'create':!![]}),_0xd4bfa1=await _0x2d1626['createWritable']();await _0xd4bfa1[_0x2b611c(0x2c9)](_0x460a9f),await _0xd4bfa1[_0x2b611c(0x1c0)](),_0x597fe6++;const _0x265402=Math[_0x2b611c(0x354)]((_0x44b48a+0x1)/_0x50354e[_0x2b611c(0x268)]*0x64);_0x4c4632[_0x2b611c(0x1da)][_0x2b611c(0x1c1)]=''[_0x2b611c(0x198)](_0x265402,'%'),_0x2f1854[_0x2b611c(0x26a)]=''['concat'](_0x265402,'%'),appendFilterLog(_0x2b611c(0x2c7)[_0x2b611c(0x198)](_0x2a3fee[_0x2b611c(0x1cb)])[_0x2b611c(0x198)](_0x2a3fee['name']),_0x2b611c(0x31c));}const _0x4717eb=_0x198839===_0x2b611c(0x2b9)?''[_0x2b611c(0x198)](APP_STATE[_0x2b611c(0x2bb)][_0x2b611c(0x1a1)],'/')['concat'](_0xe17035['name']):_0xe17035['name'];_0x4c4632['style'][_0x2b611c(0x1c1)]='100%',_0x2f1854[_0x2b611c(0x26a)]=_0x2b611c(0x282),_0x23283e['textContent']='Hoàn\x20tất!\x20Đã\x20chép\x20'[_0x2b611c(0x198)](_0x597fe6,_0x2b611c(0x22e))[_0x2b611c(0x198)](_0xf092d2>0x0?_0x2b611c(0x216)[_0x2b611c(0x198)](_0xf092d2):'','.'),appendFilterLog('===\x20HOÀN\x20TẤT:\x20Đã\x20chép\x20'[_0x2b611c(0x198)](_0x597fe6,_0x2b611c(0x291))[_0x2b611c(0x198)](_0x4717eb,'\x22\x20==='),'text-emerald-400\x20font-bold'),_0x5a0cbe['length']>0x0&&(appendFilterLog(_0x2b611c(0x2c3)[_0x2b611c(0x198)](_0x5a0cbe[_0x2b611c(0x268)],_0x2b611c(0x190))[_0x2b611c(0x198)](_0x5a0cbe[_0x2b611c(0x213)](',\x20')),'text-amber-400'),_0x22db5f['classList'][_0x2b611c(0x27f)](_0x2b611c(0x356))),showToast(_0x2b611c(0x1ae)[_0x2b611c(0x198)](_0x597fe6,'\x20file\x20ảnh\x20sang\x20\x22')[_0x2b611c(0x198)](_0x4717eb,'\x22.'),'success');}catch(_0x1d6351){console[_0x2b611c(0x1d2)](_0x1d6351),_0x23283e[_0x2b611c(0x26a)]='Có\x20lỗi\x20xảy\x20ra\x20trong\x20quá\x20trình\x20sao\x20chép',appendFilterLog('X\x20Lỗi:\x20'[_0x2b611c(0x198)](_0x1d6351[_0x2b611c(0x2cf)]),_0x2b611c(0x352)),showToast(_0x2b611c(0x31d),'error');}}
+// ============================================================
+// CẤU HÌNH GOOGLE DRIVE API KEY CỦA BẠN TẠI ĐÂY (1 LẦN DUY NHẤT)
+// Dán mã API Key (bắt đầu bằng AIzaSy...) vào giữa dấu ngoặc kép.
+// ============================================================
+const DEFAULT_GDRIVE_API_KEY = "AIzaSyBCkZcE5w0VKVSWAYkKLMBjJ6tgH1n3IBA";
+
+// Safely initialize Lucide icons without throwing if CDN lags
+function refreshIcons() {
+    try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        }
+    } catch (e) {
+        console.warn('Lucide icon render skipped:', e);
+    }
+}
+
+// Demo Sample Photos across 3 Subfolder Tabs
+const DEMO_PHOTOS = [
+    { id: 'demo_01', name: 'MINIMAL_0101.JPG', baseName: 'MINIMAL_0101', folderName: '01. Lễ Gia Tiên', thumbUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=90' },
+    { id: 'demo_02', name: 'MINIMAL_0102.JPG', baseName: 'MINIMAL_0102', folderName: '01. Lễ Gia Tiên', thumbUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600&q=90' },
+    { id: 'demo_03', name: 'MINIMAL_0103.JPG', baseName: 'MINIMAL_0103', folderName: '01. Lễ Gia Tiên', thumbUrl: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=90' },
+    { id: 'demo_04', name: 'MINIMAL_0104.JPG', baseName: 'MINIMAL_0104', folderName: '01. Lễ Gia Tiên', thumbUrl: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1600&q=90' },
+    { id: 'demo_05', name: 'MINIMAL_0201.JPG', baseName: 'MINIMAL_0201', folderName: '02. Ngoại Cảnh', thumbUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1600&q=90' },
+    { id: 'demo_06', name: 'MINIMAL_0202.JPG', baseName: 'MINIMAL_0202', folderName: '02. Ngoại Cảnh', thumbUrl: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1600&q=90' },
+    { id: 'demo_07', name: 'MINIMAL_0203.JPG', baseName: 'MINIMAL_0203', folderName: '02. Ngoại Cảnh', thumbUrl: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=90' },
+    { id: 'demo_08', name: 'MINIMAL_0204.JPG', baseName: 'MINIMAL_0204', folderName: '02. Ngoại Cảnh', thumbUrl: 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=1600&q=90' },
+    { id: 'demo_09', name: 'MINIMAL_0301.JPG', baseName: 'MINIMAL_0301', folderName: '03. Tiệc Tối', thumbUrl: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=90' },
+    { id: 'demo_10', name: 'MINIMAL_0302.JPG', baseName: 'MINIMAL_0302', folderName: '03. Tiệc Tối', thumbUrl: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1600&q=90' },
+    { id: 'demo_11', name: 'MINIMAL_0303.JPG', baseName: 'MINIMAL_0303', folderName: '03. Tiệc Tối', thumbUrl: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=1600&q=90' },
+    { id: 'demo_12', name: 'MINIMAL_0304.JPG', baseName: 'MINIMAL_0304', folderName: '03. Tiệc Tối', thumbUrl: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700&q=80', fullUrl: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600&q=90', downloadUrl: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600&q=90' }
+];
+
+// Global Application State
+const APP_STATE = {
+    currentTab: 'creator',
+    albumConfig: {
+        title: 'Album Chọn Ảnh',
+        studio: 'Minimal Studio',
+        folderId: '',
+        maxSelect: 0,
+        password: '',
+        allowDownload: true,
+        showFilename: true,
+        note: '',
+        isDemo: false
+    },
+    photos: [],
+    folderTabs: [],
+    activeFolderTab: 'ALL',
+    selectedIds: new Set(),
+    currentFilter: 'all',
+    lightboxIndex: 0,
+    filteredPhotosCache: [],
+    sourceDirHandle: null,
+    destDirHandle: null,
+    parsedFilterTargets: new Set(),
+    lastMissingNames: [],
+    driveCheckTimer: null,
+    detectedDriveFolderName: '',
+    mobileGridCols: 2
+};
+
+// Toggle 1-column (Large view) vs 2-column grid on mobile
+function toggleMobileGridColumns() {
+    const grid = document.getElementById('gallery-photo-grid');
+    const label = document.getElementById('mobile-cols-label');
+    if (!grid || !label) return;
+    if (APP_STATE.mobileGridCols === 2) {
+        APP_STATE.mobileGridCols = 1;
+        grid.classList.remove('grid-cols-2');
+        grid.classList.add('grid-cols-1');
+        label.textContent = '1 cột';
+    } else {
+        APP_STATE.mobileGridCols = 2;
+        grid.classList.remove('grid-cols-1');
+        grid.classList.add('grid-cols-2');
+        label.textContent = '2 cột';
+    }
+}
+
+// Initialize App on Window Load
+window.onload = function () {
+    initAntiDevToolsProtection();
+    refreshIcons();
+
+    if (!('showDirectoryPicker' in window)) {
+        const warnEl = document.getElementById('fs-api-warning');
+        if (warnEl) warnEl.classList.remove('hidden');
+    }
+
+    handleUrlHashRouting();
+    window.addEventListener('hashchange', handleUrlHashRouting);
+    window.addEventListener('popstate', handleUrlHashRouting);
+    setupKeyboardAndTouchListeners();
+};
+
+// ============================================================
+// ANTI-DEVTOOLS & CONSOLE PROTECTION LAYER
+// ============================================================
+function initAntiDevToolsProtection() {
+    // 1. Disable Right-Click Context Menu (Allow inside inputs/textareas for copy-paste)
+    document.addEventListener('contextmenu', function (e) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+    });
+
+    // 2. Block Common DevTools & View-Source Keyboard Shortcuts
+    document.addEventListener('keydown', function (e) {
+        const key = (e.key || '').toUpperCase();
+        // F12
+        if (e.keyCode === 123 || key === 'F12') {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+        // Ctrl+Shift+I / J / C (Windows/Linux) or Cmd+Option+I / J / C (macOS)
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+        if (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key)) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+        // Ctrl+U / Cmd+U (View Source) & Ctrl+S (Save Page)
+        if ((e.ctrlKey || e.metaKey) && ['U', 'S'].includes(key)) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    }, true);
+
+    // 3. Neutralize Console Output Methods
+    const noop = function () {};
+    const consoleMethods = ['log', 'debug', 'info', 'warn', 'error', 'table', 'trace', 'dir', 'dirxml', 'group', 'groupCollapsed', 'groupEnd', 'time', 'timeEnd', 'profile', 'profileEnd', 'count'];
+    try {
+        consoleMethods.forEach(function (method) {
+            if (window.console && typeof window.console[method] === 'function') {
+                window.console[method] = noop;
+            }
+        });
+    } catch (e) {}
+
+    // 4. Detect Docked/Undocked DevTools & Trigger Debugger Trap Only When Opened
+    let devToolsDetected = false;
+    const handleDevToolsOpened = function () {
+        if (!devToolsDetected) {
+            devToolsDetected = true;
+            try { console.clear(); } catch (e) {}
+            const overlay = document.createElement('div');
+            overlay.id = 'devtools-block-screen';
+    // 4. Detect Docked/Undocked DevTools & Trigger Debugger Trap Only When Opened (Desktop Only)
+    const isMobileOrTouch = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '')
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+        || ('ontouchstart' in window && Math.min(window.screen.width, window.screen.height) < 1024);
+
+    if (isMobileOrTouch) {
+        return;
+    }
+
+    let devToolsDetected = false;
+    const handleDevToolsOpened = function () {
+        if (!devToolsDetected) {
+            devToolsDetected = true;
+            try { console.clear(); } catch (e) {}
+            const overlay = document.createElement('div');
+            overlay.id = 'devtools-block-screen';
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#09090b;color:#f4f4f5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Inter,sans-serif;';
+            overlay.innerHTML = '<div style="max-width:420px;"><div style="font-size:40px;margin-bottom:12px;">🔒</div><h2 style="font-size:18px;font-weight:700;margin-bottom:8px;color:#fbbf24;">Truy Cập Bị Hạn Chế</h2><p style="font-size:13px;color:#a1a1aa;line-height:1.6;">Vui lòng đóng công cụ dành cho nhà phát triển (DevTools) và tải lại trang để tiếp tục sử dụng.</p></div>';
+            document.body.appendChild(overlay);
+        }
+        // Pause execution inside DevTools
+        (function () { return false; })['constructor']('debugger')['call']();
+    };
+
+    // Check window outer vs inner dimensions (Docked DevTools on Desktop)
+    setInterval(function () {
+        if (window.outerWidth > 0 && window.outerHeight > 0) {
+            const widthThreshold = window.outerWidth - window.innerWidth > 180;
+            const heightThreshold = window.outerHeight - window.innerHeight > 180;
+            if (widthThreshold || heightThreshold) {
+                handleDevToolsOpened();
+            }
+        }
+    }, 1000);
+}
+
+// Toast Notification Helper
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const toast = document.createElement('div');
+    const styles = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+        info: 'bg-zinc-900/95 border-zinc-700 text-zinc-200'
+    };
+    const icons = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        warning: 'alert-triangle',
+        info: 'info'
+    };
+
+    toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs font-medium backdrop-blur-md transition-all duration-300 ${styles[type] || styles.info}`;
+    toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+    container.appendChild(toast);
+    refreshIcons();
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 300);
+    }, 3500);
+}
+
+// Tab Navigation Controller
+function switchTab(tabName) {
+    APP_STATE.currentTab = tabName;
+    ['creator', 'client', 'filter'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`nav-tab-${t}`);
+        if (view) view.classList.toggle('hidden', t !== tabName);
+        if (btn) {
+            if (t === tabName) {
+                btn.className = 'nav-tab-btn px-2 sm:px-4 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap bg-amber-500 text-zinc-950 shadow-sm';
+            } else {
+                btn.className = 'nav-tab-btn px-2 sm:px-4 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap text-zinc-400 hover:text-white';
+            }
+        }
+    });
+
+    if (tabName === 'client' && APP_STATE.photos.length === 0 && !APP_STATE.albumConfig.folderId) {
+        loadDemoGallery(true);
+    }
+    refreshIcons();
+}
+
+// Extract Google Drive Folder ID from various URL formats
+function extractDriveFolderId(input) {
+    if (!input) return '';
+    const trimmed = input.trim();
+    if (/^[a-zA-Z0-9_-]{20,}$/.test(trimmed)) return trimmed;
+
+    const folderMatch = trimmed.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+    if (folderMatch && folderMatch[1]) return folderMatch[1];
+
+    const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (idMatch && idMatch[1]) return idMatch[1];
+
+    return '';
+}
+
+// Debounced live check when pasting Google Drive link in Tab 1
+function debouncedCheckDriveLink() {
+    clearTimeout(APP_STATE.driveCheckTimer);
+    const rawLink = document.getElementById('cfg-drive-link').value;
+    const badge = document.getElementById('drive-check-badge');
+    const folderId = extractDriveFolderId(rawLink);
+    APP_STATE.detectedDriveFolderName = '';
+
+    if (!rawLink.trim()) {
+        badge.textContent = 'Chưa kiểm tra';
+        badge.className = 'text-[11px] font-medium text-zinc-500';
+        return;
+    }
+    if (!folderId) {
+        badge.textContent = 'Link Drive chưa hợp lệ';
+        badge.className = 'text-[11px] font-medium text-rose-400';
+        return;
+    }
+
+    badge.textContent = 'Đang quét kiểm tra folder...';
+    badge.className = 'text-[11px] font-medium text-amber-400';
+
+    APP_STATE.driveCheckTimer = setTimeout(async () => {
+        try {
+            const [folderName, photos] = await Promise.all([
+                fetchDriveRootFolderName(folderId),
+                fetchDriveAlbumStructure(folderId)
+            ]);
+
+            if (folderName) {
+                APP_STATE.detectedDriveFolderName = folderName;
+                const titleInput = document.getElementById('cfg-album-title');
+                if (titleInput && !titleInput.value.trim()) {
+                    titleInput.placeholder = `Tự lấy: ${folderName}`;
+                }
+            }
+
+            if (photos && photos.length > 0) {
+                const foldersCount = new Set(photos.map(p => p.folderName)).size;
+                const folderInfo = foldersCount > 1 ? ` (${foldersCount} folder con)` : '';
+                const namePrefix = folderName ? `"${folderName}" • ` : '';
+                badge.textContent = `✓ ${namePrefix}Tìm thấy ${photos.length} ảnh${folderInfo}`;
+                badge.className = 'text-[11px] font-medium text-emerald-400';
+            } else {
+                badge.textContent = folderName
+                    ? `✓ "${folderName}" (Chưa thấy ảnh công khai)`
+                    : 'Không thấy ảnh (kiểm tra quyền xem)';
+                badge.className = 'text-[11px] font-medium text-amber-400';
+            }
+        } catch (e) {
+            badge.textContent = 'Sẽ quét khi mở album';
+            badge.className = 'text-[11px] font-medium text-zinc-400';
+        }
+    }, 600);
+}
+
+// Encode/Decode Compact URL Payload (Keeps user's own domain, ultra-compact)
+function encodePayload(obj) {
+    const compact = { f: obj.f };
+    if (obj.t) compact.t = obj.t;
+    if (obj.s && obj.s !== 'Minimal Studio') compact.s = obj.s;
+    if (obj.m && obj.m > 0) compact.m = obj.m;
+    if (obj.p) compact.p = obj.p;
+    if (obj.d === 0) compact.d = 0;
+    if (obj.fn === 0) compact.fn = 0;
+    if (obj.n) compact.n = obj.n;
+
+    // Minimalist format when only Google Drive Folder ID is needed
+    if (Object.keys(compact).length === 1) {
+        return compact.f;
+    }
+
+    const jsonStr = JSON.stringify(compact);
+    if (window.LZString && typeof LZString.compressToEncodedURIComponent === 'function') {
+        return `z_${LZString.compressToEncodedURIComponent(jsonStr)}`;
+    }
+
+    const bytes = new TextEncoder().encode(jsonStr);
+    let binary = '';
+    bytes.forEach(b => binary += String.fromCharCode(b));
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodePayload(encoded) {
+    // Direct Google Drive Folder ID (no prefix or legacy f: prefix)
+    if (/^[a-zA-Z0-9_-]{20,}$/.test(encoded)) {
+        return { f: encoded };
+    }
+    if (encoded.startsWith('f:')) {
+        return { f: encoded.slice(2) };
+    }
+    if ((encoded.startsWith('z_') || encoded.startsWith('z:')) && window.LZString && typeof LZString.decompressFromEncodedURIComponent === 'function') {
+        const decompressed = LZString.decompressFromEncodedURIComponent(encoded.slice(2));
+        if (decompressed) return JSON.parse(decompressed);
+    }
+    let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    while (base64.length % 4) base64 += '=';
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+// Generate Share Link & QR Code on User's Own Domain (Tab 1)
+async function generateSharePage() {
+    const driveLink = document.getElementById('cfg-drive-link').value.trim();
+    const folderId = extractDriveFolderId(driveLink);
+    if (!folderId) {
+        showToast('Vui lòng dán đường link thư mục Google Drive hợp lệ!', 'error');
+        document.getElementById('cfg-drive-link').focus();
+        return;
+    }
+
+    let rawTitle = document.getElementById('cfg-album-title').value.trim();
+    if (!rawTitle) {
+        const folderName = APP_STATE.detectedDriveFolderName || await fetchDriveRootFolderName(folderId);
+        if (folderName) {
+            APP_STATE.detectedDriveFolderName = folderName;
+            rawTitle = folderName;
+        }
+    }
+    const title = rawTitle || 'Album Chọn Ảnh';
+    const studio = document.getElementById('cfg-studio-name').value.trim() || 'Minimal Studio';
+    const rawMaxVal = document.getElementById('cfg-max-select').value.trim();
+    const maxSelect = rawMaxVal === '' ? 0 : (parseInt(rawMaxVal, 10) || 0);
+    const password = document.getElementById('cfg-password').value.trim();
+    const allowDownload = document.getElementById('cfg-allow-download').checked;
+    const showFilename = document.getElementById('cfg-show-filename').checked;
+    const note = document.getElementById('cfg-note').value.trim();
+
+    const subInput = document.getElementById('filter-subfolder-name');
+    if (subInput && !subInput.value.trim() && rawTitle) {
+        subInput.value = `${rawTitle}_DaChon`;
+    }
+
+    // If user left title blank so it auto-matches the Drive folder name, omit 't' from URL to keep link ultra-short
+    const customTitleInput = document.getElementById('cfg-album-title').value.trim();
+    const payload = {
+        t: customTitleInput,
+        s: studio,
+        f: folderId,
+        m: maxSelect,
+        p: password,
+        d: allowDownload ? 1 : 0,
+        fn: showFilename ? 1 : 0,
+        n: note
+    };
+
+    const encoded = encodePayload(payload);
+    const cleanOriginPath = `${window.location.origin}${window.location.pathname}`.replace(/\/index\.html$/i, '/');
+    const shareUrl = `${cleanOriginPath}?a=${encoded}`;
+
+    const urlInput = document.getElementById('generated-share-url');
+    urlInput.value = shareUrl;
+    urlInput.dataset.fullUrl = shareUrl;
+
+    const badge = document.getElementById('short-link-badge');
+    if (badge) {
+        badge.textContent = `Tên miền chính chủ • ${shareUrl.length} ký tự`;
+        badge.className = 'text-[11px] font-medium text-emerald-400';
+    }
+
+    document.getElementById('share-empty-state').classList.add('hidden');
+    document.getElementById('share-result-state').classList.remove('hidden');
+
+    renderQRCodeBox(shareUrl);
+
+    APP_STATE.albumConfig = {
+        title,
+        studio,
+        folderId,
+        maxSelect,
+        password,
+        allowDownload,
+        showFilename,
+        note,
+        isDemo: false
+    };
+
+    refreshIcons();
+    if (window.innerWidth < 1024) {
+        const outCard = document.getElementById('share-output-card');
+        if (outCard) outCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    showToast('Đã tạo link gọn trên tên miền của bạn & mã QR!', 'success');
+}
+
+function renderQRCodeBox(targetUrl) {
+    const qrContainer = document.getElementById('qrcode-canvas');
+    if (!qrContainer) return;
+    qrContainer.innerHTML = '';
+    new QRCode(qrContainer, {
+        text: targetUrl,
+        width: 184,
+        height: 184,
+        colorDark: '#09090b',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+    });
+}
+
+// Copy Share URL to Clipboard
+function copyShareUrl() {
+    const urlInput = document.getElementById('generated-share-url');
+    if (!urlInput || !urlInput.value) {
+        showToast('Chưa có đường dẫn để sao chép!', 'warning');
+        return;
+    }
+    urlInput.focus();
+    urlInput.select();
+    urlInput.setSelectionRange(0, 99999);
+    try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+            showToast('Đã copy đường dẫn gửi khách!', 'success');
+        } else {
+            showToast('Không thể tự động copy, vui lòng giữ vào ô link để sao chép.', 'warning');
+        }
+    } catch (err) {
+        showToast('Không thể tự động copy, vui lòng sao chép thủ công.', 'warning');
+    }
+}
+
+// Download QR Code Image (with clean white padding)
+function downloadQRCode() {
+    const qrContainer = document.getElementById('qrcode-canvas');
+    if (!qrContainer) return;
+
+    const canvas = qrContainer.querySelector('canvas');
+    const img = qrContainer.querySelector('img');
+    const safeAlbumName = (APP_STATE.albumConfig.title || 'Album')
+        .replace(/[<>:"/\\|?*\x00-\x1F]/g, '')
+        .replace(/\s+/g, '_');
+
+    const triggerDownload = (dataUrl) => {
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = `QR_${safeAlbumName}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Đã tải ảnh mã QR về máy!', 'success');
+    };
+
+    const drawWithMargin = (sourceEl) => {
+        const pad = 24;
+        const w = sourceEl.width || 184;
+        const h = sourceEl.height || 184;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = w + pad * 2;
+        outCanvas.height = h + pad * 2;
+        const ctx = outCanvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+        ctx.drawImage(sourceEl, pad, pad, w, h);
+        triggerDownload(outCanvas.toDataURL('image/png'));
+    };
+
+    if (canvas) {
+        drawWithMargin(canvas);
+    } else if (img && img.src) {
+        if (img.complete && img.naturalWidth > 0) {
+            drawWithMargin(img);
+        } else {
+            img.onload = () => drawWithMargin(img);
+        }
+    } else {
+        showToast('Vui lòng tạo mã QR trước khi tải!', 'warning');
+    }
+}
+
+// Open Preview of Client Gallery Directly
+function previewClientGallery() {
+    if (!APP_STATE.albumConfig.folderId) {
+        showToast('Vui lòng nhập link thư mục Google Drive và bấm Tạo Trang trước!', 'warning');
+        return;
+    }
+    APP_STATE.selectedIds.clear();
+    switchTab('client');
+    initClientGalleryUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Load Demo Gallery (With 3 Folder Tabs)
+function loadDemoGallery(silent = false) {
+    APP_STATE.albumConfig = {
+        title: 'Cưới Minh & Lan (Demo 3 Folder)',
+        studio: 'Minimal Studio',
+        folderId: 'demo',
+        maxSelect: 5,
+        password: '',
+        allowDownload: true,
+        showFilename: true,
+        note: 'Chuyển đổi giữa các Tab thư mục bên dưới (01. Lễ Gia Tiên, 02. Ngoại Cảnh, 03. Tiệc Tối) để xem và thả tim chọn ảnh!',
+        isDemo: true
+    };
+    APP_STATE.photos = [...DEMO_PHOTOS];
+    APP_STATE.selectedIds = new Set(['demo_01', 'demo_05', 'demo_09']);
+    switchTab('client');
+    initClientGalleryUI();
+    if (!silent) showToast('Đang xem album Demo với 3 thư mục con mẫu!', 'info');
+}
+
+// Route Handler when Opening Shared Link (?a=... or legacy #a=... / #album=...)
+function handleUrlHashRouting() {
+    const params = new URLSearchParams(window.location.search);
+    const queryEncoded = params.get('a') || params.get('album');
+    const hash = window.location.hash;
+    const hashEncoded = (hash && (hash.startsWith('#a=') || hash.startsWith('#album=')))
+        ? hash.replace(/^#(a|album)=/, '').trim()
+        : '';
+
+    const encoded = (queryEncoded || hashEncoded || '').trim();
+    if (!encoded) return;
+
+    try {
+        const data = decodePayload(encoded);
+        APP_STATE.albumConfig = {
+            title: data.t || '',
+            studio: data.s || 'Minimal Studio',
+            folderId: data.f || '',
+            maxSelect: typeof data.m === 'number' && data.m > 0 ? data.m : 0,
+            password: data.p || '',
+            allowDownload: data.d !== 0,
+            showFilename: data.fn !== 0,
+            note: data.n || '',
+            isDemo: false
+        };
+
+        const navTabs = document.getElementById('studio-nav-tabs');
+        if (navTabs) navTabs.classList.add('hidden');
+
+        switchTab('client');
+        initClientGalleryUI();
+    } catch (err) {
+        showToast('Đường dẫn album không hợp lệ hoặc bị thiếu ký tự.', 'error');
+    }
+}
+
+// Build Folder Tabs metadata from loaded photos
+function buildFolderTabsFromPhotos() {
+    const map = new Map();
+    APP_STATE.photos.forEach(p => {
+        const fName = p.folderName || 'Thư mục chính';
+        map.set(fName, (map.get(fName) || 0) + 1);
+    });
+    APP_STATE.folderTabs = [...map.entries()].map(([name, count]) => ({ name, count }));
+    APP_STATE.activeFolderTab = 'ALL';
+    renderFolderTabsBar();
+}
+
+function renderFolderTabsBar() {
+    const bar = document.getElementById('client-folder-tabs-bar');
+    if (!bar) return;
+
+    if (APP_STATE.folderTabs.length <= 1) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+    }
+
+    bar.classList.remove('hidden');
+    const totalAll = APP_STATE.photos.length;
+    const totalSelectedAll = APP_STATE.selectedIds.size;
+    const isAllActive = APP_STATE.activeFolderTab === 'ALL';
+
+    const allBtn = `
+        <button type="button" onclick="selectClientFolderTab('ALL')"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 shrink-0 border ${isAllActive ? 'bg-amber-500 text-zinc-950 border-amber-400 shadow-md shadow-amber-500/20' : 'bg-studio-900 text-zinc-300 hover:text-white border-zinc-800'}">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>Tất cả (${totalAll})</span>
+            ${totalSelectedAll > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${isAllActive ? 'bg-zinc-950 text-amber-400' : 'bg-rose-500/20 text-rose-400'}">♥ ${totalSelectedAll}</span>` : ''}
+        </button>
+    `;
+
+    const folderBtns = APP_STATE.folderTabs.map(tab => {
+        const active = APP_STATE.activeFolderTab === tab.name;
+        const safeName = tab.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const folderSelectedCount = APP_STATE.photos.filter(p => (p.folderName || 'Thư mục chính') === tab.name && APP_STATE.selectedIds.has(p.id)).length;
+        return `
+            <button type="button" onclick="selectClientFolderTab('${safeName}')"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 shrink-0 border ${active ? 'bg-amber-500 text-zinc-950 border-amber-400 shadow-md shadow-amber-500/20' : 'bg-studio-900 text-zinc-300 hover:text-white border-zinc-800'}">
+                <i data-lucide="folder" class="w-3.5 h-3.5 ${active ? 'text-zinc-950' : 'text-amber-400'}"></i>
+                <span>${tab.name} (${tab.count})</span>
+                ${folderSelectedCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${active ? 'bg-zinc-950 text-amber-400' : 'bg-rose-500/20 text-rose-400'}">♥ ${folderSelectedCount}</span>` : ''}
+            </button>
+        `;
+    }).join('');
+
+    bar.innerHTML = allBtn + folderBtns;
+    refreshIcons();
+}
+
+function selectClientFolderTab(folderName) {
+    APP_STATE.activeFolderTab = folderName;
+    renderFolderTabsBar();
+    updateSelectionCounters();
+    renderGalleryGrid();
+}
+
+// Initialize Client Gallery View
+async function initClientGalleryUI() {
+    const cfg = APP_STATE.albumConfig;
+    const displayTitle = cfg.title || 'Album Chọn Ảnh';
+    document.getElementById('gallery-studio-name').textContent = cfg.studio;
+    document.getElementById('gallery-album-title').textContent = displayTitle;
+    document.title = `${displayTitle} — ${cfg.studio}`;
+
+    if (cfg.note) {
+        document.getElementById('gallery-client-note').textContent = cfg.note;
+    }
+
+    const dlAllBtn = document.getElementById('btn-download-selected');
+    dlAllBtn.classList.toggle('hidden', !cfg.allowDownload);
+
+    if (cfg.password) {
+        document.getElementById('client-password-gate').classList.remove('hidden');
+        document.getElementById('client-gallery-main').classList.add('hidden');
+        document.getElementById('client-bottom-bar').classList.add('hidden');
+        return;
+    }
+
+    document.getElementById('client-password-gate').classList.add('hidden');
+    document.getElementById('client-gallery-main').classList.remove('hidden');
+    document.getElementById('client-bottom-bar').classList.remove('hidden');
+
+    if (cfg.isDemo) {
+        restoreSelectionsFromStorage();
+        buildFolderTabsFromPhotos();
+        updateSelectionCounters();
+        renderGalleryGrid();
+        return;
+    }
+
+    await loadPhotosFromGoogleDrive();
+}
+
+function unlockClientAlbum() {
+    const entered = document.getElementById('client-password-input').value.trim();
+    if (entered === APP_STATE.albumConfig.password) {
+        APP_STATE.albumConfig.password = '';
+        initClientGalleryUI();
+        showToast('Mở khóa album thành công!', 'success');
+    } else {
+        showToast('Mật khẩu không chính xác!', 'error');
+    }
+}
+
+// Fetch Google Drive Files (Supporting subfolders as Tabs + flat folder)
+async function loadPhotosFromGoogleDrive() {
+    const cfg = APP_STATE.albumConfig;
+    const loadingEl = document.getElementById('gallery-loading-state');
+    const errorEl = document.getElementById('gallery-error-state');
+    const gridEl = document.getElementById('gallery-photo-grid');
+
+    loadingEl.classList.remove('hidden');
+    errorEl.classList.add('hidden');
+    gridEl.innerHTML = '';
+
+    try {
+        if (!cfg.title) {
+            const detectedName = await fetchDriveRootFolderName(cfg.folderId);
+            if (detectedName) {
+                cfg.title = detectedName;
+                document.getElementById('gallery-album-title').textContent = detectedName;
+                document.title = `${detectedName} — ${cfg.studio}`;
+            } else {
+                document.getElementById('gallery-album-title').textContent = 'Album Chọn Ảnh';
+            }
+        }
+
+        const photos = await fetchDriveAlbumStructure(cfg.folderId);
+        loadingEl.classList.add('hidden');
+
+        if (!photos || photos.length === 0) {
+            errorEl.classList.remove('hidden');
+            document.getElementById('gallery-error-message').textContent =
+                'Không tìm thấy ảnh nào trong thư mục này. Hãy đảm bảo thư mục Google Drive đã bật "Bất kỳ ai có đường liên kết đều có thể xem" và có chứa file ảnh (JPG, PNG, WEBP...).';
+            return;
+        }
+
+        APP_STATE.photos = photos;
+        restoreSelectionsFromStorage();
+        buildFolderTabsFromPhotos();
+        updateSelectionCounters();
+        renderGalleryGrid();
+    } catch (err) {
+        console.error('Lỗi tải ảnh Drive:', err);
+        loadingEl.classList.add('hidden');
+        errorEl.classList.remove('hidden');
+        document.getElementById('gallery-error-message').textContent =
+            err.message || 'Không thể kết nối đến thư mục Google Drive.';
+    }
+}
+
+// Fetch Root Google Drive Folder Name (Official API or Public Fallback)
+async function fetchDriveRootFolderName(folderId) {
+    if (!folderId || folderId === 'demo') return '';
+    try {
+        if (DEFAULT_GDRIVE_API_KEY && DEFAULT_GDRIVE_API_KEY.trim().length > 10) {
+            const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(folderId)}?fields=name&key=${encodeURIComponent(DEFAULT_GDRIVE_API_KEY.trim())}`;
+            const res = await fetch(url);
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.name) return data.name.trim();
+            }
+        }
+
+        const embedUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}#list`;
+        const proxyBuilders = [
+            (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+            (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+            (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`
+        ];
+        for (const buildProxy of proxyBuilders) {
+            try {
+                const resp = await fetch(buildProxy(embedUrl));
+                if (resp.ok) {
+                    const htmlText = await resp.text();
+                    const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+                    const rawTitle = (doc.querySelector('title')?.textContent || '').trim();
+                    const cleaned = rawTitle.replace(/\s*-\s*Google\s*Drive\s*$/i, '').trim();
+                    if (cleaned && !/^Google\s*Drive$/i.test(cleaned)) {
+                        return cleaned;
+                    }
+                }
+            } catch (e) { /* Try next proxy */ }
+        }
+    } catch (err) {
+        console.warn('Không lấy được tên thư mục Drive:', err);
+    }
+    return '';
+}
+
+// Fetch album structure: checks for subfolders first, then loads images per folder
+async function fetchDriveAlbumStructure(rootFolderId) {
+    if (DEFAULT_GDRIVE_API_KEY && DEFAULT_GDRIVE_API_KEY.trim().length > 10) {
+        return await fetchDriveWithOfficialApi(rootFolderId, DEFAULT_GDRIVE_API_KEY.trim());
+    }
+    return await fetchDrivePublicWithSubfolders(rootFolderId);
+}
+
+// Method A: Official Google Drive API v3 (Supports Subfolders + Unlimited Pagination)
+async function fetchDriveWithOfficialApi(rootFolderId, apiKey) {
+    const subfolders = [];
+    let folderPageToken = '';
+    do {
+        const qFolder = encodeURIComponent(`'${rootFolderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+        const url = `https://www.googleapis.com/drive/v3/files?q=${qFolder}&fields=nextPageToken,files(id,name)&orderBy=name&pageSize=100&key=${encodeURIComponent(apiKey)}${folderPageToken ? `&pageToken=${folderPageToken}` : ''}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Không thể truy cập Google Drive API.');
+        const data = await res.json();
+        if (data.files) subfolders.push(...data.files);
+        folderPageToken = data.nextPageToken || '';
+    } while (folderPageToken);
+
+    const foldersToScan = subfolders.length > 0
+        ? subfolders.map(sf => ({ id: sf.id, name: sf.name }))
+        : [{ id: rootFolderId, name: 'Tất cả ảnh' }];
+
+    const allPhotos = [];
+    for (const folder of foldersToScan) {
+        let pageToken = '';
+        do {
+            const qImg = encodeURIComponent(`'${folder.id}' in parents and mimeType contains 'image/' and trashed = false`);
+            const url = `https://www.googleapis.com/drive/v3/files?q=${qImg}&fields=nextPageToken,files(id,name,mimeType)&orderBy=name&pageSize=1000&key=${encodeURIComponent(apiKey)}${pageToken ? `&pageToken=${pageToken}` : ''}`;
+            const res = await fetch(url);
+            if (!res.ok) break;
+            const data = await res.json();
+            (data.files || []).forEach(f => {
+                allPhotos.push(buildDrivePhotoObject(f.id, f.name, folder.name));
+            });
+            pageToken = data.nextPageToken || '';
+        } while (pageToken);
+    }
+    return allPhotos;
+}
+
+// Method B: Keyless Public Embedded Folder Scrape (Supports Subfolders as Tabs)
+async function fetchDrivePublicWithSubfolders(rootFolderId) {
+    const rootItems = await scrapeSingleDriveEmbeddedFolder(rootFolderId);
+    const subfolders = rootItems.filter(item => item.isFolder);
+    const rootImages = rootItems.filter(item => !item.isFolder);
+
+    const allPhotos = [];
+
+    if (rootImages.length > 0) {
+        const defaultLabel = subfolders.length > 0 ? 'Ảnh chung' : 'Tất cả ảnh';
+        rootImages.forEach(img => {
+            allPhotos.push(buildDrivePhotoObject(img.id, img.name, defaultLabel));
+        });
+    }
+
+    if (subfolders.length > 0) {
+        subfolders.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        const subResults = await Promise.all(
+            subfolders.map(async sf => {
+                const subItems = await scrapeSingleDriveEmbeddedFolder(sf.id);
+                return subItems
+                    .filter(it => !it.isFolder)
+                    .map(img => buildDrivePhotoObject(img.id, img.name, sf.name));
+            })
+        );
+        subResults.forEach(list => allPhotos.push(...list));
+    }
+
+    return allPhotos;
+}
+
+// Scrape a single public Drive folder via embeddedfolderview
+async function scrapeSingleDriveEmbeddedFolder(folderId) {
+    const embedUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}#list`;
+    const proxyBuilders = [
+        (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+        (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+        (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`
+    ];
+
+    let htmlText = '';
+    for (const buildProxy of proxyBuilders) {
+        try {
+            const resp = await fetch(buildProxy(embedUrl));
+            if (resp.ok) {
+                const text = await resp.text();
+                if (text && (text.includes('flip-entry') || text.includes('drive.google.com'))) {
+                    htmlText = text;
+                    break;
+                }
+            }
+        } catch (e) {
+            // Try next proxy
+        }
+    }
+
+    if (!htmlText) return [];
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlText, 'text/html');
+    const entries = doc.querySelectorAll('.flip-entry');
+    const items = [];
+    const seenIds = new Set();
+
+    entries.forEach(entry => {
+        const rawId = entry.id || '';
+        const fileId = rawId.replace(/^entry-/, '').trim();
+        const titleEl = entry.querySelector('.flip-entry-title');
+        const fileName = titleEl ? titleEl.textContent.trim() : '';
+        const linkEl = entry.querySelector('a');
+        const href = linkEl ? (linkEl.getAttribute('href') || '') : '';
+        const isFolder = href.includes('/folders/') || href.includes('embeddedfolderview');
+
+        if (fileId && fileName && !seenIds.has(fileId)) {
+            seenIds.add(fileId);
+            if (isFolder || /\.(jpe?g|png|webp|gif|heic|heif|bmp|tiff?)$/i.test(fileName)) {
+                items.push({ id: fileId, name: fileName, isFolder });
+            }
+        }
+    });
+
+    items.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+    return items;
+}
+
+function buildDrivePhotoObject(id, name, folderName = 'Tất cả ảnh') {
+    return {
+        id,
+        name,
+        folderName,
+        baseName: name.replace(/\.[^/.]+$/, ''),
+        thumbUrl: `https://lh3.googleusercontent.com/d/${id}=w700`,
+        fullUrl: `https://lh3.googleusercontent.com/d/${id}=w1800`,
+        downloadUrl: `https://drive.google.com/uc?export=download&id=${id}`
+    };
+}
+
+// LocalStorage persistence for client selections
+function getStorageKey() {
+    return `minimal_sel_${APP_STATE.albumConfig.folderId || 'demo'}`;
+}
+
+function saveSelectionsToStorage() {
+    try {
+        localStorage.setItem(getStorageKey(), JSON.stringify([...APP_STATE.selectedIds]));
+    } catch (e) { /* Ignore storage quota errors */ }
+}
+
+function restoreSelectionsFromStorage() {
+    try {
+        const raw = localStorage.getItem(getStorageKey());
+        if (raw) {
+            const arr = JSON.parse(raw);
+            const validIds = new Set(APP_STATE.photos.map(p => p.id));
+            APP_STATE.selectedIds = new Set(arr.filter(id => validIds.has(id)));
+        }
+    } catch (e) { /* Ignore parse errors */ }
+}
+
+// Filter & Render Photo Grid
+function setGalleryFilter(filterMode) {
+    APP_STATE.currentFilter = filterMode;
+    ['all', 'selected', 'unselected'].forEach(mode => {
+        const btn = document.getElementById(`filter-pill-${mode}`);
+        if (!btn) return;
+        if (mode === filterMode) {
+            btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 text-white transition flex items-center gap-1.5';
+        } else {
+            btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition flex items-center gap-1.5';
+        }
+    });
+    renderGalleryGrid();
+}
+
+function updateSelectionCounters() {
+    const folderScopePhotos = APP_STATE.activeFolderTab === 'ALL'
+        ? APP_STATE.photos
+        : APP_STATE.photos.filter(p => (p.folderName || 'Thư mục chính') === APP_STATE.activeFolderTab);
+
+    const total = folderScopePhotos.length;
+    const selectedInScope = folderScopePhotos.filter(p => APP_STATE.selectedIds.has(p.id)).length;
+    const unselected = Math.max(0, total - selectedInScope);
+
+    const totalSelectedAll = APP_STATE.selectedIds.size;
+    const maxLimit = APP_STATE.albumConfig.maxSelect;
+
+    document.getElementById('count-all').textContent = total;
+    document.getElementById('count-selected-pill').textContent = selectedInScope;
+    document.getElementById('count-unselected').textContent = unselected;
+    document.getElementById('bar-selected-count').textContent = totalSelectedAll;
+
+    const limitTextEl = document.getElementById('bar-max-limit-text');
+    const overBadgeEl = document.getElementById('bar-over-limit-badge');
+    const progressEl = document.getElementById('bar-progress-fill');
+
+    if (maxLimit > 0) {
+        limitTextEl.textContent = ` / ${maxLimit}`;
+        const pct = Math.min(100, Math.round((totalSelectedAll / maxLimit) * 100));
+        progressEl.style.width = `${pct}%`;
+        overBadgeEl.classList.toggle('hidden', totalSelectedAll <= maxLimit);
+    } else {
+        limitTextEl.textContent = ' ảnh';
+        progressEl.style.width = totalSelectedAll > 0 ? '100%' : '0%';
+        overBadgeEl.classList.add('hidden');
+    }
+}
+
+function renderGalleryGrid() {
+    const grid = document.getElementById('gallery-photo-grid');
+    const query = (document.getElementById('gallery-search-input').value || '').trim().toLowerCase();
+    const showFn = APP_STATE.albumConfig.showFilename;
+    const allowDl = APP_STATE.albumConfig.allowDownload;
+
+    const filtered = APP_STATE.photos.filter(p => {
+        if (APP_STATE.activeFolderTab !== 'ALL' && (p.folderName || 'Thư mục chính') !== APP_STATE.activeFolderTab) {
+            return false;
+        }
+        const isSel = APP_STATE.selectedIds.has(p.id);
+        if (APP_STATE.currentFilter === 'selected' && !isSel) return false;
+        if (APP_STATE.currentFilter === 'unselected' && isSel) return false;
+        if (query && !p.name.toLowerCase().includes(query)) return false;
+        return true;
+    });
+
+    APP_STATE.filteredPhotosCache = filtered;
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <div class="col-span-full py-16 text-center text-zinc-500 text-sm">
+                Không có bức ảnh nào khớp với bộ lọc hiện tại.
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = filtered.map((photo, idx) => {
+        const isSelected = APP_STATE.selectedIds.has(photo.id);
+        const borderClass = isSelected
+            ? 'ring-2 ring-amber-400 border-amber-400/80 shadow-lg shadow-amber-500/15'
+            : 'border-zinc-800/90 hover:border-zinc-700';
+
+        return `
+            <div class="photo-card group relative rounded-2xl overflow-hidden bg-studio-900 border transition-all duration-200 flex flex-col ${borderClass}">
+                <!-- Image Clickable Area -->
+                <div onclick="openLightbox(${idx})" class="relative aspect-[3/4] bg-studio-950 overflow-hidden cursor-zoom-in">
+                    <img src="${photo.thumbUrl}" alt="${photo.name}" loading="lazy"
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x800/18181c/a1a1aa?text=${encodeURIComponent(photo.name)}';"
+                        class="photo-card-img w-full h-full object-cover">
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 opacity-60 group-hover:opacity-90 transition-opacity"></div>
+
+                    <!-- Select Heart Button -->
+                    <button type="button" onclick="event.stopPropagation(); togglePhotoSelection('${photo.id}', this)"
+                        title="${isSelected ? 'Bỏ chọn ảnh này' : 'Chọn ảnh này'}"
+                        class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-all shadow-md ${isSelected ? 'bg-rose-500 text-white scale-105' : 'bg-black/55 hover:bg-black/80 text-zinc-200 border border-white/15'}">
+                        <i data-lucide="heart" class="w-4 h-4 ${isSelected ? 'fill-white' : ''}"></i>
+                    </button>
+
+                    ${isSelected ? `
+                        <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-amber-400 text-zinc-950 text-[10px] font-extrabold tracking-wide uppercase shadow">
+                            Đã chọn
+                        </span>
+                    ` : ''}
+                </div>
+
+                <!-- Bottom Filename & Download Bar -->
+                ${(showFn || allowDl) ? `
+                    <div class="px-3 py-2 flex items-center justify-between gap-2 bg-studio-900 border-t border-zinc-800/80">
+                        <div class="min-w-0">
+                            <span class="block text-[11px] font-mono text-zinc-300 truncate" title="${photo.name}">${showFn ? photo.name : ''}</span>
+                            ${APP_STATE.folderTabs.length > 1 && APP_STATE.activeFolderTab === 'ALL' ? `<span class="block text-[10px] text-amber-400/80 truncate mt-0.5">${photo.folderName}</span>` : ''}
+                        </div>
+                        ${allowDl ? `
+                            <a href="${photo.downloadUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Tải ảnh này"
+                                class="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-amber-400 transition shrink-0">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            </a>
+                        ` : ''}
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    }).join('');
+
+    refreshIcons();
+}
+
+// Toggle Selection State for a Photo
+function togglePhotoSelection(photoId, btnEl = null) {
+    if (APP_STATE.selectedIds.has(photoId)) {
+        APP_STATE.selectedIds.delete(photoId);
+    } else {
+        APP_STATE.selectedIds.add(photoId);
+        if (btnEl) btnEl.classList.add('animate-heart');
+    }
+    saveSelectionsToStorage();
+    renderFolderTabsBar();
+    updateSelectionCounters();
+    renderGalleryGrid();
+    updateLightboxSelectState();
+}
+
+function clearAllSelections() {
+    if (APP_STATE.selectedIds.size === 0) return;
+    APP_STATE.selectedIds.clear();
+    saveSelectionsToStorage();
+    renderFolderTabsBar();
+    updateSelectionCounters();
+    renderGalleryGrid();
+    showToast('Đã bỏ chọn toàn bộ ảnh.', 'info');
+}
+
+// Download Selected Photos
+function downloadSelectedPhotos() {
+    const selected = APP_STATE.photos.filter(p => APP_STATE.selectedIds.has(p.id));
+    if (selected.length === 0) {
+        showToast('Vui lòng chọn ít nhất 1 ảnh trước khi tải!', 'warning');
+        return;
+    }
+    if (selected.length === 1) {
+        window.open(selected[0].downloadUrl, '_blank');
+        return;
+    }
+    showToast(`Đang mở tải xuống ${Math.min(selected.length, 5)} ảnh đầu tiên (vui lòng cho phép pop-up trình duyệt)...`, 'info');
+    selected.slice(0, 5).forEach((p, index) => {
+        setTimeout(() => window.open(p.downloadUrl, '_blank'), index * 450);
+    });
+}
+
+// ============================================================
+// LIGHTBOX VIEWER LOGIC
+// ============================================================
+function openLightbox(filteredIdx) {
+    APP_STATE.lightboxIndex = filteredIdx;
+    document.getElementById('lightbox-modal').classList.remove('hidden');
+    renderLightboxContent();
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox-modal').classList.add('hidden');
+}
+
+function navigateLightbox(step) {
+    const len = APP_STATE.filteredPhotosCache.length;
+    if (len === 0) return;
+    APP_STATE.lightboxIndex = (APP_STATE.lightboxIndex + step + len) % len;
+    renderLightboxContent();
+}
+
+function renderLightboxContent() {
+    const list = APP_STATE.filteredPhotosCache;
+    const photo = list[APP_STATE.lightboxIndex];
+    if (!photo) return;
+
+    document.getElementById('lightbox-counter').textContent = `${APP_STATE.lightboxIndex + 1} / ${list.length}`;
+    document.getElementById('lightbox-filename').textContent = photo.name;
+
+    const folderBadge = document.getElementById('lightbox-folder-badge');
+    if (APP_STATE.folderTabs.length > 1) {
+        folderBadge.textContent = photo.folderName;
+        folderBadge.classList.remove('hidden');
+    } else {
+        folderBadge.classList.add('hidden');
+    }
+
+    const imgEl = document.getElementById('lightbox-img');
+    imgEl.style.opacity = '0.4';
+    imgEl.onload = () => { imgEl.style.opacity = '1'; };
+    imgEl.onerror = () => {
+        imgEl.src = photo.thumbUrl;
+        imgEl.style.opacity = '1';
+    };
+    imgEl.src = photo.fullUrl;
+
+    const dlBtn = document.getElementById('lightbox-download-btn');
+    dlBtn.href = photo.downloadUrl;
+    dlBtn.classList.toggle('hidden', !APP_STATE.albumConfig.allowDownload);
+
+    updateLightboxSelectState();
+}
+
+function updateLightboxSelectState() {
+    const photo = APP_STATE.filteredPhotosCache[APP_STATE.lightboxIndex];
+    if (!photo) return;
+    const isSel = APP_STATE.selectedIds.has(photo.id);
+    const btn = document.getElementById('lightbox-select-btn');
+    const label = document.getElementById('lightbox-select-label');
+
+    if (isSel) {
+        btn.className = 'flex-1 sm:flex-initial justify-center px-5 sm:px-6 py-3 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm transition flex items-center gap-2 bg-rose-500 text-white shadow-lg shadow-rose-500/30';
+        label.textContent = 'Đã chọn (Bấm bỏ chọn)';
+    } else {
+        btn.className = 'flex-1 sm:flex-initial justify-center px-5 sm:px-6 py-3 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm transition flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700';
+        label.textContent = 'Chọn ảnh này';
+    }
+    refreshIcons();
+}
+
+function toggleCurrentLightboxSelection() {
+    const photo = APP_STATE.filteredPhotosCache[APP_STATE.lightboxIndex];
+    if (!photo) return;
+    togglePhotoSelection(photo.id);
+}
+
+// Keyboard & Touch Swipe Support
+function setupKeyboardAndTouchListeners() {
+    document.addEventListener('keydown', (e) => {
+        const lb = document.getElementById('lightbox-modal');
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === ' ') {
+            e.preventDefault();
+            toggleCurrentLightboxSelection();
+        }
+    });
+
+    let touchStartX = 0;
+    const stage = document.getElementById('lightbox-stage');
+    stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) {
+            navigateLightbox(diff < 0 ? 1 : -1);
+        }
+    }, { passive: true });
+}
+
+// ============================================================
+// EXPORT SELECTION MODAL LOGIC
+// ============================================================
+function openExportSelectionModal() {
+    if (APP_STATE.selectedIds.size === 0) {
+        showToast('Bạn chưa chọn bức ảnh nào! Hãy bấm biểu tượng trái tim trên ảnh.', 'warning');
+        return;
+    }
+    document.getElementById('export-modal-count').textContent = APP_STATE.selectedIds.size;
+    if (APP_STATE.folderTabs.length > 1) {
+        document.getElementById('export-sep-mode').value = 'by-folder';
+    }
+    updateExportTextarea();
+    document.getElementById('export-modal').classList.remove('hidden');
+    refreshIcons();
+}
+
+function closeExportModal() {
+    document.getElementById('export-modal').classList.add('hidden');
+}
+
+function updateExportTextarea() {
+    const extMode = document.getElementById('export-ext-mode').value;
+    const sepMode = document.getElementById('export-sep-mode').value;
+    const selectedPhotos = APP_STATE.photos.filter(p => APP_STATE.selectedIds.has(p.id));
+
+    const formatName = (p) => extMode === 'no-ext' ? p.baseName : p.name;
+    const names = selectedPhotos.map(formatName);
+    let output = '';
+    if (sepMode === 'newline') {
+        output = names.join('\n');
+    } else if (sepMode === 'comma') {
+        output = names.join(', ');
+    } else if (sepMode === 'lightroom') {
+        output = names.join(' OR ');
+    } else if (sepMode === 'by-folder') {
+        const groups = new Map();
+        selectedPhotos.forEach(p => {
+            const folder = p.folderName || 'Thư mục chính';
+            if (!groups.has(folder)) groups.set(folder, []);
+            groups.get(folder).push(formatName(p));
+        });
+        output = [...groups.entries()]
+            .map(([folder, list]) => `📁 ${folder} (${list.length} ảnh):\n${list.join('\n')}`)
+            .join('\n\n');
+    }
+
+    document.getElementById('export-result-textarea').value = output;
+}
+
+function copyExportedList() {
+    const textarea = document.getElementById('export-result-textarea');
+    textarea.select();
+    textarea.setSelectionRange(0, 99999);
+    document.execCommand('copy');
+    showToast('Đã copy danh sách tên ảnh! Hãy dán gửi cho Studio.', 'success');
+}
+
+function downloadTxtList() {
+    const text = document.getElementById('export-result-textarea').value;
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `DanhSachAnhChon_${(APP_STATE.albumConfig.title || 'Album').replace(/\s+/g, '_')}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Đã tải file .TXT danh sách ảnh!', 'success');
+}
+
+// ============================================================
+// TAB 3: LOCAL DESKTOP FILE FILTER & COPIER
+// ============================================================
+function importCurrentSessionSelections() {
+    const selected = APP_STATE.photos.filter(p => APP_STATE.selectedIds.has(p.id));
+    if (selected.length === 0) {
+        showToast('Chưa có ảnh nào được chọn ở Tab Giao diện khách.', 'warning');
+        return;
+    }
+    document.getElementById('filter-names-input').value = selected.map(p => p.name).join('\n');
+    parseFilterInputNames();
+    showToast(`Đã nhập ${selected.length} tên ảnh từ phiên làm việc hiện tại.`, 'success');
+}
+
+function parseFilterInputNames() {
+    const raw = document.getElementById('filter-names-input').value || '';
+    const cleanedLines = raw
+        .split(/\r?\n/)
+        .filter(line => !line.trim().startsWith('📁'))
+        .join('\n');
+
+    const tokens = cleanedLines
+        .split(/[\n,;|\t]+/)
+        .map(t => t.trim())
+        .filter(t => t.length > 0 && t.toUpperCase() !== 'OR');
+
+    const normalizedSet = new Set();
+    tokens.forEach(token => {
+        const fileNameOnly = token.split(/[\\/]/).pop().trim().toLowerCase();
+        if (fileNameOnly) {
+            normalizedSet.add(fileNameOnly);
+            normalizedSet.add(fileNameOnly.replace(/\.[^/.]+$/, ''));
+        }
+    });
+
+    const uniqueBaseNames = new Set(
+        tokens.map(t => t.split(/[\\/]/).pop().trim().toLowerCase().replace(/\.[^/.]+$/, '')).filter(Boolean)
+    );
+    APP_STATE.parsedFilterTargets = normalizedSet;
+    document.getElementById('parsed-target-count').textContent = uniqueBaseNames.size;
+    return uniqueBaseNames;
+}
+
+async function pickSourceDirectory() {
+    if (!('showDirectoryPicker' in window)) {
+        showToast('Trình duyệt không hỗ trợ chọn thư mục. Hãy dùng Chrome/Edge trên máy tính.', 'error');
+        return;
+    }
+    try {
+        const destMode = document.querySelector('input[name="dest-mode"]:checked')?.value || 'subfolder';
+        APP_STATE.sourceDirHandle = await window.showDirectoryPicker({
+            mode: destMode === 'subfolder' ? 'readwrite' : 'read'
+        });
+        document.getElementById('source-folder-name').textContent = `📁 ${APP_STATE.sourceDirHandle.name}`;
+        document.getElementById('source-folder-name').classList.replace('text-zinc-500', 'text-amber-300');
+        showToast(`Đã chọn thư mục nguồn: ${APP_STATE.sourceDirHandle.name}`, 'success');
+    } catch (e) {
+        if (e.name !== 'AbortError') showToast('Không thể mở thư mục nguồn.', 'error');
+    }
+}
+
+function toggleDestFolderMode() {
+    const destMode = document.querySelector('input[name="dest-mode"]:checked')?.value || 'subfolder';
+    const subBox = document.getElementById('dest-subfolder-box');
+    const customBox = document.getElementById('dest-custom-box');
+    if (subBox) subBox.classList.toggle('hidden', destMode !== 'subfolder');
+    if (customBox) customBox.classList.toggle('hidden', destMode !== 'custom');
+}
+
+function sanitizeFolderName(name) {
+    return (name || '')
+        .replace(/[<>:"/\\|?*\x00-\x1F]/g, '_')
+        .replace(/\.+$/g, '')
+        .trim();
+}
+
+async function pickDestDirectory() {
+    if (!('showDirectoryPicker' in window)) {
+        showToast('Trình duyệt không hỗ trợ chọn thư mục. Hãy dùng Chrome/Edge trên máy tính.', 'error');
+        return;
+    }
+    try {
+        APP_STATE.destDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        document.getElementById('dest-folder-name').textContent = `📁 ${APP_STATE.destDirHandle.name}`;
+        document.getElementById('dest-folder-name').classList.replace('text-zinc-500', 'text-emerald-300');
+        showToast(`Đã chọn thư mục đích: ${APP_STATE.destDirHandle.name}`, 'success');
+    } catch (e) {
+        if (e.name !== 'AbortError') showToast('Không thể mở thư mục đích.', 'error');
+    }
+}
+
+function appendFilterLog(msg, colorClass = 'text-zinc-300') {
+    const box = document.getElementById('filter-log-box');
+    const line = document.createElement('div');
+    line.className = colorClass;
+    line.textContent = msg;
+    box.appendChild(line);
+    box.scrollTop = box.scrollHeight;
+}
+
+function copyMissingNames() {
+    if (!APP_STATE.lastMissingNames || APP_STATE.lastMissingNames.length === 0) return;
+    const temp = document.createElement('textarea');
+    temp.value = APP_STATE.lastMissingNames.join('\n');
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    showToast(`Đã copy ${APP_STATE.lastMissingNames.length} mã ảnh bị thiếu!`, 'success');
+}
+
+function matchesExtensionFilter(ext, extFilterMode) {
+    const rawExts = new Set(['cr2', 'cr3', 'arw', 'nef', 'nrw', 'raf', 'dng', 'orf', 'rw2', 'pef', 'srw']);
+    const imgExts = new Set(['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'tif', 'tiff', 'bmp']);
+    if (extFilterMode === 'raw-only') return rawExts.has(ext);
+    if (extFilterMode === 'jpg-only') return imgExts.has(ext);
+    return true;
+}
+
+async function runLocalFileFilter(dryRun = false) {
+    const uniqueTargets = parseFilterInputNames();
+    if (uniqueTargets.size === 0) {
+        showToast('Vui lòng dán danh sách tên ảnh cần lọc!', 'warning');
+        return;
+    }
+    if (!APP_STATE.sourceDirHandle) {
+        showToast('Vui lòng chọn Thư mục nguồn chứa ảnh gốc!', 'warning');
+        return;
+    }
+
+    const destMode = document.querySelector('input[name="dest-mode"]:checked')?.value || 'subfolder';
+    let targetDestHandle = null;
+    let subfolderName = '';
+
+    if (!dryRun) {
+        if (destMode === 'subfolder') {
+            const rawSub = document.getElementById('filter-subfolder-name').value.trim();
+            subfolderName = sanitizeFolderName(rawSub);
+            if (!subfolderName) {
+                showToast('Vui lòng nhập tên thư mục con cần tạo trong thư mục nguồn!', 'warning');
+                document.getElementById('filter-subfolder-name').focus();
+                return;
+            }
+            try {
+                if (typeof APP_STATE.sourceDirHandle.requestPermission === 'function') {
+                    const perm = await APP_STATE.sourceDirHandle.requestPermission({ mode: 'readwrite' });
+                    if (perm !== 'granted') {
+                        showToast('Vui lòng cấp quyền ghi vào thư mục nguồn để tự động tạo thư mục con!', 'error');
+                        return;
+                    }
+                }
+                targetDestHandle = await APP_STATE.sourceDirHandle.getDirectoryHandle(subfolderName, { create: true });
+            } catch (permErr) {
+                showToast('Không thể tạo thư mục con trong thư mục nguồn. Hãy chọn lại thư mục nguồn và cấp quyền chỉnh sửa.', 'error');
+                return;
+            }
+        } else {
+            if (!APP_STATE.destDirHandle) {
+                showToast('Vui lòng chọn Thư mục đích để lưu ảnh đã lọc!', 'warning');
+                return;
+            }
+            targetDestHandle = APP_STATE.destDirHandle;
+        }
+    }
+
+    const recursive = document.getElementById('filter-recursive').checked;
+    const matchByBase = document.getElementById('filter-match-raw').checked;
+    const extFilterMode = document.getElementById('filter-ext-type').value;
+    const overwriteMode = document.getElementById('filter-overwrite-mode').value;
+
+    const logBox = document.getElementById('filter-log-box');
+    const statusLabel = document.getElementById('filter-status-label');
+    const pctLabel = document.getElementById('filter-progress-percent');
+    const bar = document.getElementById('filter-progress-bar');
+    const btnCopyMissing = document.getElementById('btn-copy-missing-list');
+
+    logBox.innerHTML = '';
+    btnCopyMissing.classList.add('hidden');
+    bar.style.width = '10%';
+    pctLabel.textContent = '10%';
+    statusLabel.textContent = dryRun ? 'Đang quét thử thư mục nguồn...' : 'Đang quét thư mục nguồn...';
+    appendFilterLog(`> Bắt đầu ${dryRun ? 'quét kiểm tra' : 'quét & lọc'} trong "${APP_STATE.sourceDirHandle.name}"...`, 'text-amber-300');
+
+    const matchedHandles = [];
+    const matchedBaseNames = new Set();
+
+    async function scanDirectory(dirHandle, relativePath = '') {
+        for await (const entry of dirHandle.values()) {
+            if (entry.kind === 'file') {
+                const lowerName = entry.name.toLowerCase();
+                const ext = lowerName.includes('.') ? lowerName.split('.').pop() : '';
+                if (!matchesExtensionFilter(ext, extFilterMode)) continue;
+
+                const lowerBase = lowerName.replace(/\.[^/.]+$/, '');
+                const isMatch = matchByBase
+                    ? APP_STATE.parsedFilterTargets.has(lowerBase)
+                    : APP_STATE.parsedFilterTargets.has(lowerName);
+
+                if (isMatch) {
+                    matchedHandles.push({ handle: entry, name: entry.name, path: relativePath });
+                    matchedBaseNames.add(lowerBase);
+                }
+            } else if (entry.kind === 'directory' && recursive) {
+                if (destMode === 'subfolder' && subfolderName && entry.name.toLowerCase() === subfolderName.toLowerCase()) {
+                    continue;
+                }
+                await scanDirectory(entry, `${relativePath}${entry.name}/`);
+            }
+        }
+    }
+
+    try {
+        await scanDirectory(APP_STATE.sourceDirHandle);
+
+        const missingList = [...uniqueTargets].filter(t => !matchedBaseNames.has(t));
+        APP_STATE.lastMissingNames = missingList;
+
+        if (matchedHandles.length === 0) {
+            statusLabel.textContent = 'Không tìm thấy file nào trùng tên';
+            bar.style.width = '100%';
+            pctLabel.textContent = '100%';
+            appendFilterLog('! Không tìm thấy file nào khớp với danh sách yêu cầu.', 'text-rose-400');
+            if (missingList.length > 0) btnCopyMissing.classList.remove('hidden');
+            showToast('Không tìm thấy file nào khớp tên trong thư mục nguồn.', 'warning');
+            return;
+        }
+
+        if (dryRun) {
+            let totalBytes = 0;
+            for (const item of matchedHandles) {
+                const f = await item.handle.getFile();
+                totalBytes += f.size;
+            }
+            const totalMB = (totalBytes / (1024 * 1024)).toFixed(1);
+            bar.style.width = '100%';
+            pctLabel.textContent = '100%';
+            statusLabel.textContent = `Khớp ${matchedHandles.length} file (${totalMB} MB)`;
+            appendFilterLog(`✓ Tìm thấy ${matchedHandles.length} file khớp (Tổng dung lượng ~${totalMB} MB):`, 'text-emerald-400');
+            matchedHandles.slice(0, 40).forEach(m => appendFilterLog(`  • ${m.path}${m.name}`, 'text-zinc-300'));
+            if (matchedHandles.length > 40) {
+                appendFilterLog(`  ... và ${matchedHandles.length - 40} file khác.`, 'text-zinc-500');
+            }
+            if (missingList.length > 0) {
+                appendFilterLog(`! Thiếu ${missingList.length} mã ảnh: ${missingList.join(', ')}`, 'text-rose-400');
+                btnCopyMissing.classList.remove('hidden');
+            }
+            showToast(`Quét thử xong: khớp ${matchedHandles.length} file (${totalMB} MB).`, 'success');
+            return;
+        }
+
+        appendFilterLog(`> Tìm thấy ${matchedHandles.length} file khớp. Bắt đầu sao chép...`, 'text-emerald-400');
+
+        let copiedCount = 0;
+        let skippedCount = 0;
+        for (let i = 0; i < matchedHandles.length; i++) {
+            const item = matchedHandles[i];
+            statusLabel.textContent = `Đang xử lý (${i + 1}/${matchedHandles.length}): ${item.name}`;
+
+            if (overwriteMode === 'skip') {
+                try {
+                    await targetDestHandle.getFileHandle(item.name, { create: false });
+                    skippedCount++;
+                    appendFilterLog(`- Bỏ qua (đã có): ${item.name}`, 'text-zinc-500');
+                    continue;
+                } catch (notFoundErr) {
+                    // Proceed to copy
+                }
+            }
+
+            const fileData = await item.handle.getFile();
+            const newFileHandle = await targetDestHandle.getFileHandle(item.name, { create: true });
+            const writable = await newFileHandle.createWritable();
+            await writable.write(fileData);
+            await writable.close();
+
+            copiedCount++;
+            const pct = Math.round(((i + 1) / matchedHandles.length) * 100);
+            bar.style.width = `${pct}%`;
+            pctLabel.textContent = `${pct}%`;
+            appendFilterLog(`✓ Đã chép: ${item.path}${item.name}`, 'text-zinc-200');
+        }
+
+        const destDisplayName = destMode === 'subfolder'
+            ? `${APP_STATE.sourceDirHandle.name}/${targetDestHandle.name}`
+            : targetDestHandle.name;
+
+        bar.style.width = '100%';
+        pctLabel.textContent = '100%';
+        statusLabel.textContent = `Hoàn tất! Đã chép ${copiedCount} file${skippedCount > 0 ? `, bỏ qua ${skippedCount}` : ''}.`;
+        appendFilterLog(`=== HOÀN TẤT: Đã chép ${copiedCount} file vào "${destDisplayName}" ===`, 'text-emerald-400 font-bold');
+
+        if (missingList.length > 0) {
+            appendFilterLog(`! Lưu ý: Không tìm thấy ${missingList.length} mã ảnh: ${missingList.join(', ')}`, 'text-amber-400');
+            btnCopyMissing.classList.remove('hidden');
+        }
+
+        showToast(`Thành công! Đã chép ${copiedCount} file ảnh sang "${destDisplayName}".`, 'success');
+    } catch (err) {
+        console.error(err);
+        statusLabel.textContent = 'Có lỗi xảy ra trong quá trình sao chép';
+        appendFilterLog(`X Lỗi: ${err.message}`, 'text-rose-400');
+        showToast('Lỗi khi truy cập hoặc ghi file trên ổ cứng.', 'error');
+    }
+}
