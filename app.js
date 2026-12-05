@@ -81,7 +81,6 @@ function toggleMobileGridColumns() {
 
 // Initialize App on Window Load
 window.onload = function () {
-    initAntiDevToolsProtection();
     refreshIcons();
 
     if (!('showDirectoryPicker' in window)) {
@@ -94,100 +93,6 @@ window.onload = function () {
     window.addEventListener('popstate', handleUrlHashRouting);
     setupKeyboardAndTouchListeners();
 };
-
-// ============================================================
-// ANTI-DEVTOOLS & CONSOLE PROTECTION LAYER
-// ============================================================
-function initAntiDevToolsProtection() {
-    // 1. Disable Right-Click Context Menu (Allow inside inputs/textareas for copy-paste)
-    document.addEventListener('contextmenu', function (e) {
-        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        e.preventDefault();
-    });
-
-    // 2. Block Common DevTools & View-Source Keyboard Shortcuts
-    document.addEventListener('keydown', function (e) {
-        const key = (e.key || '').toUpperCase();
-        // F12
-        if (e.keyCode === 123 || key === 'F12') {
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
-        }
-        // Ctrl+Shift+I / J / C (Windows/Linux) or Cmd+Option+I / J / C (macOS)
-        if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) {
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
-        }
-        if (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key)) {
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
-        }
-        // Ctrl+U / Cmd+U (View Source) & Ctrl+S (Save Page)
-        if ((e.ctrlKey || e.metaKey) && ['U', 'S'].includes(key)) {
-            e.preventDefault();
-            e.stopPropagation();
-            return false;
-        }
-    }, true);
-
-    // 3. Neutralize Console Output Methods
-    const noop = function () {};
-    const consoleMethods = ['log', 'debug', 'info', 'warn', 'error', 'table', 'trace', 'dir', 'dirxml', 'group', 'groupCollapsed', 'groupEnd', 'time', 'timeEnd', 'profile', 'profileEnd', 'count'];
-    try {
-        consoleMethods.forEach(function (method) {
-            if (window.console && typeof window.console[method] === 'function') {
-                window.console[method] = noop;
-            }
-        });
-    } catch (e) {}
-
-    // 4. Detect Docked/Undocked DevTools & Trigger Debugger Trap Only When Opened
-    let devToolsDetected = false;
-    const handleDevToolsOpened = function () {
-        if (!devToolsDetected) {
-            devToolsDetected = true;
-            try { console.clear(); } catch (e) {}
-            const overlay = document.createElement('div');
-            overlay.id = 'devtools-block-screen';
-    // 4. Detect Docked/Undocked DevTools & Trigger Debugger Trap Only When Opened (Desktop Only)
-    const isMobileOrTouch = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '')
-        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-        || ('ontouchstart' in window && Math.min(window.screen.width, window.screen.height) < 1024);
-
-    if (isMobileOrTouch) {
-        return;
-    }
-
-    let devToolsDetected = false;
-    const handleDevToolsOpened = function () {
-        if (!devToolsDetected) {
-            devToolsDetected = true;
-            try { console.clear(); } catch (e) {}
-            const overlay = document.createElement('div');
-            overlay.id = 'devtools-block-screen';
-            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#09090b;color:#f4f4f5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Inter,sans-serif;';
-            overlay.innerHTML = '<div style="max-width:420px;"><div style="font-size:40px;margin-bottom:12px;">🔒</div><h2 style="font-size:18px;font-weight:700;margin-bottom:8px;color:#fbbf24;">Truy Cập Bị Hạn Chế</h2><p style="font-size:13px;color:#a1a1aa;line-height:1.6;">Vui lòng đóng công cụ dành cho nhà phát triển (DevTools) và tải lại trang để tiếp tục sử dụng.</p></div>';
-            document.body.appendChild(overlay);
-        }
-        // Pause execution inside DevTools
-        (function () { return false; })['constructor']('debugger')['call']();
-    };
-
-    // Check window outer vs inner dimensions (Docked DevTools on Desktop)
-    setInterval(function () {
-        if (window.outerWidth > 0 && window.outerHeight > 0) {
-            const widthThreshold = window.outerWidth - window.innerWidth > 180;
-            const heightThreshold = window.outerHeight - window.innerHeight > 180;
-            if (widthThreshold || heightThreshold) {
-                handleDevToolsOpened();
-            }
-        }
-    }, 1000);
-}
 
 // Toast Notification Helper
 function showToast(message, type = 'info') {
@@ -339,8 +244,16 @@ function encodePayload(obj) {
     return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+// Encode/Decode Standard URL Payload on User's Own Domain
+function encodePayload(obj) {
+    const jsonStr = JSON.stringify(obj);
+    const bytes = new TextEncoder().encode(jsonStr);
+    let binary = '';
+    bytes.forEach(b => binary += String.fromCharCode(b));
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
 function decodePayload(encoded) {
-    // Direct Google Drive Folder ID (no prefix or legacy f: prefix)
     if (/^[a-zA-Z0-9_-]{20,}$/.test(encoded)) {
         return { f: encoded };
     }
@@ -391,10 +304,8 @@ async function generateSharePage() {
         subInput.value = `${rawTitle}_DaChon`;
     }
 
-    // If user left title blank so it auto-matches the Drive folder name, omit 't' from URL to keep link ultra-short
-    const customTitleInput = document.getElementById('cfg-album-title').value.trim();
     const payload = {
-        t: customTitleInput,
+        t: rawTitle,
         s: studio,
         f: folderId,
         m: maxSelect,
@@ -406,17 +317,11 @@ async function generateSharePage() {
 
     const encoded = encodePayload(payload);
     const cleanOriginPath = `${window.location.origin}${window.location.pathname}`.replace(/\/index\.html$/i, '/');
-    const shareUrl = `${cleanOriginPath}?a=${encoded}`;
+    const shareUrl = `${cleanOriginPath}?album=${encoded}`;
 
     const urlInput = document.getElementById('generated-share-url');
     urlInput.value = shareUrl;
     urlInput.dataset.fullUrl = shareUrl;
-
-    const badge = document.getElementById('short-link-badge');
-    if (badge) {
-        badge.textContent = `Tên miền chính chủ • ${shareUrl.length} ký tự`;
-        badge.className = 'text-[11px] font-medium text-emerald-400';
-    }
 
     document.getElementById('share-empty-state').classList.add('hidden');
     document.getElementById('share-result-state').classList.remove('hidden');
@@ -440,7 +345,7 @@ async function generateSharePage() {
         const outCard = document.getElementById('share-output-card');
         if (outCard) outCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    showToast('Đã tạo link gọn trên tên miền của bạn & mã QR!', 'success');
+    showToast('Đã tạo link trang chọn ảnh & mã QR!', 'success');
 }
 
 function renderQRCodeBox(targetUrl) {
