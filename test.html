@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lá Trà & Cà Phê - Hệ Thống Gọi Món Tại Bàn</title>
+    <title>Mộc Trà & Coffee - Hệ Thống Gọi Món Tại Bàn</title>
     <!-- Tải Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Tải Font Inter & JetBrains Mono -->
@@ -63,37 +63,57 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-amber-900">
 
-    <!-- ==================== THANH ĐIỀU HƯỚNG CHUYỂN ĐỔI VAI TRÒ ==================== -->
+    <!-- ==================== THANH ĐIỀU HƯỚNG ==================== -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-            <!-- Logo Quán -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-md">
+            <!-- Logo Quán (Chạm 5 lần liên tiếp để mở khóa Quầy thu ngân nếu đang ở giao diện Khách) -->
+            <div onclick="handleSecretLogoTap()" class="flex items-center gap-3 cursor-pointer select-none" title="Mộc Trà & Coffee">
+                <div class="w-10 h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-md relative">
                     <i class="fa-solid fa-mug-hot text-lg"></i>
+                    <span id="sync-status-dot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-amber-400 border-2 border-white" title="Đang kết nối máy chủ..."></span>
                 </div>
                 <div>
                     <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Mộc Trà & Coffee</h1>
-                    <p class="text-xs text-slate-500 hidden sm:block">Hệ thống QR Order 10 Bàn</p>
+                    <p id="header-subtitle" class="text-xs text-slate-500">Gọi món nhanh tại bàn</p>
                 </div>
             </div>
 
-            <!-- Bộ chuyển đổi chế độ xem (Giả lập luồng hoạt động thực tế) -->
-            <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
-                <button onclick="switchMode('customer')" id="tab-customer" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-amber-800 shadow-sm">
-                    <i class="fa-solid fa-mobile-screen"></i>
-                    <span>Khách Gọi Món</span>
-                </button>
-                <button onclick="switchMode('counter')" id="tab-counter" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 relative">
+            <!-- Bộ chuyển đổi chế độ xem (Chỉ hiển thị khi đã đăng nhập quyền Nhân viên/Quầy) -->
+            <nav id="staff-nav-bar" class="hidden flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1 overflow-x-auto max-w-full">
+                <button onclick="switchMode('counter')" id="tab-counter" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-amber-800 shadow-sm whitespace-nowrap">
                     <i class="fa-solid fa-cash-register"></i>
                     <span>Quầy & Pha Chế</span>
                     <span id="counter-badge" class="hidden bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full animate-pulse">0</span>
                 </button>
-                <button onclick="switchMode('qr')" id="tab-qr" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                <button onclick="switchMode('finance')" id="tab-finance" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    <i class="fa-solid fa-file-excel text-emerald-600"></i>
+                    <span>Quản Lý Thu Chi</span>
+                </button>
+                <button onclick="switchMode('qr')" id="tab-qr" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 whitespace-nowrap">
                     <i class="fa-solid fa-qrcode"></i>
-                    <span class="hidden md:inline">Mã QR 10 Bàn</span>
-                    <span class="md:hidden">QR</span>
+                    <span class="hidden sm:inline">Mã QR 10 Bàn</span>
+                    <span class="sm:hidden">QR</span>
+                </button>
+                <button onclick="switchMode('customer')" id="tab-customer" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span class="hidden md:inline">Menu Khách</span>
+                </button>
+                <div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 bg-amber-100/80 text-amber-900 rounded-lg text-xs font-semibold whitespace-nowrap">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span id="logged-in-staff-name">Admin</span>
+                </div>
+                <button onclick="lockStaffMode()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 transition whitespace-nowrap" title="Đăng xuất ca làm việc">
+                    <i class="fa-solid fa-right-from-bracket"></i>
                 </button>
             </nav>
+
+            <!-- Nút vào Quầy kín đáo dành cho nhân viên (Chỉ hiện khi không khóa cứng bàn QR) -->
+            <div id="customer-header-actions" class="flex items-center gap-2">
+                <span id="cloud-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Trực tuyến
+                </span>
+            </div>
         </div>
     </header>
 
@@ -109,29 +129,29 @@
                     <i class="fa-solid fa-chair text-xl"></i>
                 </div>
                 <div>
-                    <span class="text-amber-200 text-xs uppercase tracking-wider font-semibold">Bạn đang ngồi tại</span>
+                    <span class="text-amber-200 text-xs uppercase tracking-wider font-semibold">Vị trí của bạn</span>
                     <div class="flex items-center gap-2 mt-0.5">
                         <h2 id="current-table-title" class="text-2xl font-bold">Bàn số 01</h2>
-                        <span class="bg-emerald-400/20 text-emerald-100 border border-emerald-300/30 text-xs px-2 py-0.5 rounded-full">Sẵn sàng</span>
+                        <span class="bg-emerald-400/20 text-emerald-100 border border-emerald-300/30 text-xs px-2 py-0.5 rounded-full">Đã kết nối quầy</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Cho phép đổi bàn nhanh để test -->
-            <div class="flex items-center gap-2 bg-black/20 p-2 rounded-xl">
-                <label for="table-selector" class="text-xs text-amber-100">Đổi bàn test:</label>
+            <!-- Bộ chọn bàn (Tự động ẩn khi khách quét mã QR cố định tại bàn để tránh gọi nhầm bàn khác) -->
+            <div id="table-selector-wrapper" class="flex items-center gap-2 bg-black/20 p-2 rounded-xl">
+                <label for="table-selector" class="text-xs text-amber-100">Chọn bàn:</label>
                 <select id="table-selector" onchange="changeCustomerTable(this.value)" class="bg-white text-slate-900 text-sm font-bold rounded-lg px-2.5 py-1.5 outline-none cursor-pointer">
                     <!-- Render 10 bàn bằng JS -->
                 </select>
             </div>
         </div>
 
-        <!-- Trạng thái đơn đã gọi của bàn này (nếu có) -->
+        <!-- Trạng thái đơn đã gọi của bàn này (Đồng bộ trực tiếp từ quầy) -->
         <div id="customer-active-orders-box" class="hidden mb-6 bg-white rounded-2xl border border-amber-200 p-4 shadow-sm">
             <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
                 <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
                     <i class="fa-solid fa-clock-rotate-left text-amber-600"></i>
-                    Món bàn bạn đã gọi
+                    Món bàn bạn đã gọi (Cập nhật trực tiếp)
                 </h3>
                 <span id="customer-table-total-badge" class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg">Tổng: 0đ</span>
             </div>
@@ -153,6 +173,15 @@
         <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- Các món nước render bằng JS -->
         </div>
+
+        <!-- Dòng đăng nhập Admin ở cuối trang khách hàng -->
+        <footer class="mt-12 pt-6 border-t border-slate-200/80 text-center">
+            <p class="text-xs text-slate-400">Mộc Trà & Coffee • Hệ thống gọi món thông minh tại bàn</p>
+            <button onclick="openPinModal()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-amber-700 transition underline underline-offset-4">
+                <i class="fa-solid fa-user-shield text-[11px]"></i>
+                <span>Đăng nhập với quyền Admin / Thu ngân</span>
+            </button>
+        </footer>
 
         <!-- Thanh giỏ hàng nổi ở đáy màn hình điện thoại -->
         <div id="floating-cart-bar" class="hidden fixed bottom-4 left-4 right-4 max-w-3xl mx-auto z-40">
@@ -179,6 +208,21 @@
 
     <!-- ==================== PHẦN 2: GIAO DIỆN QUẦY THU NGÂN & PHA CHẾ ==================== -->
     <main id="view-counter" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- Thanh thông báo kích hoạt âm thanh trên trình duyệt quầy -->
+        <div id="sound-enable-banner" class="mb-5 bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-volume-high"></i>
+                </div>
+                <p class="text-xs sm:text-sm text-amber-950 font-medium">
+                    Bấm <strong>"Bật Chuông Báo Đơn"</strong> để máy tính tại quầy phát âm thanh tự động mỗi khi khách ở bàn gửi đơn mới.
+                </p>
+            </div>
+            <button onclick="enableCounterAudio()" class="bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition">
+                Bật Chuông Báo Đơn
+            </button>
+        </div>
+
         <!-- Thống kê nhanh trong ngày -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
@@ -204,7 +248,7 @@
                     <i class="fa-solid fa-receipt"></i>
                 </div>
                 <div>
-                    <p class="text-xs text-slate-500 font-medium">Hóa đơn đã thanh toán</p>
+                    <p class="text-xs text-slate-500 font-medium">Hóa đơn đã thu tiền</p>
                     <p id="stat-paid-bills" class="text-xl font-bold text-slate-900">0</p>
                 </div>
             </div>
@@ -213,7 +257,7 @@
                     <i class="fa-solid fa-sack-dollar"></i>
                 </div>
                 <div>
-                    <p class="text-xs text-slate-500 font-medium">Doanh thu ca này</p>
+                    <p class="text-xs text-slate-500 font-medium">Doanh thu trong ngày</p>
                     <p id="stat-revenue" class="text-xl font-bold text-emerald-700">0đ</p>
                 </div>
             </div>
@@ -231,7 +275,7 @@
                         <div class="flex items-center gap-3 text-xs">
                             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-200 inline-block"></span> Trống</span>
                             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Có khách</span>
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-500 animate-ping inline-block"></span> Món mới</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-500 animate-ping inline-block"></span> Đơn mới</span>
                         </div>
                     </div>
 
@@ -248,8 +292,8 @@
                             <i class="fa-solid fa-blender text-amber-600"></i>
                             Danh Sách Món Cần Pha Chế
                         </h2>
-                        <button onclick="testSound()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition">
-                            <i class="fa-solid fa-volume-high mr-1"></i> Test chuông báo
+                        <button onclick="enableCounterAudio()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition">
+                            <i class="fa-solid fa-volume-high mr-1"></i> Thử chuông
                         </button>
                     </div>
                     <div id="kitchen-orders-list" class="space-y-3">
@@ -261,11 +305,9 @@
             <!-- Cột Phải (5 phần): Chi tiết hóa đơn & Thanh toán của bàn đang chọn -->
             <div class="lg:col-span-5">
                 <div id="counter-bill-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-20">
-                    <!-- Nội dung hóa đơn render động khi bấm vào từng bàn -->
                     <div class="text-center py-12 text-slate-400">
                         <i class="fa-solid fa-hand-pointer text-4xl mb-3 text-slate-300"></i>
                         <p class="font-medium text-slate-600">Chọn một bàn bên trái để xem chi tiết</p>
-                        <p class="text-xs mt-1">Bạn có thể tạo hóa đơn, thêm món hộ khách hoặc thanh toán tại đây.</p>
                     </div>
                 </div>
             </div>
@@ -277,12 +319,21 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
                 <h2 class="text-xl font-bold text-slate-900">Mã QR Gọi Món Cho 10 Bàn</h2>
-                <p class="text-sm text-slate-500 mt-1">In các thẻ QR này và dán cố định lên từng bàn. Khi khách quét mã, hệ thống tự động nhận diện đúng số bàn.</p>
+                <p class="text-sm text-slate-500 mt-1">In các thẻ QR này và dán cố định lên từng bàn. Khách quét mã sẽ vào thẳng menu riêng của bàn đó (không thấy trang quản lý quầy).</p>
+                <p class="text-xs text-amber-700 font-semibold mt-1.5">
+                    <i class="fa-solid fa-user-lock mr-1"></i> Tài khoản đăng nhập Quầy: <span class="font-mono bg-amber-100 px-2 py-0.5 rounded">admin / 123456</span> hoặc <span class="font-mono bg-amber-100 px-2 py-0.5 rounded">thungan1 / 123456</span>
+                </p>
             </div>
-            <button onclick="window.print()" class="bg-amber-700 hover:bg-amber-800 text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm flex items-center gap-2 transition">
-                <i class="fa-solid fa-print"></i>
-                <span>In Tất Cả Mã QR</span>
-            </button>
+            <div class="flex gap-2">
+                <button onclick="copyCounterDirectLink()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition text-sm">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Copy Link Mở Quầy</span>
+                </button>
+                <button onclick="window.print()" class="bg-amber-700 hover:bg-amber-800 text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm flex items-center gap-2 transition text-sm">
+                    <i class="fa-solid fa-print"></i>
+                    <span>In Tất Cả Mã QR</span>
+                </button>
+            </div>
         </div>
 
         <div id="qr-codes-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -290,9 +341,288 @@
         </div>
     </main>
 
+    <!-- ==================== PHẦN 4: TRANG QUẢN LÝ THU CHI & ĐỒNG BỘ GOOGLE SHEET ==================== -->
+    <main id="view-finance" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <!-- Header & Cấu hình Google Sheet -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-table"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Sổ Thu Chi & Đồng Bộ Google Sheet</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Theo dõi chi tiết từng hóa đơn, khoản thu/chi theo ca nhân viên và đẩy tự động lên Google Sheets.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="openSheetConfigModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
+                    <i class="fa-solid fa-link text-emerald-600"></i>
+                    <span id="sheet-status-label">Kết Nối Google Sheet</span>
+                </button>
+                <button onclick="exportFinanceToCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-file-csv"></i>
+                    <span>Tải File Google Sheet (.CSV)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Thẻ tổng hợp Thu - Chi - Tồn Quỹ -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Tổng Thu (Hóa đơn + Thu khác)</span>
+                    <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                </div>
+                <p id="fin-total-income" class="text-2xl font-bold text-emerald-700 mt-2">0đ</p>
+                <p id="fin-income-count" class="text-xs text-slate-400 mt-1">0 giao dịch thu</p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-red-600">Tổng Chi (Nhập hàng, Vận hành)</span>
+                    <span class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-down"></i></span>
+                </div>
+                <p id="fin-total-expense" class="text-2xl font-bold text-red-600 mt-2">0đ</p>
+                <p id="fin-expense-count" class="text-xs text-slate-400 mt-1">0 phiếu chi</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 rounded-2xl shadow-md">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Lợi Nhuận / Tồn Quỹ Thực Tế</span>
+                    <span class="w-8 h-8 rounded-lg bg-white/10 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-wallet"></i></span>
+                </div>
+                <p id="fin-net-balance" class="text-2xl font-bold text-white mt-2">0đ</p>
+                <p class="text-xs text-slate-300 mt-1">Người trực hiện tại: <strong id="fin-current-user" class="text-amber-300">Admin</strong></p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Form Tạo Phiếu Thu / Chi Nhanh (4 cột) -->
+            <div class="lg:col-span-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-900 text-base flex items-center gap-2 pb-3 border-b border-slate-100">
+                        <i class="fa-solid fa-pen-to-square text-amber-600"></i>
+                        Lập Phiếu Thu / Chi Mới
+                    </h3>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Loại giao dịch</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btn-type-expense" onclick="setFinanceFormType('expense')" class="py-2 px-3 rounded-xl text-xs font-bold border-2 border-red-600 bg-red-50 text-red-700 transition">
+                                <i class="fa-solid fa-minus-circle mr-1"></i> Phiếu Chi Tiền
+                            </button>
+                            <button type="button" id="btn-type-income" onclick="setFinanceFormType('income')" class="py-2 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+                                <i class="fa-solid fa-plus-circle mr-1"></i> Phiếu Thu Khác
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Số tiền (VNĐ)</label>
+                        <input type="number" id="fin-amount" min="1000" step="1000" placeholder="VD: 150000" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-900 focus:border-amber-600 focus:bg-white outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Hạng mục / Nội dung</label>
+                        <input type="text" id="fin-note" placeholder="VD: Mua đá viên, sữa đặc, trà đào..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:border-amber-600 focus:bg-white outline-none">
+                    </div>
+
+                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-900 flex items-center justify-between">
+                        <span>Nhân viên thực hiện:</span>
+                        <strong id="fin-form-staff-badge" class="font-bold">Admin</strong>
+                    </div>
+
+                    <button onclick="addManualFinanceEntry()" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Lưu Phiếu & Đẩy Lên Sheet</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bảng Nhật Ký Thu Chi & Hóa Đơn Chi Tiết (8 cột) -->
+            <div class="lg:col-span-8">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-emerald-600"></i>
+                            Nhật Ký Hóa Đơn & Thu Chi Chi Tiết
+                        </h3>
+                        <select id="fin-filter-staff" onchange="renderFinanceDashboard()" class="text-xs bg-slate-100 border border-slate-200 rounded-lg px-3 py-1.5 font-semibold text-slate-700 outline-none">
+                            <option value="ALL">Tất cả nhân viên</option>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                                    <th class="py-3 px-4">Thời gian</th>
+                                    <th class="py-3 px-4">Loại</th>
+                                    <th class="py-3 px-4">Nội dung / Chi tiết món</th>
+                                    <th class="py-3 px-4">Người thu/chi</th>
+                                    <th class="py-3 px-4 text-right">Số tiền</th>
+                                    <th class="py-3 px-4 text-center">Google Sheet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="finance-ledger-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                <!-- Dữ liệu render bằng JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== MODAL ĐĂNG NHẬP USER & PASSWORD QUẢN LÝ QUẦY ==================== -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-xl mb-3">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Đăng Nhập Quản Lý Quán</h3>
+                <p class="text-xs text-slate-500 mt-1">Đăng nhập tài khoản nhân viên để ghi nhận ca trực, lưu hóa đơn & quản lý thu chi</p>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tên đăng nhập (User)</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="staff-username-input" placeholder="Nhập user (VD: admin)" onkeyup="if(event.key==='Enter') document.getElementById('staff-password-input').focus()" class="w-full pl-9 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:border-amber-600 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu (Password)</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="password" id="staff-password-input" placeholder="••••••" onkeyup="if(event.key==='Enter') verifyStaffLogin()" class="w-full pl-9 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:border-amber-600 outline-none">
+                </div>
+            </div>
+
+            <!-- Trạng thái nguồn tài khoản (Google Sheet / Dự phòng) -->
+            <div id="login-account-source-box" class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-[11px] text-slate-600 space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-700" id="account-source-label">Tài khoản mặc định:</span>
+                    <button type="button" onclick="refreshAccountsFromSheet()" id="btn-sync-accounts" class="hidden text-emerald-700 hover:underline font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-rotate"></i> Tải lại từ Sheet
+                    </button>
+                </div>
+                <div id="demo-accounts-list" class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="fillDemoAccount('admin', '123456')" class="px-2 py-0.5 bg-white border border-slate-200 rounded hover:border-amber-500 font-mono">admin / 123456</button>
+                    <button type="button" onclick="fillDemoAccount('thungan1', '123456')" class="px-2 py-0.5 bg-white border border-slate-200 rounded hover:border-amber-500 font-mono">thungan1 / 123456</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+                <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Hủy</button>
+                <button onclick="verifyStaffLogin()" class="flex-1 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm shadow-md">Đăng Nhập</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CẤU HÌNH GOOGLE SHEET WEBHOOK ==================== -->
+    <div id="sheet-config-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-file-excel text-emerald-600"></i>
+                    Kết Nối Google Apps Script (Lưu Tài Khoản & Thu Chi)
+                </h3>
+                <button onclick="closeSheetConfigModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-600">
+                <p>Dán đường dẫn <strong>Google Apps Script Web App URL</strong> để web tự động lấy danh sách nhân viên từ tab <code class="bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded font-bold">TaiKhoan</code> và ghi mọi hóa đơn, phiếu thu/chi vào tab <code class="bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded font-bold">ThuChi</code>.</p>
+                <div>
+                    <label class="block font-bold text-slate-800 mb-1">Google Apps Script Web App URL:</label>
+                    <input type="url" id="google-sheet-webhook-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs font-mono focus:border-emerald-600 outline-none">
+                </div>
+
+                <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-amber-400 text-xs"><i class="fa-solid fa-code mr-1"></i> Mã Google Apps Script Chuẩn (Tự tạo 2 tab TaiKhoan & ThuChi)</span>
+                        <button type="button" onclick="copyAppsScriptCode()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-copy"></i> Copy Code
+                        </button>
+                    </div>
+                    <pre id="apps-script-code-block" class="text-[11px] font-mono text-emerald-300 bg-black/40 p-3 rounded-xl overflow-x-auto max-h-44 leading-relaxed select-all">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetAcc = initSheetsIfNeeded(ss).sheetAcc;
+  var data = sheetAcc.getDataRange().getValues();
+  var accounts = [];
+  for (var i = 1; i &lt; data.length; i++) {
+    if (data[i][0] &amp;&amp; data[i][1]) {
+      accounts.push({
+        username: String(data[i][0]).trim(),
+        password: String(data[i][1]).trim(),
+        fullName: String(data[i][2] || data[i][0]).trim(),
+        role: String(data[i][3] || 'Thu ngân').trim()
+      });
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', accounts: accounts }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetFin = initSheetsIfNeeded(ss).sheetFin;
+  var body = JSON.parse(e.postData.contents);
+  sheetFin.appendRow([
+    body.ngay || '',
+    body.gio || '',
+    body.loai || '',
+    body.noi_dung || '',
+    body.nhan_vien || '',
+    Number(body.so_tien || 0)
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'saved' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function initSheetsIfNeeded(ss) {
+  var sheetAcc = ss.getSheetByName('TaiKhoan');
+  if (!sheetAcc) {
+    sheetAcc = ss.insertSheet('TaiKhoan');
+    sheetAcc.appendRow(['Username', 'Password', 'HoTen', 'VaiTro']);
+    sheetAcc.appendRow(['admin', '123456', 'Chủ Quán (Admin)', 'Quản lý']);
+    sheetAcc.appendRow(['thungan1', '123456', 'Thu Ngân Ca Sáng', 'Thu ngân']);
+    sheetAcc.appendRow(['thungan2', '123456', 'Thu Ngân Ca Tối', 'Thu ngân']);
+  }
+  var sheetFin = ss.getSheetByName('ThuChi');
+  if (!sheetFin) {
+    sheetFin = ss.insertSheet('ThuChi');
+    sheetFin.appendRow(['Ngày', 'Giờ', 'Loại Giao Dịch', 'Nội Dung Chi Tiết', 'Nhân Viên', 'Số Tiền (VNĐ)']);
+  }
+  return { sheetAcc: sheetAcc, sheetFin: sheetFin };
+}</pre>
+                    <ol class="list-decimal pl-4 space-y-1 text-[11px] text-slate-300">
+                        <li>Mở <strong>Google Sheet</strong> &rarr; <strong>Tiện ích mở rộng (Extensions) &rarr; Apps Script</strong> &rarr; Dán đoạn mã trên &rarr; Bấm Lưu.</li>
+                        <li>Chọn <strong>Triển khai (Deploy) &rarr; Tùy chọn triển khai mới &rarr; Ứng dụng web (Web app)</strong>.</li>
+                        <li>Mục <em>Người có quyền truy cập</em> chọn <strong>Bất kỳ ai (Anyone)</strong> &rarr; Bấm <strong>Triển khai</strong> &rarr; Copy URL dán vào ô phía trên!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeSheetConfigModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Đóng</button>
+                <button onclick="saveGoogleSheetWebhook()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Lưu & Đồng Bộ Ngay</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== MODAL GIỎ HÀNG CỦA KHÁCH ==================== -->
     <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-slide-up">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-amber-50/50">
                 <div>
                     <h3 class="font-bold text-lg text-slate-900">Xác Nhận Gọi Món</h3>
@@ -309,10 +639,10 @@
 
             <div class="p-5 border-t border-slate-100 bg-slate-50 space-y-3">
                 <div class="flex justify-between items-center text-sm">
-                    <span class="text-slate-500">Tổng cộng thanh toán sau:</span>
+                    <span class="text-slate-500">Tổng cộng thanh toán tại quầy:</span>
                     <span id="modal-cart-total" class="text-xl font-bold text-amber-800">0đ</span>
                 </div>
-                <button onclick="submitOrderToCounter()" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-amber-700/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                <button id="submit-order-btn" onclick="submitOrderToCounter()" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-amber-700/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
                     <i class="fa-solid fa-paper-plane"></i>
                     <span>Gửi Đơn Xuống Quầy Ngay</span>
                 </button>
@@ -346,8 +676,12 @@
         </div>
     </div>
 
-    <!-- ==================== LOGIC XỬ LÝ TOÀN BỘ HỆ THỐNG ==================== -->
-    <script>
+    <!-- ==================== KẾT NỐI CƠ SỞ DỮ LIỆU THỜI GIAN THỰC & LOGIC ỨNG DỤNG ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, updateDoc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
         // 1. DỮ LIỆU THỰC ĐƠN MẪU CỦA QUÁN NƯỚC (CÓ HÌNH ẢNH TỪNG MÓN)
         const MENU_ITEMS = [
             {
@@ -357,7 +691,6 @@
                 price: 29000,
                 desc: 'Đậm vị robusta rang mộc, sữa đặc béo ngậy',
                 image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-mug-hot',
                 color: 'bg-amber-100 text-amber-800',
                 popular: true
             },
@@ -368,7 +701,6 @@
                 price: 35000,
                 desc: 'Nhiều sữa, thơm béo nước cốt dừa tươi',
                 image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-glass-water',
                 color: 'bg-orange-100 text-orange-800',
                 popular: true
             },
@@ -379,7 +711,6 @@
                 price: 39000,
                 desc: 'Lớp kem muối mặn ngọt hòa quyện cà phê phin',
                 image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-mug-saucer',
                 color: 'bg-yellow-100 text-yellow-800',
                 popular: false
             },
@@ -390,7 +721,6 @@
                 price: 42000,
                 desc: 'Đào ngâm giòn rụm, cam vàng tươi & hương sả',
                 image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-martini-glass-citrus',
                 color: 'bg-rose-100 text-rose-700',
                 popular: true
             },
@@ -401,7 +731,6 @@
                 price: 42000,
                 desc: 'Trà ô long thanh mát kết hợp vải thiều ngọt dịu',
                 image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-wine-glass',
                 color: 'bg-pink-100 text-pink-700',
                 popular: false
             },
@@ -412,7 +741,6 @@
                 price: 45000,
                 desc: 'Chua ngọt giải nhiệt, thịt mãng cầu tươi 100%',
                 image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-lemon',
                 color: 'bg-lime-100 text-lime-700',
                 popular: true
             },
@@ -423,7 +751,6 @@
                 price: 45000,
                 desc: 'Trà rang thơm nồng, kèm trân châu đường đen',
                 image: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-bottle-water',
                 color: 'bg-stone-200 text-stone-800',
                 popular: true
             },
@@ -434,7 +761,6 @@
                 price: 48000,
                 desc: 'Bột trà xanh Uji nguyên chất và sữa tươi thanh trùng',
                 image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-leaf',
                 color: 'bg-emerald-100 text-emerald-800',
                 popular: false
             },
@@ -445,7 +771,6 @@
                 price: 38000,
                 desc: 'Cam sành vắt nguyên chất giàu vitamin C',
                 image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-droplet',
                 color: 'bg-orange-100 text-orange-600',
                 popular: false
             },
@@ -456,56 +781,332 @@
                 price: 32000,
                 desc: 'Vỏ bánh ngàn lớp giòn tan, nhân sốt trứng muối',
                 image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=80',
-                icon: 'fa-cookie-bite',
                 color: 'bg-amber-100 text-amber-700',
                 popular: false
             }
         ];
 
-        // 2. TRẠNG THÁI ỨNG DỤNG (STATE)
+        // 2. CẤU HÌNH & TRẠNG THÁI ỨNG DỤNG
         const TOTAL_TABLES = 10;
-        let currentMode = 'customer'; // 'customer' | 'counter' | 'qr'
-        let currentCustomerTable = 1; // Bàn khách đang ngồi (1 -> 10)
+        // Danh sách tài khoản mặc định (Sẽ được tự động cập nhật từ tab TaiKhoan trên Google Sheet nếu đã kết nối)
+        const DEFAULT_STAFF_ACCOUNTS = [
+            { username: 'admin', password: '123456', fullName: 'Chủ Quán (Admin)', role: 'Quản lý' },
+            { username: 'thungan1', password: '123456', fullName: 'Thu Ngân Ca Sáng', role: 'Thu ngân' },
+            { username: 'thungan2', password: '123456', fullName: 'Thu Ngân Ca Tối', role: 'Thu ngân' }
+        ];
+        let staffAccounts = [...DEFAULT_STAFF_ACCOUNTS];
+        let isAccountsFromSheet = false;
+
+        let currentMode = 'customer'; // 'customer' | 'counter' | 'finance' | 'qr'
+        let isStaffUnlocked = false;
+        let loggedInStaff = null; // Lưu thông tin user đang đăng nhập ca trực
+        let isQrLockedTable = false; // Khóa cứng số bàn khi khách quét QR thực tế
+        let currentCustomerTable = 1;
         let selectedCategory = 'Tất cả';
-        let customerCart = []; // Giỏ hàng tạm thời của khách trước khi bấm Gửi
-        let selectedCounterTable = 1; // Bàn đang được nhân viên chọn xem ở quầy
+        let customerCart = [];
+        let selectedCounterTable = 1;
+        let audioEnabled = false;
+        let knownPendingOrderIds = new Set(); // Theo dõi đơn mới để phát chuông chính xác
+        let manualFinanceType = 'expense'; // 'expense' | 'income'
+        let googleSheetWebhookUrl = ''; // Link Google Apps Script lưu trên Cloud
 
-        // Dữ liệu lưu trữ đơn hàng theo từng bàn (Key: 1..10)
-        // Mỗi bàn có: { status: 'empty' | 'occupied', hasNewOrder: boolean, orders: [ { id, time, status: 'pending'|'preparing'|'served', items: [...] } ] }
+        // Dữ liệu đồng bộ từ Cloud
         let tablesData = {};
-        let paidBillsHistory = []; // Lịch sử hóa đơn đã thanh toán trong ngày
+        let paidBillsHistory = [];
+        let financeLedger = []; // Toàn bộ lịch sử hóa đơn + thu chi
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'moc-tra-coffee-pos';
 
-        // Khởi tạo dữ liệu 10 bàn
-        function initTablesData() {
-            for (let i = 1; i <= TOTAL_TABLES; i++) {
-                tablesData[i] = {
-                    tableNumber: i,
-                    status: 'empty',
-                    hasNewOrder: false,
-                    orders: []
-                };
-            }
-
-            // Tạo sẵn 1 đơn mẫu ở Bàn 03 để bạn thấy ngay luồng hoạt động khi mở trang
-            tablesData[3] = {
-                tableNumber: 3,
-                status: 'occupied',
-                hasNewOrder: true,
-                orders: [
-                    {
-                        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-                        time: getCurrentTime(),
-                        status: 'pending',
-                        items: [
-                            { ...MENU_ITEMS[0], qty: 2, note: 'Ít đường' },
-                            { ...MENU_ITEMS[3], qty: 1, note: 'Nhiều đào' }
-                        ]
-                    }
-                ]
+        // Khởi tạo mặc định 10 bàn trống
+        for (let i = 1; i <= TOTAL_TABLES; i++) {
+            tablesData[i] = {
+                tableNumber: i,
+                status: 'empty',
+                hasNewOrder: false,
+                orders: []
             };
         }
 
-        // 3. CÁC HÀM TIỆN ÍCH
+        // 3. KẾT NỐI FIREBASE REAL-TIME SYNC
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    console.warn("Chưa có cấu hình đám mây, chạy chế độ cục bộ.");
+                    updateSyncIndicator(false);
+                    return;
+                }
+
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Đăng nhập trước khi truy vấn dữ liệu (RULE 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+                updateSyncIndicator(true);
+
+                // Lắng nghe thay đổi thời gian thực của 10 bàn (RULE 1 & RULE 2)
+                const tablesCol = collection(db, 'artifacts', appId, 'public', 'data', 'cafe_tables');
+                onSnapshot(tablesCol, (snapshot) => {
+                    let hasBrandNewOrder = false;
+
+                    snapshot.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        const tNum = parseInt(data.tableNumber);
+                        if (tNum >= 1 && tNum <= TOTAL_TABLES) {
+                            // Kiểm tra xem có đơn hàng pending mới nào chưa từng kêu chuông không
+                            const orders = data.orders || [];
+                            orders.forEach(o => {
+                                if (o.status === 'pending' && !knownPendingOrderIds.has(o.id)) {
+                                    knownPendingOrderIds.add(o.id);
+                                    hasBrandNewOrder = true;
+                                }
+                            });
+
+                            tablesData[tNum] = {
+                                tableNumber: tNum,
+                                status: data.status || 'empty',
+                                hasNewOrder: Boolean(data.hasNewOrder),
+                                orders: orders
+                            };
+                        }
+                    });
+
+                    // Cập nhật giao diện tương ứng
+                    updateCounterBadge();
+                    if (currentMode === 'counter') {
+                        renderCounterDashboard();
+                    } else if (currentMode === 'customer') {
+                        renderCustomerActiveOrders();
+                    }
+
+                    // Phát chuông báo & thông báo nếu có đơn hàng mới đẩy về quầy
+                    if (hasBrandNewOrder && isStaffUnlocked) {
+                        playNewOrderSound();
+                        showToast('🔔 Có đơn gọi món mới từ khách tại bàn!', 'info');
+                    }
+                }, (error) => {
+                    console.error("Lỗi đồng bộ bàn:", error);
+                });
+
+                // Lắng nghe lịch sử hóa đơn & sổ thu chi đồng bộ trên Cloud
+                const billsCol = collection(db, 'artifacts', appId, 'public', 'data', 'cafe_bills');
+                onSnapshot(billsCol, (snapshot) => {
+                    const todayStr = new Date().toLocaleDateString('vi-VN');
+                    const todayBills = [];
+                    const allEntries = [];
+
+                    snapshot.forEach((docSnap) => {
+                        const item = { docId: docSnap.id, ...docSnap.data() };
+                        allEntries.push(item);
+                        if (item.dateStr === todayStr && (item.entryType === 'bill' || !item.entryType)) {
+                            todayBills.push(item);
+                        }
+                    });
+
+                    // Sắp xếp mới nhất lên đầu
+                    allEntries.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    paidBillsHistory = todayBills;
+                    financeLedger = allEntries;
+
+                    if (currentMode === 'counter') {
+                        renderCounterDashboard();
+                    } else if (currentMode === 'finance') {
+                        renderFinanceDashboard();
+                    }
+                }, (error) => {
+                    console.error("Lỗi đồng bộ sổ thu chi:", error);
+                });
+
+                // Lắng nghe cấu hình Google Sheet Webhook
+                const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'cafe_settings', 'google_sheet');
+                onSnapshot(settingsDoc, (docSnap) => {
+                    if (docSnap.exists()) {
+                        googleSheetWebhookUrl = docSnap.data().webhookUrl || '';
+                        updateSheetStatusUI();
+                        if (googleSheetWebhookUrl) {
+                            fetchAccountsFromGoogleSheet(true);
+                        }
+                    }
+                });
+
+            } catch (err) {
+                console.error("Lỗi khởi tạo Cloud:", err);
+                updateSyncIndicator(false);
+            }
+        }
+
+        function updateSyncIndicator(isOnline) {
+            const dot = document.getElementById('sync-status-dot');
+            const badge = document.getElementById('cloud-badge');
+            if (isOnline) {
+                dot.className = 'absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Đã kết nối Quầy';
+            } else {
+                dot.className = 'absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-amber-500 border-2 border-white';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Chế độ Offline';
+            }
+        }
+
+        // Lưu trạng thái 1 bàn lên Cloud để tất cả thiết bị (Khách & Quầy) cùng thấy ngay lập tức
+        async function saveTableToCloud(tableNum) {
+            const tableObj = tablesData[tableNum];
+            if (!db || !currentUser) return;
+            try {
+                const tableRef = doc(db, 'artifacts', appId, 'public', 'data', 'cafe_tables', `table_${tableNum}`);
+                await setDoc(tableRef, {
+                    tableNumber: tableNum,
+                    status: tableObj.status,
+                    hasNewOrder: tableObj.hasNewOrder,
+                    orders: tableObj.orders,
+                    updatedAt: Date.now()
+                });
+            } catch (e) {
+                console.error("Lỗi lưu dữ liệu bàn:", e);
+                showToast("Lỗi mạng khi đồng bộ đơn hàng, vui lòng thử lại!", "warning");
+            }
+        }
+
+        // 4. PHÂN QUYỀN & BẢO MẬT GIAO DIỆN KHÁCH / QUẦY
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+
+        function handleSecretLogoTap() {
+            if (isStaffUnlocked) return;
+            logoTapCount++;
+            clearTimeout(logoTapTimer);
+            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
+
+            if (logoTapCount >= 5) {
+                logoTapCount = 0;
+                openPinModal();
+            }
+        }
+
+        function openPinModal() {
+            document.getElementById('staff-username-input').value = '';
+            document.getElementById('staff-password-input').value = '';
+            document.getElementById('pin-modal').classList.remove('hidden');
+            if (googleSheetWebhookUrl) {
+                fetchAccountsFromGoogleSheet(true);
+            }
+            setTimeout(() => document.getElementById('staff-username-input').focus(), 100);
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-modal').classList.add('hidden');
+        }
+
+        function fillDemoAccount(user, pass) {
+            document.getElementById('staff-username-input').value = user;
+            document.getElementById('staff-password-input').value = pass;
+        }
+
+        // Tải danh sách tài khoản trực tiếp từ tab 'TaiKhoan' trên Google Sheet qua Apps Script doGet
+        async function fetchAccountsFromGoogleSheet(silent = false) {
+            if (!googleSheetWebhookUrl) return;
+            const label = document.getElementById('account-source-label');
+            const syncBtn = document.getElementById('btn-sync-accounts');
+            if (syncBtn) syncBtn.classList.remove('hidden');
+            if (label) label.textContent = 'Đang đồng bộ tài khoản từ Google Sheet...';
+
+            try {
+                const response = await fetch(googleSheetWebhookUrl, { method: 'GET' });
+                const result = await response.json();
+                if (result && result.status === 'ok' && Array.isArray(result.accounts) && result.accounts.length > 0) {
+                    staffAccounts = result.accounts;
+                    isAccountsFromSheet = true;
+                    if (label) label.innerHTML = `<span class="text-emerald-700"><i class="fa-solid fa-cloud-check mr-1"></i>Đã tải ${staffAccounts.length} tài khoản từ Google Sheet</span>`;
+                    renderLoginAccountHints();
+                    if (!silent) showToast(`Đã đồng bộ ${staffAccounts.length} tài khoản từ Google Sheet!`, 'success');
+                }
+            } catch (err) {
+                console.warn('Không đọc được danh sách tài khoản từ Sheet, dùng danh sách dự phòng:', err);
+                if (label) label.textContent = 'Dùng tài khoản dự phòng (Chưa kết nối Sheet):';
+                if (!silent) showToast('Không kết nối được Google Sheet. Kiểm tra lại quyền "Anyone" khi Deploy!', 'warning');
+            }
+        }
+
+        function refreshAccountsFromSheet() {
+            fetchAccountsFromGoogleSheet(false);
+        }
+
+        function renderLoginAccountHints() {
+            const container = document.getElementById('demo-accounts-list');
+            if (!container) return;
+            if (isAccountsFromSheet) {
+                container.innerHTML = staffAccounts.map(acc =>
+                    `<span class="px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded font-medium">${acc.username} (${acc.fullName})</span>`
+                ).join('');
+            } else {
+                container.innerHTML = `
+                    <button type="button" onclick="fillDemoAccount('admin', '123456')" class="px-2 py-0.5 bg-white border border-slate-200 rounded hover:border-amber-500 font-mono">admin / 123456</button>
+                    <button type="button" onclick="fillDemoAccount('thungan1', '123456')" class="px-2 py-0.5 bg-white border border-slate-200 rounded hover:border-amber-500 font-mono">thungan1 / 123456</button>
+                `;
+            }
+        }
+
+        function verifyStaffLogin() {
+            const usernameInput = document.getElementById('staff-username-input').value.trim().toLowerCase();
+            const passwordInput = document.getElementById('staff-password-input').value.trim();
+
+            const matchedAccount = staffAccounts.find(
+                acc => String(acc.username).toLowerCase() === usernameInput && String(acc.password) === passwordInput
+            );
+
+            if (matchedAccount) {
+                isStaffUnlocked = true;
+                loggedInStaff = matchedAccount;
+                closePinModal();
+                applyRoleUI();
+                switchMode('counter');
+                showToast(`Xin chào ${matchedAccount.fullName}! Đã mở ca làm việc.`, 'success');
+            } else {
+                showToast('Sai tên đăng nhập hoặc mật khẩu!', 'warning');
+                document.getElementById('staff-password-input').value = '';
+            }
+        }
+
+        function lockStaffMode() {
+            isStaffUnlocked = false;
+            loggedInStaff = null;
+            applyRoleUI();
+            switchMode('customer');
+            showToast('Đã đăng xuất khỏi tài khoản Quầy', 'info');
+        }
+
+        function applyRoleUI() {
+            const staffNav = document.getElementById('staff-nav-bar');
+            const custActions = document.getElementById('customer-header-actions');
+            const subtitle = document.getElementById('header-subtitle');
+
+            if (isStaffUnlocked && loggedInStaff) {
+                staffNav.classList.remove('hidden');
+                custActions.classList.add('hidden');
+                subtitle.textContent = `Ca trực: ${loggedInStaff.fullName}`;
+                document.getElementById('logged-in-staff-name').textContent = loggedInStaff.fullName;
+                const finUserEl = document.getElementById('fin-current-user');
+                const finFormBadge = document.getElementById('fin-form-staff-badge');
+                if (finUserEl) finUserEl.textContent = loggedInStaff.fullName;
+                if (finFormBadge) finFormBadge.textContent = loggedInStaff.fullName;
+            } else {
+                staffNav.classList.add('hidden');
+                custActions.classList.remove('hidden');
+                subtitle.textContent = 'Quét mã gọi món tại bàn';
+            }
+        }
+
+        // 5. CÁC HÀM TIỆN ÍCH & ÂM THANH
         function formatCurrency(amount) {
             return amount.toLocaleString('vi-VN') + 'đ';
         }
@@ -515,7 +1116,17 @@
             return now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
         }
 
-        // Phát âm thanh chuông báo khi có đơn mới đẩy vào quầy (dùng Tone.js)
+        function enableCounterAudio() {
+            if (typeof Tone !== 'undefined') {
+                Tone.start();
+                audioEnabled = true;
+                playNewOrderSound();
+                const banner = document.getElementById('sound-enable-banner');
+                if (banner) banner.classList.add('hidden');
+                showToast('Đã bật chuông báo đơn mới tự động tại quầy!', 'success');
+            }
+        }
+
         function playNewOrderSound() {
             try {
                 if (typeof Tone !== 'undefined') {
@@ -526,17 +1137,10 @@
                     synth.triggerAttackRelease("C6", "4n", now + 0.3);
                 }
             } catch (e) {
-                console.log("Audio context chờ tương tác người dùng.");
+                console.log("Chờ nhân viên bấm bật âm thanh trên trình duyệt.");
             }
         }
 
-        function testSound() {
-            Tone.start();
-            playNewOrderSound();
-            showToast('Đã phát chuông báo đơn mới tại quầy!', 'info');
-        }
-
-        // Hiển thị thông báo đẹp mắt (thay thế alert)
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -562,21 +1166,26 @@
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            }, 3500);
         }
 
-        // 4. CHUYỂN ĐỔI GIAO DIỆN (KHÁCH / QUẦY / MÃ QR)
+        // 6. CHUYỂN ĐỔI GIAO DIỆN
         function switchMode(mode) {
+            if ((mode === 'counter' || mode === 'qr' || mode === 'finance') && !isStaffUnlocked) {
+                openPinModal();
+                return;
+            }
+
             currentMode = mode;
-            ['customer', 'counter', 'qr'].forEach(m => {
+            ['customer', 'counter', 'finance', 'qr'].forEach(m => {
                 const view = document.getElementById(`view-${m}`);
                 const tab = document.getElementById(`tab-${m}`);
                 if (m === mode) {
                     view.classList.remove('hidden');
-                    tab.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-amber-800 shadow-sm';
+                    if (tab) tab.className = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-amber-800 shadow-sm whitespace-nowrap';
                 } else {
                     view.classList.add('hidden');
-                    tab.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 relative';
+                    if (tab) tab.className = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 relative whitespace-nowrap';
                 }
             });
 
@@ -584,14 +1193,15 @@
                 renderCustomerActiveOrders();
             } else if (mode === 'counter') {
                 renderCounterDashboard();
+            } else if (mode === 'finance') {
+                renderFinanceDashboard();
             } else if (mode === 'qr') {
                 renderQRCodes();
             }
         }
 
-        // 5. LOGIC PHÍA KHÁCH HÀNG (GỌI MÓN TẠI BÀN)
+        // 7. LOGIC PHÍA KHÁCH HÀNG (GỌI MÓN TẠI BÀN)
         function initCustomerView() {
-            // Đổ danh sách 10 bàn vào dropdown chọn nhanh
             const selector = document.getElementById('table-selector');
             selector.innerHTML = '';
             for (let i = 1; i <= TOTAL_TABLES; i++) {
@@ -601,14 +1211,25 @@
                 selector.appendChild(opt);
             }
 
-            // Kiểm tra tham số URL ?table=X (khi khách quét mã QR thực tế)
+            // Kiểm tra tham số URL ?table=X khi khách quét mã QR tại bàn
             const urlParams = new URLSearchParams(window.location.search);
             const tableParam = parseInt(urlParams.get('table'));
+            const roleParam = urlParams.get('role');
+
             if (tableParam >= 1 && tableParam <= TOTAL_TABLES) {
                 currentCustomerTable = tableParam;
+                isQrLockedTable = true;
+                // Ẩn dropdown đổi bàn để khách ngồi bàn nào chỉ gọi đúng bàn đó
+                document.getElementById('table-selector-wrapper').classList.add('hidden');
             }
+
             selector.value = currentCustomerTable;
             updateCustomerTableHeader();
+
+            // Nếu mở từ link dành riêng cho quầy (?role=counter)
+            if (roleParam === 'counter') {
+                openPinModal();
+            }
 
             // Render bộ lọc danh mục
             const categories = ['Tất cả', ...new Set(MENU_ITEMS.map(item => item.category))];
@@ -625,11 +1246,10 @@
 
         function changeCustomerTable(tableNum) {
             currentCustomerTable = parseInt(tableNum);
-            customerCart = []; // Xóa giỏ tạm khi đổi bàn
+            customerCart = [];
             updateCartUI();
             updateCustomerTableHeader();
             renderCustomerActiveOrders();
-            showToast(`Đã chuyển sang giao diện Bàn ${currentCustomerTable < 10 ? '0' + currentCustomerTable : currentCustomerTable}`, 'info');
         }
 
         function updateCustomerTableHeader() {
@@ -640,7 +1260,14 @@
 
         function selectCategory(cat) {
             selectedCategory = cat;
-            initCustomerView();
+            const categories = ['Tất cả', ...new Set(MENU_ITEMS.map(item => item.category))];
+            const filterContainer = document.getElementById('category-filters');
+            filterContainer.innerHTML = categories.map(c => `
+                <button onclick="selectCategory('${c}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${c === selectedCategory ? 'bg-amber-700 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}">
+                    ${c}
+                </button>
+            `).join('');
+            renderCustomerMenu();
         }
 
         function renderCustomerMenu() {
@@ -661,7 +1288,6 @@
             grid.innerHTML = filtered.map(item => `
                 <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm hover:shadow-md transition flex justify-between gap-3 group">
                     <div class="flex gap-3.5 items-center">
-                        <!-- Khung hình ảnh món nước -->
                         <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl ${item.color} overflow-hidden shrink-0 shadow-inner">
                             <img 
                                 src="${item.image}" 
@@ -670,7 +1296,7 @@
                                 onerror="this.onerror=null; this.src='https://placehold.co/200x200/fef3c7/92400e?text=M%C3%B3n+N%C6%B0%E1%BB%9Bc';"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             >
-                            ${item.popular ? '<span class="absolute top-1.5 left-1.5 bg-red-600/95 backdrop-blur-xs text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow-sm">Hot</span>' : ''}
+                            ${item.popular ? '<span class="absolute top-1.5 left-1.5 bg-red-600/95 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow-sm">Hot</span>' : ''}
                         </div>
 
                         <div class="flex-1 min-w-0">
@@ -774,35 +1400,53 @@
             customerCart[index].note = note.trim();
         }
 
-        // GỬI ĐƠN HÀNG TỪ BÀN KHÁCH VÀO QUẦY
-        function submitOrderToCounter() {
+        // GỬI ĐƠN HÀNG TỪ ĐIỆN THOẠI KHÁCH ĐẨY THẲNG SANG MÁY QUẦY QUA CLOUD
+        async function submitOrderToCounter() {
             if (customerCart.length === 0) return;
 
+            const btn = document.getElementById('submit-order-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Đang gửi xuống quầy...</span>';
+
             const table = tablesData[currentCustomerTable];
+            const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+            knownPendingOrderIds.add(orderId);
+
+            // Chỉ lưu các trường dữ liệu cần thiết lên Firestore
+            const cleanItems = customerCart.map(i => ({
+                id: i.id,
+                name: i.name,
+                price: i.price,
+                qty: i.qty,
+                note: i.note || ''
+            }));
+
             const newOrder = {
-                id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+                id: orderId,
                 time: getCurrentTime(),
-                status: 'pending', // 'pending' (Chờ pha) -> 'preparing' (Đang làm) -> 'served' (Đã lên món)
-                items: JSON.parse(JSON.stringify(customerCart))
+                status: 'pending',
+                items: cleanItems
             };
 
             table.status = 'occupied';
             table.hasNewOrder = true;
             table.orders.push(newOrder);
 
-            // Reset giỏ hàng khách
+            // Đẩy dữ liệu lên Cloud để máy tính ở quầy nhận được ngay lập tức
+            await saveTableToCloud(currentCustomerTable);
+
             customerCart = [];
             updateCartUI();
             closeCartModal();
             renderCustomerActiveOrders();
             updateCounterBadge();
 
-            // Phát chuông báo & thông báo
-            playNewOrderSound();
-            showToast(`Đã gửi đơn của Bàn ${currentCustomerTable < 10 ? '0' + currentCustomerTable : currentCustomerTable} vào quầy pha chế!`, 'success');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Gửi Đơn Xuống Quầy Ngay</span>';
+
+            showToast(`Đã gửi đơn Bàn ${currentCustomerTable < 10 ? '0' + currentCustomerTable : currentCustomerTable} thẳng vào quầy!`, 'success');
         }
 
-        // Hiển thị danh sách các món bàn khách đã gọi thành công
         function renderCustomerActiveOrders() {
             const table = tablesData[currentCustomerTable];
             const box = document.getElementById('customer-active-orders-box');
@@ -840,7 +1484,7 @@
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
                         <div class="flex justify-between items-center mb-1.5">
                             <span class="text-xs text-slate-400 font-mono">Lúc ${order.time}</span>
-                            ${statusLabels[order.status]}
+                            ${statusLabels[order.status] || statusLabels.pending}
                         </div>
                         ${itemsHtml}
                     </div>
@@ -850,7 +1494,7 @@
             document.getElementById('customer-table-total-badge').textContent = `Tạm tính: ${formatCurrency(totalAmount)}`;
         }
 
-        // 6. LOGIC PHÍA QUẦY THU NGÂN & PHA CHẾ
+        // 8. LOGIC PHÍA QUẦY THU NGÂN & PHA CHẾ
         function updateCounterBadge() {
             let pendingCount = 0;
             Object.values(tablesData).forEach(t => {
@@ -871,7 +1515,6 @@
         function renderCounterDashboard() {
             updateCounterBadge();
 
-            // Cập nhật thống kê nhanh
             let activeTablesCount = 0;
             let pendingOrdersCount = 0;
             Object.values(tablesData).forEach(t => {
@@ -881,7 +1524,7 @@
                 });
             });
 
-            const totalRevenue = paidBillsHistory.reduce((sum, b) => sum + b.total, 0);
+            const totalRevenue = paidBillsHistory.reduce((sum, b) => sum + (b.total || 0), 0);
 
             document.getElementById('stat-active-tables').textContent = `${activeTablesCount} / ${TOTAL_TABLES}`;
             document.getElementById('stat-pending-orders').textContent = pendingOrdersCount;
@@ -920,7 +1563,7 @@
                 `;
             }).join('');
 
-            // Render danh sách món cần pha chế (Kitchen/Bar Queue)
+            // Render danh sách món cần pha chế
             const kitchenList = document.getElementById('kitchen-orders-list');
             const activeOrders = [];
             Object.values(tablesData).forEach(t => {
@@ -972,22 +1615,25 @@
                 `).join('');
             }
 
-            // Render panel chi tiết hóa đơn của bàn đang chọn
             renderCounterBillPanel();
         }
 
-        function selectCounterTable(tableNum) {
+        async function selectCounterTable(tableNum) {
             selectedCounterTable = tableNum;
-            tablesData[tableNum].hasNewOrder = false; // Tắt chấm đỏ thông báo khi nhân viên đã bấm xem
+            if (tablesData[tableNum].hasNewOrder) {
+                tablesData[tableNum].hasNewOrder = false;
+                await saveTableToCloud(tableNum);
+            }
             renderCounterDashboard();
         }
 
-        function updateOrderStatus(tableNum, orderId, newStatus) {
+        async function updateOrderStatus(tableNum, orderId, newStatus) {
             const table = tablesData[tableNum];
             const order = table.orders.find(o => o.id === orderId);
             if (order) {
                 order.status = newStatus;
                 table.hasNewOrder = false;
+                await saveTableToCloud(tableNum);
                 renderCounterDashboard();
                 showToast(`Đã cập nhật trạng thái đơn bàn ${tableNum < 10 ? '0' + tableNum : tableNum}`, 'info');
             }
@@ -1000,7 +1646,6 @@
             }, 0);
         }
 
-        // Render chi tiết hóa đơn bên cột phải của quầy thu ngân
         function renderCounterBillPanel() {
             const panel = document.getElementById('counter-bill-panel');
             const table = tablesData[selectedCounterTable];
@@ -1023,7 +1668,6 @@
                 return;
             }
 
-            // Gộp các món giống nhau để hiển thị trên hóa đơn tổng
             const aggregatedItems = {};
             table.orders.forEach(order => {
                 order.items.forEach(item => {
@@ -1067,10 +1711,6 @@
                         <span>Tạm tính:</span>
                         <span>${formatCurrency(totalAmount)}</span>
                     </div>
-                    <div class="flex justify-between text-sm text-slate-500">
-                        <span>Giảm giá / VAT:</span>
-                        <span>0đ</span>
-                    </div>
                     <div class="flex justify-between text-lg font-bold text-slate-900 pt-2 border-t border-dashed border-slate-200">
                         <span>Tổng thanh toán:</span>
                         <span class="text-amber-700">${formatCurrency(totalAmount)}</span>
@@ -1084,21 +1724,19 @@
             `;
         }
 
-        // Chuyển nhanh sang giao diện gọi món cho bàn đó nếu khách nhờ nhân viên bấm hộ
         function quickOrderForTable(tableNum) {
             changeCustomerTable(tableNum);
             document.getElementById('table-selector').value = tableNum;
             switchMode('customer');
         }
 
-        // 7. XỬ LÝ XUẤT HÓA ĐƠN & THANH TOÁN ĐÓNG BÀN
+        // 9. XỬ LÝ XUẤT HÓA ĐƠN & THANH TOÁN ĐÓNG BÀN
         function openReceiptModal(tableNum) {
             const table = tablesData[tableNum];
             const totalAmount = calculateTableTotal(tableNum);
             const billCode = 'HD' + Date.now().toString().slice(-6);
             const nowStr = new Date().toLocaleString('vi-VN');
 
-            // Gộp món
             const aggregatedItems = {};
             table.orders.forEach(order => {
                 order.items.forEach(item => {
@@ -1115,13 +1753,14 @@
             printArea.innerHTML = `
                 <div class="text-center border-b border-dashed border-slate-400 pb-3">
                     <h4 class="font-bold text-base uppercase">MỘC TRÀ & COFFEE</h4>
-                    <p class="text-[11px] text-slate-600">ĐC: 123 Đường Nguyễn Trãi, TP. Tuyên Quang</p>
+                    <p class="text-[11px] text-slate-600">ĐC: TP. Tuyên Quang</p>
                     <p class="text-[11px] text-slate-600">Hotline: 0988.123.456</p>
                 </div>
 
                 <div class="py-2 border-b border-dashed border-slate-400 space-y-1">
                     <div class="flex justify-between"><span>Số HĐ:</span><span class="font-bold">${billCode}</span></div>
                     <div class="flex justify-between"><span>Vị trí:</span><span class="font-bold">BÀN SỐ ${tableNum < 10 ? '0' + tableNum : tableNum}</span></div>
+                    <div class="flex justify-between"><span>Thu ngân:</span><span class="font-bold">${loggedInStaff ? loggedInStaff.fullName : 'Admin'}</span></div>
                     <div class="flex justify-between"><span>Thời gian:</span><span>${nowStr}</span></div>
                 </div>
 
@@ -1164,78 +1803,409 @@
             document.getElementById('receipt-modal').classList.add('hidden');
         }
 
-        function completeTablePayment() {
+        async function completeTablePayment() {
             const table = tablesData[selectedCounterTable];
             const totalAmount = calculateTableTotal(selectedCounterTable);
+            const todayStr = new Date().toLocaleDateString('vi-VN');
+            const nowTime = getCurrentTime();
+            const staffName = loggedInStaff ? loggedInStaff.fullName : 'Admin';
+            const staffUser = loggedInStaff ? loggedInStaff.username : 'admin';
 
-            // Lưu vào lịch sử doanh thu
-            paidBillsHistory.push({
-                table: selectedCounterTable,
-                total: totalAmount,
-                time: getCurrentTime()
+            // Tổng hợp danh sách món để lưu vào sổ hóa đơn & Google Sheet
+            const itemSummaries = [];
+            table.orders.forEach(o => {
+                o.items.forEach(i => itemSummaries.push(`${i.qty}x ${i.name}`));
             });
+            const description = `Hóa đơn Bàn ${selectedCounterTable < 10 ? '0' + selectedCounterTable : selectedCounterTable}: ${itemSummaries.join(', ')}`;
 
-            // Reset bàn về trạng thái trống
+            const entryData = {
+                entryType: 'bill', // 'bill' | 'income' | 'expense'
+                table: selectedCounterTable,
+                description: description,
+                total: totalAmount,
+                staffName: staffName,
+                staffUsername: staffUser,
+                time: nowTime,
+                dateStr: todayStr,
+                syncedToSheet: Boolean(googleSheetWebhookUrl),
+                createdAt: Date.now()
+            };
+
+            // Lưu hóa đơn doanh thu lên Cloud
+            if (db && currentUser) {
+                try {
+                    const billsCol = collection(db, 'artifacts', appId, 'public', 'data', 'cafe_bills');
+                    await addDoc(billsCol, entryData);
+                } catch (e) {
+                    console.error("Lỗi lưu doanh thu:", e);
+                }
+            }
+
+            // Đẩy tự động sang Google Sheet nếu đã cấu hình URL
+            if (googleSheetWebhookUrl) {
+                pushRowToGoogleSheet(entryData);
+            }
+
+            // Reset bàn về trạng thái trống & cập nhật lên Cloud
             tablesData[selectedCounterTable] = {
                 tableNumber: selectedCounterTable,
                 status: 'empty',
                 hasNewOrder: false,
                 orders: []
             };
+            await saveTableToCloud(selectedCounterTable);
 
             closeReceiptModal();
             renderCounterDashboard();
-            showToast(`Đã thanh toán & làm trống Bàn ${selectedCounterTable < 10 ? '0' + selectedCounterTable : selectedCounterTable}!`, 'success');
+            showToast(`Đã thu ${formatCurrency(totalAmount)} (${staffName}) & lưu sổ thu chi!`, 'success');
         }
 
-        // 8. TRÌNH TẠO MÃ QR TỰ ĐỘNG CHO 10 BÀN
+        // 10. QUẢN LÝ THU CHI & ĐỒNG BỘ GOOGLE SHEET
+        function setFinanceFormType(type) {
+            manualFinanceType = type;
+            const btnExpense = document.getElementById('btn-type-expense');
+            const btnIncome = document.getElementById('btn-type-income');
+
+            if (type === 'expense') {
+                btnExpense.className = 'py-2 px-3 rounded-xl text-xs font-bold border-2 border-red-600 bg-red-50 text-red-700 transition';
+                btnIncome.className = 'py-2 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition';
+            } else {
+                btnIncome.className = 'py-2 px-3 rounded-xl text-xs font-bold border-2 border-emerald-600 bg-emerald-50 text-emerald-700 transition';
+                btnExpense.className = 'py-2 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition';
+            }
+        }
+
+        async function addManualFinanceEntry() {
+            const amountVal = parseInt(document.getElementById('fin-amount').value);
+            const noteVal = document.getElementById('fin-note').value.trim();
+
+            if (!amountVal || amountVal <= 0) {
+                showToast('Vui lòng nhập số tiền hợp lệ!', 'warning');
+                return;
+            }
+            if (!noteVal) {
+                showToast('Vui lòng nhập nội dung thu/chi!', 'warning');
+                return;
+            }
+
+            const staffName = loggedInStaff ? loggedInStaff.fullName : 'Admin';
+            const staffUser = loggedInStaff ? loggedInStaff.username : 'admin';
+            const entryData = {
+                entryType: manualFinanceType, // 'expense' hoặc 'income'
+                description: noteVal,
+                total: amountVal,
+                staffName: staffName,
+                staffUsername: staffUser,
+                time: getCurrentTime(),
+                dateStr: new Date().toLocaleDateString('vi-VN'),
+                syncedToSheet: Boolean(googleSheetWebhookUrl),
+                createdAt: Date.now()
+            };
+
+            if (db && currentUser) {
+                try {
+                    const billsCol = collection(db, 'artifacts', appId, 'public', 'data', 'cafe_bills');
+                    await addDoc(billsCol, entryData);
+                } catch (e) {
+                    console.error("Lỗi lưu phiếu thu/chi:", e);
+                    showToast('Lỗi khi lưu dữ liệu lên máy chủ!', 'warning');
+                    return;
+                }
+            }
+
+            if (googleSheetWebhookUrl) {
+                pushRowToGoogleSheet(entryData);
+            }
+
+            document.getElementById('fin-amount').value = '';
+            document.getElementById('fin-note').value = '';
+            showToast(`Đã lưu ${manualFinanceType === 'expense' ? 'Phiếu Chi' : 'Phiếu Thu'} bởi ${staffName}!`, 'success');
+        }
+
+        function renderFinanceDashboard() {
+            // Cập nhật bộ lọc nhân viên
+            const filterSelect = document.getElementById('fin-filter-staff');
+            const currentFilter = filterSelect.value;
+            const uniqueStaffs = [...new Set(financeLedger.map(e => e.staffName).filter(Boolean))];
+            filterSelect.innerHTML = `<option value="ALL">Tất cả nhân viên (${financeLedger.length})</option>` +
+                uniqueStaffs.map(name => `<option value="${name}" ${name === currentFilter ? 'selected' : ''}>${name}</option>`).join('');
+
+            const filteredEntries = currentFilter === 'ALL'
+                ? financeLedger
+                : financeLedger.filter(e => e.staffName === currentFilter);
+
+            let totalIncome = 0;
+            let incomeCount = 0;
+            let totalExpense = 0;
+            let expenseCount = 0;
+
+            filteredEntries.forEach(item => {
+                if (item.entryType === 'expense') {
+                    totalExpense += (item.total || 0);
+                    expenseCount++;
+                } else {
+                    totalIncome += (item.total || 0);
+                    incomeCount++;
+                }
+            });
+
+            document.getElementById('fin-total-income').textContent = formatCurrency(totalIncome);
+            document.getElementById('fin-income-count').textContent = `${incomeCount} giao dịch thu & hóa đơn`;
+            document.getElementById('fin-total-expense').textContent = formatCurrency(totalExpense);
+            document.getElementById('fin-expense-count').textContent = `${expenseCount} phiếu chi`;
+            document.getElementById('fin-net-balance').textContent = formatCurrency(totalIncome - totalExpense);
+
+            const tbody = document.getElementById('finance-ledger-tbody');
+            if (filteredEntries.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">Chưa có dữ liệu hóa đơn hoặc phiếu thu chi nào.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filteredEntries.map(entry => {
+                const isExpense = entry.entryType === 'expense';
+                const isBill = entry.entryType === 'bill' || !entry.entryType;
+
+                let typeBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Hóa đơn bàn</span>';
+                if (entry.entryType === 'income') {
+                    typeBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800">Phiếu thu</span>';
+                } else if (isExpense) {
+                    typeBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700">Phiếu chi</span>';
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-500 font-mono">
+                            <div>${entry.dateStr || ''}</div>
+                            <div class="text-slate-400">${entry.time || ''}</div>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap">${typeBadge}</td>
+                        <td class="py-3 px-4 text-slate-800 font-medium max-w-xs">${entry.description || `Thanh toán Bàn ${entry.table || ''}`}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-user text-[10px] text-amber-700"></i>
+                                ${entry.staffName || 'Admin'}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap text-right font-bold ${isExpense ? 'text-red-600' : 'text-emerald-700'}">
+                            ${isExpense ? '-' : '+'}${formatCurrency(entry.total || 0)}
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap text-center">
+                            ${entry.syncedToSheet
+                                ? '<span class="text-emerald-600 text-xs font-semibold" title="Đã đẩy lên Google Sheet"><i class="fa-solid fa-cloud-arrow-up"></i> Đã gửi</span>'
+                                : '<button onclick="syncSingleEntryToSheet(\'' + entry.docId + '\')" class="text-xs text-slate-500 hover:text-emerald-700 underline">Đẩy Sheet</button>'
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openSheetConfigModal() {
+            document.getElementById('google-sheet-webhook-input').value = googleSheetWebhookUrl;
+            document.getElementById('sheet-config-modal').classList.remove('hidden');
+        }
+
+        function closeSheetConfigModal() {
+            document.getElementById('sheet-config-modal').classList.add('hidden');
+        }
+
+        function updateSheetStatusUI() {
+            const label = document.getElementById('sheet-status-label');
+            if (!label) return;
+            if (googleSheetWebhookUrl) {
+                label.innerHTML = 'Đã Kết Nối Sheet <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block ml-1"></span>';
+            } else {
+                label.textContent = 'Kết Nối Google Sheet';
+            }
+        }
+
+        async function saveGoogleSheetWebhook() {
+            const url = document.getElementById('google-sheet-webhook-input').value.trim();
+            googleSheetWebhookUrl = url;
+            updateSheetStatusUI();
+
+            if (db && currentUser) {
+                try {
+                    const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'cafe_settings', 'google_sheet');
+                    await setDoc(settingsDoc, { webhookUrl: url, updatedAt: Date.now() });
+                } catch (e) {
+                    console.error("Lỗi lưu cấu hình Sheet:", e);
+                }
+            }
+            closeSheetConfigModal();
+            if (url) {
+                showToast('Đã lưu link! Đang đồng bộ tài khoản từ Google Sheet...', 'info');
+                await fetchAccountsFromGoogleSheet(false);
+            } else {
+                staffAccounts = [...DEFAULT_STAFF_ACCOUNTS];
+                isAccountsFromSheet = false;
+                renderLoginAccountHints();
+                showToast('Đã ngắt kết nối Google Sheet', 'info');
+            }
+        }
+
+        function copyAppsScriptCode() {
+            const codeText = document.getElementById('apps-script-code-block').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = codeText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Đã copy mã Google Apps Script! Hãy dán vào trình soạn thảo Apps Script.', 'success');
+        }
+
+        async function pushRowToGoogleSheet(entry) {
+            if (!googleSheetWebhookUrl) return;
+            try {
+                await fetch(googleSheetWebhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        ngay: entry.dateStr,
+                        gio: entry.time,
+                        loai: entry.entryType === 'expense' ? 'Chi tiền' : (entry.entryType === 'income' ? 'Thu khác' : 'Hóa đơn bán hàng'),
+                        noi_dung: entry.description,
+                        nhan_vien: entry.staffName,
+                        so_tien: entry.entryType === 'expense' ? -entry.total : entry.total
+                    })
+                });
+            } catch (e) {
+                console.error("Lỗi đẩy dữ liệu sang Google Sheet:", e);
+            }
+        }
+
+        async function syncSingleEntryToSheet(docId) {
+            if (!googleSheetWebhookUrl) {
+                openSheetConfigModal();
+                showToast('Vui lòng nhập link Google Sheet trước khi đẩy dữ liệu!', 'info');
+                return;
+            }
+            const entry = financeLedger.find(e => e.docId === docId);
+            if (!entry) return;
+
+            await pushRowToGoogleSheet(entry);
+            if (db && currentUser && docId) {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'cafe_bills', docId);
+                await updateDoc(docRef, { syncedToSheet: true });
+            }
+            showToast('Đã gửi dòng dữ liệu sang Google Sheet!', 'success');
+        }
+
+        function exportFinanceToCSV() {
+            if (financeLedger.length === 0) {
+                showToast('Chưa có dữ liệu thu chi để xuất file!', 'warning');
+                return;
+            }
+
+            // Thêm BOM UTF-8 để mở trực tiếp trên Google Sheet / Excel không bị lỗi font tiếng Việt
+            let csvContent = '\uFEFFNgày,Giờ,Loại Giao Dịch,Nội Dung Chi Tiết,Nhân Viên Thu/Chi,Số Tiền (VNĐ)\n';
+
+            financeLedger.forEach(row => {
+                const typeText = row.entryType === 'expense' ? 'Phiếu Chi' : (row.entryType === 'income' ? 'Phiếu Thu' : 'Hóa Đơn Bàn');
+                const safeDesc = `"${(row.description || '').replace(/"/g, '""')}"`;
+                const safeStaff = `"${(row.staffName || 'Admin').replace(/"/g, '""')}"`;
+                const signedAmount = row.entryType === 'expense' ? -(row.total || 0) : (row.total || 0);
+                csvContent += `${row.dateStr || ''},${row.time || ''},${typeText},${safeDesc},${safeStaff},${signedAmount}\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `So_Thu_Chi_Moc_Tra_${new Date().toISOString().slice(0, 10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Đã tải file CSV! Bạn có thể mở thẳng bằng Google Sheet.', 'success');
+        }
+
+        // 11. TRÌNH TẠO MÃ QR TỰ ĐỘNG CHO 10 BÀN
         function renderQRCodes() {
             const grid = document.getElementById('qr-codes-grid');
-            grid.innerHTML = '';
-
-            // Lấy URL gốc hiện tại
             const baseUrl = window.location.href.split('?')[0];
 
+            grid.innerHTML = '';
             for (let i = 1; i <= TOTAL_TABLES; i++) {
                 const tableLabel = i < 10 ? '0' + i : i;
-                const qrUrl = `${baseUrl}?table=${i}`;
+                const tableUrl = `${baseUrl}?table=${i}`;
 
                 const card = document.createElement('div');
-                card.className = 'bg-white rounded-2xl border-2 border-slate-200 p-5 flex flex-col items-center text-center shadow-sm';
+                card.className = 'bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center shadow-sm';
                 card.innerHTML = `
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full mb-2">Mộc Trà & Coffee</span>
-                    <h3 class="text-2xl font-black text-slate-900 mb-3">BÀN ${tableLabel}</h3>
-                    <div id="qr-canvas-${i}" class="p-2 bg-white border border-slate-100 rounded-xl shadow-inner mb-3"></div>
-                    <p class="text-xs font-medium text-slate-600">Quét mã QR bằng Camera hoặc Zalo để gọi món tại bàn</p>
-                    <button onclick="simulateScanQR(${i})" class="mt-3 text-xs text-amber-700 hover:text-amber-900 font-semibold underline no-print">
-                        Thử mở link bàn ${tableLabel} →
-                    </button>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Mộc Trà & Coffee</span>
+                    <h4 class="font-bold text-lg text-slate-900 mt-0.5 mb-3">BÀN SỐ ${tableLabel}</h4>
+                    <div id="qr-canvas-${i}" class="p-2 bg-white border border-slate-100 rounded-xl shadow-inner mb-3 flex items-center justify-center"></div>
+                    <p class="text-[11px] text-slate-500">Quét mã bằng Camera hoặc Zalo để gọi món tại bàn</p>
                 `;
                 grid.appendChild(card);
 
-                // Tạo mã QR thực tế bằng thư viện QRCodeJS
                 new QRCode(document.getElementById(`qr-canvas-${i}`), {
-                    text: qrUrl,
+                    text: tableUrl,
                     width: 140,
                     height: 140,
                     colorDark: "#1e293b",
                     colorLight: "#ffffff",
-                    correctLevel: QRCode.CorrectLevel.M
+                    correctLevel: QRCode.CorrectLevel.H
                 });
             }
         }
 
-        function simulateScanQR(tableNum) {
-            changeCustomerTable(tableNum);
-            document.getElementById('table-selector').value = tableNum;
-            switchMode('customer');
+        function copyCounterDirectLink() {
+            const baseUrl = window.location.href.split('?')[0];
+            const counterUrl = `${baseUrl}?role=counter`;
+            const tempInput = document.createElement('input');
+            tempInput.value = counterUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Đã copy đường dẫn mở thẳng trang Quầy Thu Ngân!', 'success');
         }
 
-        // KHỞI CHẠY ỨNG DỤNG KHI TẢI TRANG
+        // Gắn các hàm ra phạm vi toàn cục (window) để gọi từ HTML onclick
+        Object.assign(window, {
+            handleSecretLogoTap,
+            openPinModal,
+            closePinModal,
+            fillDemoAccount,
+            verifyStaffLogin,
+            lockStaffMode,
+            switchMode,
+            changeCustomerTable,
+            selectCategory,
+            renderCustomerMenu,
+            addToCart,
+            openCartModal,
+            closeCartModal,
+            updateCartItemQty,
+            updateCartItemNote,
+            submitOrderToCounter,
+            enableCounterAudio,
+            selectCounterTable,
+            updateOrderStatus,
+            quickOrderForTable,
+            openReceiptModal,
+            closeReceiptModal,
+            completeTablePayment,
+            setFinanceFormType,
+            addManualFinanceEntry,
+            renderFinanceDashboard,
+            openSheetConfigModal,
+            closeSheetConfigModal,
+            saveGoogleSheetWebhook,
+            copyAppsScriptCode,
+            refreshAccountsFromSheet,
+            syncSingleEntryToSheet,
+            exportFinanceToCSV,
+            copyCounterDirectLink
+        });
+
+        // Khởi chạy ứng dụng khi tải trang xong
         window.addEventListener('DOMContentLoaded', () => {
-            initTablesData();
             initCustomerView();
-            updateCounterBadge();
+            initCloudSync();
         });
     </script>
 </body>
