@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minimal — Chọn Ảnh & Lọc File Chuyên Nghiệp</title>
+    <title>Minimal Atelier — Curated Photo & Video Delivery</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
@@ -18,16 +18,24 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
-                        studio: {
-                            950: '#09090b',
-                            900: '#121215',
-                            850: '#18181c',
-                            800: '#27272a',
-                            700: '#3f3f46',
+                        obsidian: {
+                            950: '#060608',
+                            900: '#0d0d11',
+                            850: '#131318',
+                            800: '#1c1c24',
+                            700: '#2a2a35',
+                        },
+                        champagne: {
+                            200: '#faeccd',
+                            300: '#f2d59b',
+                            400: '#e2b866',
+                            500: '#cf9d3e',
+                            600: '#ad7d26',
                         }
                     }
                 }
@@ -36,352 +44,429 @@
     </script>
 
     <style>
+        :root {
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
         html, body {
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
+            background-color: #060608;
         }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #121215; }
-        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(226, 184, 102, 0.45); }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         .safe-bottom {
-            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+            padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
         }
 
-        .glass-panel {
-            background: rgba(24, 24, 28, 0.84);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .studio-atmosphere {
+            background-color: #060608;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(207, 157, 62, 0.11), transparent),
+                radial-gradient(circle at 88% 22%, rgba(255, 255, 255, 0.025), transparent 35%);
         }
 
+        .pro-surface {
+            background: linear-gradient(180deg, rgba(21, 21, 27, 0.85) 0%, rgba(13, 13, 17, 0.94) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.075);
+            box-shadow:
+                0 24px 48px -18px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .pro-subcard {
+            background: rgba(8, 8, 11, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+        }
+
+        .pro-input {
+            background: rgba(6, 6, 8, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: border-color 0.2s var(--ease-out-expo), box-shadow 0.2s var(--ease-out-expo), background-color 0.2s;
+        }
+        .pro-input:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+        .pro-input:focus {
+            border-color: #e2b866;
+            box-shadow: 0 0 0 3px rgba(207, 157, 62, 0.14);
+            background: #09090c;
+        }
+
+        .pro-btn-primary {
+            background: linear-gradient(135deg, #f3d79e 0%, #d6a547 52%, #be8b2d 100%);
+            color: #08080a;
+            box-shadow:
+                0 10px 25px -6px rgba(207, 157, 62, 0.42),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.55);
+            transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s var(--ease-out-expo), filter 0.22s;
+        }
+        .pro-btn-primary:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1.5px);
+            box-shadow:
+                0 14px 30px -6px rgba(207, 157, 62, 0.55),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+        }
+        .pro-btn-primary:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        .photo-card {
+            transition: transform 0.35s var(--ease-out-expo), border-color 0.3s, box-shadow 0.35s;
+        }
         .photo-card-img {
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.75s var(--ease-out-expo);
         }
         @media (hover: hover) {
+            .photo-card:hover {
+                transform: translateY(-3px);
+            }
             .photo-card:hover .photo-card-img {
-                transform: scale(1.04);
+                transform: scale(1.045);
             }
         }
 
         @keyframes pulseHeart {
             0% { transform: scale(1); }
-            50% { transform: scale(1.3); }
+            45% { transform: scale(1.34); }
             100% { transform: scale(1); }
         }
         .animate-heart {
-            animation: pulseHeart 0.28s ease-in-out;
+            animation: pulseHeart 0.32s var(--ease-out-expo);
         }
     </style>
 </head>
-<body class="bg-studio-950 text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+<body class="studio-atmosphere text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-champagne-500/30 selection:text-champagne-200">
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+    <!-- Toast Notification Stack -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- Top Navigation Header -->
-    <header id="main-header" class="sticky top-0 z-40 glass-panel border-b border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <!-- Brand Logo -->
+    <!-- Top Navigation Bar -->
+    <header id="main-header" class="sticky top-0 z-40 bg-obsidian-950/85 backdrop-blur-2xl border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-[68px] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <!-- Brand Identity -->
             <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('creator')">
-                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
-                        <i data-lucide="aperture" class="w-4 h-4 sm:w-5 sm:h-5 text-zinc-950 stroke-[2.5]"></i>
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('creator')">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-champagne-300 via-champagne-500 to-champagne-600 p-[1px] shadow-lg shadow-champagne-500/15 group-hover:shadow-champagne-500/30 transition-shadow">
+                        <div class="w-full h-full rounded-[11px] bg-obsidian-950 flex items-center justify-center">
+                            <i data-lucide="aperture" class="w-4 h-4 text-champagne-400 stroke-[2]"></i>
+                        </div>
                     </div>
-                    <div>
-                        <span class="font-bold text-base sm:text-lg tracking-tight text-white">Minimal</span>
-                        <span class="inline-block text-[11px] sm:text-xs text-zinc-400 ml-1.5 sm:ml-2 px-2 py-0.5 rounded-full bg-zinc-800/90 border border-zinc-700/60">Photo Delivery</span>
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-serif font-semibold text-xl sm:text-2xl tracking-wide text-white">Minimal</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-champagne-300 font-semibold px-2.5 py-0.5 rounded-full bg-champagne-500/10 border border-champagne-400/25">Atelier</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Navigation Mode Tabs (Full width equal grid on mobile) -->
-            <nav id="studio-nav-tabs" class="grid grid-cols-3 sm:flex items-center bg-studio-900/95 p-1 rounded-xl border border-zinc-800 w-full sm:w-auto gap-1 sm:gap-0">
-                <button type="button" onclick="switchTab('creator')" id="nav-tab-creator" class="nav-tab-btn px-2 sm:px-4 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap bg-amber-500 text-zinc-950 shadow-sm">
+            <!-- Segmented Control Navigation (3 Clean Tabs) -->
+            <nav id="studio-nav-tabs" class="grid grid-cols-3 sm:flex items-center bg-obsidian-900/95 p-1 rounded-xl border border-white/[0.07] w-full sm:w-auto gap-1 shadow-inner">
+                <button type="button" onclick="switchTab('creator')" id="nav-tab-creator" class="nav-tab-btn px-2.5 sm:px-4 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap bg-champagne-500 text-obsidian-950 shadow-sm">
                     <i data-lucide="link" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="sm:hidden">1. Tạo Link</span>
                     <span class="hidden sm:inline">1. Tạo Link Chọn Ảnh</span>
                 </button>
-                <button type="button" onclick="switchTab('client')" id="nav-tab-client" class="nav-tab-btn px-2 sm:px-4 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap text-zinc-400 hover:text-white">
+                <button type="button" onclick="switchTab('client')" id="nav-tab-client" class="nav-tab-btn px-2.5 sm:px-4 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap text-zinc-400 hover:text-white">
                     <i data-lucide="images" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span class="sm:hidden">2. Chọn Ảnh</span>
+                    <span class="sm:hidden">2. Khách Xem</span>
                     <span class="hidden sm:inline">2. Giao Diện Khách</span>
                 </button>
-                <button type="button" onclick="switchTab('filter')" id="nav-tab-filter" class="nav-tab-btn px-2 sm:px-4 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap text-zinc-400 hover:text-white">
+                <button type="button" onclick="switchTab('filter')" id="nav-tab-filter" class="nav-tab-btn px-2.5 sm:px-4 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap text-zinc-400 hover:text-white">
                     <i data-lucide="folder-sync" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span class="sm:hidden">3. Lọc File</span>
-                    <span class="hidden sm:inline">3. Công cụ Lọc ảnh</span>
+                    <span class="sm:hidden">3. Lọc Ảnh</span>
+                    <span class="hidden sm:inline">3. Công Cụ Lọc Ảnh</span>
                 </button>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content Area -->
+    <!-- Main Content Workspace -->
     <main class="flex-1 w-full">
 
         <!-- ========================================================= -->
-        <!-- TAB 1: STUDIO CREATOR (TẠO TRANG CHỌN ẢNH & QR)           -->
+        <!-- TAB 1: STUDIO CREATOR (TẠO LINK CHỌN ẢNH & VIDEO)         -->
         <!-- ========================================================= -->
-        <section id="view-creator" class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-10">
-            <!-- Hero Workflow Banner -->
-            <div class="mb-5 sm:mb-8 rounded-2xl bg-gradient-to-r from-studio-900 via-studio-850 to-studio-900 border border-zinc-800/90 p-4 sm:p-6">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
-                    <div>
-                        <h1 class="text-lg sm:text-2xl font-bold text-white tracking-tight">Tạo Trang Chọn Ảnh Cho Khách Hàng</h1>
-                        <p class="text-xs sm:text-sm text-zinc-400 mt-1">Hỗ trợ tự động nhận diện thư mục con thành các Tab bối cảnh riêng biệt cho khách dễ chọn.</p>
+        <section id="view-creator" class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+
+            <!-- Bento Header & Workflow Strip -->
+            <div class="pro-surface rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-72 h-72 bg-champagne-500/[0.07] rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-champagne-400 font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-champagne-400"></span>
+                            <span>Studio Delivery System</span>
+                        </div>
+                        <h1 class="font-serif text-2xl sm:text-4xl font-semibold text-white tracking-tight">Giao Ảnh & Duyệt Video Trực Tuyến</h1>
+                        <p class="text-xs sm:text-sm text-zinc-400 max-w-2xl leading-relaxed">Chỉ cần 1 link thư mục Google Drive — hệ thống tự động hiển thị cả bộ sưu tập ảnh lẫn trình phát & ghi chú góp ý video cho khách hàng.</p>
                     </div>
-                    <div class="flex">
-                        <button type="button" onclick="loadDemoGallery()" class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
-                            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
-                            <span>Dùng thử Demo (3 Folder mẫu)</span>
+
+                    <div class="flex shrink-0">
+                        <button type="button" onclick="loadDemoGallery()" class="w-full sm:w-auto justify-center px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-champagne-400/35 text-champagne-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 shadow-sm">
+                            <i data-lucide="play" class="w-3.5 h-3.5 fill-champagne-400 text-champagne-400 shrink-0"></i>
+                            <span>Xem Trang Khách Mẫu (Ảnh + Video)</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 3-Step Mini Guide -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5 pt-5 border-t border-zinc-800/80 text-xs">
-                    <div class="flex items-start gap-2.5 text-zinc-300">
-                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                        <span>Bật quyền <strong>"Bất kỳ ai có đường liên kết đều có thể xem"</strong> cho thư mục Drive (có thể chia nhiều folder con bên trong).</span>
+                <!-- 3-Step Bento Pills -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/[0.06] relative z-10">
+                    <div class="pro-subcard rounded-2xl p-3.5 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-lg bg-champagne-500/15 border border-champagne-400/30 text-champagne-300 font-mono text-[11px] font-semibold flex items-center justify-center shrink-0">01</span>
+                        <p class="text-xs text-zinc-400 leading-relaxed">Bật quyền <strong class="text-zinc-200 font-medium">Xem công khai</strong> cho thư mục Drive (có thể chứa ảnh, video hoặc nhiều folder con).</p>
                     </div>
-                    <div class="flex items-start gap-2.5 text-zinc-300">
-                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                        <span>Dán link thư mục tổng, đặt giới hạn số ảnh và gửi Link/QR cho khách qua Zalo.</span>
+                    <div class="pro-subcard rounded-2xl p-3.5 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-lg bg-champagne-500/15 border border-champagne-400/30 text-champagne-300 font-mono text-[11px] font-semibold flex items-center justify-center shrink-0">02</span>
+                        <p class="text-xs text-zinc-400 leading-relaxed">Dán link thư mục và gửi <strong class="text-zinc-200 font-medium">Link / Mã QR</strong> để khách chọn ảnh & góp ý video ngay trên một trang.</p>
                     </div>
-                    <div class="flex items-start gap-2.5 text-zinc-300">
-                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-                        <span>Nhận danh sách tên ảnh khách chọn &rarr; mở tab <strong>Công cụ Lọc ảnh</strong> trên Chrome/Edge để chép file gốc.</span>
+                    <div class="pro-subcard rounded-2xl p-3.5 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-lg bg-champagne-500/15 border border-champagne-400/30 text-champagne-300 font-mono text-[11px] font-semibold flex items-center justify-center shrink-0">03</span>
+                        <p class="text-xs text-zinc-400 leading-relaxed">Khách gửi lại <strong class="text-zinc-200 font-medium">Link Kèm Note</strong> để Editor mở lên xem trực tiếp hoặc dùng tab Lọc Ảnh chép file gốc.</p>
                     </div>
                 </div>
             </div>
 
+            <!-- Main 12-Column Asymmetric Bento Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Left Form Configuration -->
-                <div class="lg:col-span-7 glass-panel rounded-2xl p-5 sm:p-7 space-y-5">
-                    <h2 class="text-base font-semibold text-white flex items-center gap-2">
-                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-amber-400"></i>
-                        <span>Cấu Hình Album & Tùy Chọn</span>
-                    </h2>
 
-                    <!-- Album Name & Studio Name -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Tên Album (Tự lấy tên folder nếu trống)</label>
-                            <input type="text" id="cfg-album-title" placeholder="Để trống = lấy tên folder Drive"
-                                class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Tên Studio / Nhiếp Ảnh Gia</label>
-                            <input type="text" id="cfg-studio-name" placeholder="VD: Minimal Studio"
-                                class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
-                        </div>
+                <!-- Left 7 Cols: Configuration Form -->
+                <div class="lg:col-span-7 pro-surface rounded-3xl p-5 sm:p-8 space-y-6">
+                    <div class="flex items-center justify-between border-b border-white/[0.06] pb-4">
+                        <h2 class="text-xs uppercase tracking-[0.16em] font-semibold text-zinc-200 flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-champagne-400"></i>
+                            <span>Thông Tin & Cấu Hình Dự Án</span>
+                        </h2>
+                        <!-- <span class="text-[11px] font-mono text-zinc-500">Zero-Server Architecture</span> -->
                     </div>
 
-                    <!-- Google Drive Folder Link -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label class="block text-xs font-medium text-zinc-400">Link Thư Mục Google Drive (Quyền Xem Công Khai) *</label>
+                    <!-- Primary Input: Google Drive Link -->
+                    <div class="pro-subcard rounded-2xl p-4 space-y-2.5 border-champagne-500/20">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+                                <span>Link Thư Mục Google Drive (Ảnh & Video)</span>
+                                <span class="text-champagne-400">*</span>
+                            </label>
                             <span id="drive-check-badge" class="text-[11px] font-medium text-zinc-500">Chưa kiểm tra</span>
                         </div>
                         <div class="relative">
                             <input type="url" id="cfg-drive-link" oninput="debouncedCheckDriveLink()" placeholder="https://drive.google.com/drive/folders/1aBcDeFgHiJkLmNoPqRsTuVwXyZ..."
-                                class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
-                            <i data-lucide="folder-open" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-3"></i>
+                                class="w-full pro-input rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-zinc-600 outline-none">
+                            <i data-lucide="folder-open" class="w-4 h-4 text-champagne-400 absolute left-3.5 top-3.5"></i>
                         </div>
-                        <p class="text-[11px] text-zinc-500 mt-1.5">Hỗ trợ thư mục phẳng hoặc thư mục chứa nhiều thư mục con (VD: 01. Lễ Gia Tiên, 02. Ngoại Cảnh...).</p>
+                        <p class="text-[11px] text-zinc-500">Tự động nhận diện các thư mục con và tách riêng khu vực Video nếu thư mục Drive có chứa file video.</p>
                     </div>
 
-                    <!-- Max Limit & Password -->
+                    <!-- Album & Studio Metadata -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Số lượng ảnh gói chụp (Trống = Không giới hạn)</label>
-                            <input type="number" id="cfg-max-select" value="" min="0" max="5000" placeholder="Để trống = Không giới hạn"
-                                class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
+                            <label class="block text-xs font-medium text-zinc-300 mb-2">Tên Bộ Ảnh / Dự Án</label>
+                            <input type="text" id="cfg-album-title" placeholder="Trống = tự lấy tên folder Drive"
+                                class="w-full pro-input rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Mật khẩu mở album (Tùy chọn)</label>
-                            <input type="text" id="cfg-password" placeholder="Để trống nếu không cần khóa"
-                                class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition">
+                            <label class="block text-xs font-medium text-zinc-300 mb-2">Tên Studio / Nhiếp Ảnh Gia</label>
+                            <input type="text" id="cfg-studio-name" placeholder="VD: Minimal Studio"
+                                class="w-full pro-input rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none">
                         </div>
                     </div>
 
-                    <!-- Client Permissions -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                        <label class="flex items-center gap-3 p-3 rounded-xl bg-studio-950/80 border border-zinc-800/90 cursor-pointer hover:border-zinc-700 transition">
-                            <input type="checkbox" id="cfg-allow-download" checked class="w-4 h-4 accent-amber-500 rounded">
+                    <!-- Package Quota & Security -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-300 mb-2">Số lượng ảnh trong gói</label>
+                            <input type="number" id="cfg-max-select" value="" min="0" max="5000" placeholder="Trống = Không giới hạn"
+                                class="w-full pro-input rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-300 mb-2">Mật khẩu album (Tùy chọn)</label>
+                            <input type="text" id="cfg-password" placeholder="Trống = Mở tự do"
+                                class="w-full pro-input rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Client Permissions Toggle Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="pro-subcard flex items-center gap-3 p-3.5 rounded-2xl cursor-pointer hover:border-champagne-400/35 transition">
+                            <input type="checkbox" id="cfg-allow-download" checked class="w-4 h-4 accent-amber-400 rounded">
                             <div>
-                                <span class="block text-xs font-medium text-zinc-200">Cho phép khách tải ảnh</span>
-                                <span class="block text-[11px] text-zinc-500">Hiện nút tải từng ảnh & tải ảnh đã chọn</span>
+                                <span class="block text-xs font-semibold text-zinc-200">Cho phép tải file gốc</span>
+                                <span class="block text-[11px] text-zinc-500">Hiện nút tải trực tiếp trên ảnh & video</span>
                             </div>
                         </label>
-                        <label class="flex items-center gap-3 p-3 rounded-xl bg-studio-950/80 border border-zinc-800/90 cursor-pointer hover:border-zinc-700 transition">
-                            <input type="checkbox" id="cfg-show-filename" checked class="w-4 h-4 accent-amber-500 rounded">
+                        <label class="pro-subcard flex items-center gap-3 p-3.5 rounded-2xl cursor-pointer hover:border-champagne-400/35 transition">
+                            <input type="checkbox" id="cfg-show-filename" checked class="w-4 h-4 accent-amber-400 rounded">
                             <div>
-                                <span class="block text-xs font-medium text-zinc-200">Hiển thị mã số / tên file</span>
+                                <span class="block text-xs font-semibold text-zinc-200">Hiển thị mã số file</span>
                                 <span class="block text-[11px] text-zinc-500">Giúp khách đọc mã ảnh dễ dàng</span>
                             </div>
                         </label>
                     </div>
 
-                    <!-- Note to Client -->
+                    <!-- Welcome Message -->
                     <div>
-                        <label class="block text-xs font-medium text-zinc-400 mb-1.5">Lời nhắn gửi khách hàng</label>
-                        <textarea id="cfg-note" rows="2" placeholder="VD: Anh/chị bấm vào biểu tượng trái tim để chọn ảnh chỉnh sửa, sau đó bấm Gửi Danh Sách nhé!"
-                            class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500 rounded-xl px-3.5 py-2 text-sm text-white placeholder-zinc-600 outline-none transition"></textarea>
+                        <label class="block text-xs font-medium text-zinc-300 mb-2">Lời nhắn gửi khách hàng</label>
+                        <textarea id="cfg-note" rows="2" placeholder="VD: Anh/chị thả tim chọn ảnh chỉnh sửa và ghi chú góp ý cho video bên dưới, sau đó bấm Hoàn Tất & Gửi nhé!"
+                            class="w-full pro-input rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none"></textarea>
                     </div>
 
-                    <!-- Generate Action Button -->
-                    <div class="pt-2">
-                        <button type="button" id="btn-generate-link" onclick="generateSharePage()"
-                            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.99] text-zinc-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
-                            <i data-lucide="qr-code" class="w-4 h-4 stroke-[2.5]"></i>
-                            <span>Tạo Trang Chọn Ảnh & Xuất Mã QR</span>
-                        </button>
-                    </div>
+                    <!-- Primary Action CTA -->
+                    <button type="button" id="btn-generate-link" onclick="generateSharePage()"
+                        class="w-full py-3.5 px-6 rounded-xl pro-btn-primary font-bold text-sm flex items-center justify-center gap-2.5">
+                        <i data-lucide="qr-code" class="w-4 h-4 stroke-[2.2]"></i>
+                        <span>Tạo Link Giao Diện Khách & Xuất Mã QR</span>
+                    </button>
                 </div>
 
-                <!-- Right Output: Link & QR Code Card -->
-                <div id="share-output-card" class="lg:col-span-5 glass-panel rounded-2xl p-4 sm:p-7 flex flex-col justify-between">
+                <!-- Right 5 Cols: Delivery Card & QR Output -->
+                <div id="share-output-card" class="lg:col-span-5 pro-surface rounded-3xl p-5 sm:p-8 flex flex-col justify-between">
                     <div>
-                        <h2 class="text-base font-semibold text-white flex items-center gap-2 mb-4">
-                            <i data-lucide="share-2" class="w-4 h-4 text-amber-400"></i>
-                            <span>Link & Mã QR Gửi Khách</span>
-                        </h2>
+                        <div class="flex items-center justify-between border-b border-white/[0.06] pb-4 mb-6">
+                            <h2 class="text-xs uppercase tracking-[0.16em] font-semibold text-zinc-200 flex items-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4 text-champagne-400"></i>
+                                <span>Link & Mã QR Gửi Khách</span>
+                            </h2>
+                        </div>
 
-                        <!-- Empty Placeholder State -->
-                        <div id="share-empty-state" class="py-12 px-4 text-center border-2 border-dashed border-zinc-800 rounded-2xl">
-                            <div class="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-3 text-zinc-500">
+                        <!-- Empty State -->
+                        <div id="share-empty-state" class="py-14 px-5 text-center border border-dashed border-white/10 rounded-2xl bg-obsidian-950/50">
+                            <div class="w-14 h-14 rounded-2xl bg-champagne-500/10 border border-champagne-400/20 flex items-center justify-center mx-auto mb-4 text-champagne-400">
                                 <i data-lucide="qr-code" class="w-6 h-6"></i>
                             </div>
-                            <p class="text-sm font-medium text-zinc-300">Chưa tạo trang chọn ảnh</p>
-                            <p class="text-xs text-zinc-500 mt-1 max-w-xs mx-auto">Nhập link thư mục Google Drive bên trái và bấm nút Tạo Trang để nhận link chia sẻ và mã QR.</p>
+                            <p class="font-serif text-xl font-medium text-zinc-200">Chưa có liên kết dự án</p>
+                            <p class="text-xs text-zinc-500 mt-1.5 max-w-xs mx-auto leading-relaxed">Dán link thư mục Google Drive ở cột bên trái và nhấn Tạo Link để nhận đường dẫn gọn trên tên miền chính chủ cùng mã QR.</p>
                         </div>
 
                         <!-- Generated Output State -->
                         <div id="share-result-state" class="hidden space-y-5">
-                            <!-- QR Code Display Box -->
-                            <div class="bg-white p-4 rounded-2xl w-fit mx-auto shadow-xl">
+                            <div class="p-4 rounded-2xl bg-white w-fit mx-auto shadow-2xl ring-4 ring-champagne-400/20">
                                 <div id="qrcode-canvas" class="flex items-center justify-center"></div>
                             </div>
-                            <p class="text-center text-xs text-zinc-400">Khách hàng quét mã QR bằng Camera hoặc Zalo để mở album trên điện thoại</p>
+                            <p class="text-center text-xs text-zinc-400">Khách hàng quét mã bằng Camera hoặc Zalo để mở trang xem ảnh & video</p>
 
-                            <!-- Generated URL Input -->
                             <div>
                                 <div class="flex items-center justify-between mb-1.5">
-                                    <label class="block text-xs font-medium text-zinc-400">Đường dẫn gửi khách hàng:</label>
+                                    <label class="block text-xs font-medium text-zinc-400">Đường dẫn gửi khách:</label>
                                     <span id="short-link-badge" class="text-[11px] font-medium text-emerald-400">Đã nén gọn</span>
                                 </div>
-                                <div class="flex items-center gap-1.5">
+                                <div class="flex items-center gap-2">
                                     <input type="text" id="generated-share-url" readonly
-                                        class="w-full bg-studio-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs font-mono text-amber-300 outline-none">
-                                    <button type="button" onclick="copyShareUrl()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition shrink-0 flex items-center gap-1.5">
+                                        class="w-full pro-input rounded-xl px-3.5 py-2.5 text-xs font-mono text-champagne-300 outline-none">
+                                    <button type="button" onclick="copyShareUrl()" class="px-4 py-2.5 rounded-xl pro-btn-primary text-xs font-bold shrink-0 flex items-center gap-1.5">
                                         <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                                         <span>Copy</span>
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- Action Buttons -->
                             <div class="grid grid-cols-2 gap-3 pt-1">
-                                <button type="button" onclick="downloadQRCode()" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <button type="button" onclick="downloadQRCode()" class="py-2.5 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-medium transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="download" class="w-3.5 h-3.5 text-champagne-400"></i>
                                     <span>Tải ảnh QR</span>
                                 </button>
-                                <button type="button" onclick="previewClientGallery()" class="py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                                    <span>Mở thử trang khách</span>
+                                <button type="button" onclick="previewClientGallery()" class="py-2.5 px-3 rounded-xl bg-champagne-500/15 hover:bg-champagne-500/25 border border-champagne-400/35 text-champagne-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                    <span>Mở trang khách</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Storage Tip -->
-                    <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-start gap-2.5 text-[11px] text-zinc-400">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                        <span>Toàn bộ cấu hình album được đóng gói an toàn trong URL chia sẻ — không tốn dung lượng máy chủ và hoạt động 100% trên hosting tĩnh.</span>
+                    <div class="mt-6 pt-4 border-t border-white/[0.06] flex items-start gap-2.5 text-[11px] text-zinc-500 leading-relaxed">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-champagne-400/80 shrink-0 mt-0.5"></i>
+                        <span>Toàn bộ thông số được đóng gói an toàn ngay trên URL — tải tức thì, bảo mật cao và không phát sinh chi phí lưu trữ.</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 2: CLIENT GALLERY (GIAO DIỆN CHỌN & TẢI ẢNH CHO KHÁCH)  -->
+        <!-- TAB 2: GIAO DIỆN KHÁCH (CHỌN ẢNH + XEM & FEEDBACK VIDEO)  -->
         <!-- ========================================================= -->
-        <section id="view-client" class="hidden pb-28 sm:pb-24">
-            <!-- Password Gate Overlay (If Album Protected) -->
-            <div id="client-password-gate" class="hidden max-w-md mx-auto px-4 py-12 sm:py-16">
-                <div class="glass-panel rounded-2xl p-6 sm:p-8 text-center space-y-4">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto">
+        <section id="view-client" class="hidden pb-32">
+            <!-- Password Gate -->
+            <div id="client-password-gate" class="hidden max-w-md mx-auto px-4 py-16 sm:py-24">
+                <div class="pro-surface rounded-3xl p-7 sm:p-9 text-center space-y-5">
+                    <div class="w-14 h-14 rounded-2xl bg-champagne-500/10 border border-champagne-400/30 text-champagne-400 flex items-center justify-center mx-auto">
                         <i data-lucide="lock" class="w-6 h-6"></i>
                     </div>
-                    <h2 class="text-lg font-bold text-white">Album Được Bảo Vệ</h2>
-                    <p class="text-xs text-zinc-400">Vui lòng nhập mật khẩu do Studio cung cấp để xem và chọn ảnh.</p>
-                    <input type="password" id="client-password-input" onkeydown="if(event.key==='Enter') unlockClientAlbum()" placeholder="Nhập mật khẩu album..."
-                        class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500 rounded-xl px-4 py-3 text-base sm:text-sm text-center text-white outline-none">
-                    <button type="button" onclick="unlockClientAlbum()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
-                        Mở Khóa Album
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-champagne-400 font-semibold">Private Delivery</span>
+                        <h2 class="font-serif text-2xl font-semibold text-white mt-1">Dự Án Được Bảo Vệ</h2>
+                        <p class="text-xs text-zinc-400 mt-1.5">Vui lòng nhập mật khẩu do Studio cung cấp để mở xem ảnh và video.</p>
+                    </div>
+                    <input type="password" id="client-password-input" onkeydown="if(event.key==='Enter') unlockClientAlbum()" placeholder="••••••"
+                        class="w-full pro-input rounded-xl px-4 py-3.5 text-base sm:text-sm text-center tracking-widest text-white outline-none">
+                    <button type="button" onclick="unlockClientAlbum()" class="w-full py-3.5 rounded-xl pro-btn-primary font-bold text-sm">
+                        Mở Khóa Dự Án
                     </button>
                 </div>
             </div>
 
-            <!-- Main Client Gallery Container -->
+            <!-- Main Client Gallery & Video Workspace -->
             <div id="client-gallery-main">
-                <!-- Album Header Banner -->
-                <div class="bg-studio-900/70 border-b border-zinc-800/80">
-                    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
-                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
-                            <div>
-                                <div class="flex items-center gap-2 text-xs font-medium text-amber-400 mb-1">
-                                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                <!-- Editorial Hero Header -->
+                <div class="border-b border-white/[0.06] bg-gradient-to-b from-obsidian-900/90 to-transparent">
+                    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-5 sm:pt-12 sm:pb-7">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] font-semibold text-champagne-400">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-champagne-400"></span>
                                     <span id="gallery-studio-name">Minimal Studio</span>
                                 </div>
-                                <h1 id="gallery-album-title" class="text-xl sm:text-3xl font-bold text-white tracking-tight">Album Chọn Ảnh</h1>
-                                <p id="gallery-client-note" class="text-xs sm:text-sm text-zinc-400 mt-1.5 max-w-2xl leading-relaxed">Bấm biểu tượng trái tim để chọn những bức ảnh ưng ý nhất, sau đó bấm nút "Hoàn Tất & Gửi" ở thanh công cụ bên dưới.</p>
+                                <h1 id="gallery-album-title" class="font-serif text-3xl sm:text-5xl font-semibold text-white tracking-tight leading-tight">Album Chọn Ảnh</h1>
+                                <p id="gallery-client-note" class="text-xs sm:text-sm text-zinc-400 pt-1 max-w-2xl leading-relaxed">Bấm biểu tượng trái tim trên từng khung hình để chọn ảnh yêu thích, sau đó nhấn "Hoàn Tất & Gửi" bên dưới.</p>
                             </div>
 
-                            <!-- Bulk Download Selected Button -->
-                            <div class="flex items-center gap-2">
-                                <button type="button" id="btn-download-selected" onclick="downloadSelectedPhotos()" class="hidden w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 text-xs font-semibold transition flex items-center gap-2">
-                                    <i data-lucide="download-cloud" class="w-4 h-4 text-amber-400"></i>
+                            <!-- Download Selected Button -->
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" id="btn-download-selected" onclick="downloadSelectedPhotos()" class="hidden w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-medium transition flex items-center gap-2">
+                                    <i data-lucide="download-cloud" class="w-4 h-4 text-champagne-400"></i>
                                     <span>Tải ảnh đã chọn</span>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Folder Sub-Tabs Bar & Filter Controls -->
-                        <div class="mt-4 pt-3.5 border-t border-zinc-800/70 flex flex-col gap-3">
-                            <!-- Folder Sub-Tabs Bar (Horizontal smooth scroll on mobile) -->
+                        <!-- Unified Folder & Video Tabs Bar -->
+                        <div class="mt-6 pt-4 border-t border-white/[0.06] flex flex-col gap-3.5">
+                            <!-- Subfolder Tabs + Video Tab -->
                             <div id="client-folder-tabs-bar" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-3 px-3 sm:mx-0 sm:px-0"></div>
 
-                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
-                                <!-- Status Filter Pills (Full width 3-column on mobile) -->
-                                <div class="grid grid-cols-3 sm:flex items-center gap-1 bg-studio-950 p-1 rounded-xl border border-zinc-800/90 w-full sm:w-fit">
-                                    <button type="button" onclick="setGalleryFilter('all')" id="filter-pill-all" class="filter-pill px-2 sm:px-3 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium bg-zinc-800 text-white transition flex items-center justify-center gap-1 whitespace-nowrap">
+                            <!-- Photo Filter Toolbar -->
+                            <div id="client-photo-toolbar" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                                <div class="grid grid-cols-3 sm:flex items-center gap-1 bg-obsidian-900/90 p-1 rounded-xl border border-white/[0.07] w-full sm:w-fit">
+                                    <button type="button" onclick="setGalleryFilter('all')" id="filter-pill-all" class="filter-pill px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium bg-zinc-800 text-white transition flex items-center justify-center gap-1 whitespace-nowrap">
                                         <span>Tất cả (<span id="count-all">0</span>)</span>
                                     </button>
-                                    <button type="button" onclick="setGalleryFilter('selected')" id="filter-pill-selected" class="filter-pill px-2 sm:px-3 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium text-zinc-400 hover:text-white transition flex items-center justify-center gap-1 whitespace-nowrap">
+                                    <button type="button" onclick="setGalleryFilter('selected')" id="filter-pill-selected" class="filter-pill px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                                         <i data-lucide="heart" class="w-3 h-3 text-rose-500 fill-rose-500 shrink-0"></i>
                                         <span>Đã chọn (<span id="count-selected-pill">0</span>)</span>
                                     </button>
-                                    <button type="button" onclick="setGalleryFilter('unselected')" id="filter-pill-unselected" class="filter-pill px-2 sm:px-3 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium text-zinc-400 hover:text-white transition flex items-center justify-center gap-1 whitespace-nowrap">
+                                    <button type="button" onclick="setGalleryFilter('unselected')" id="filter-pill-unselected" class="filter-pill px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium text-zinc-400 hover:text-white transition flex items-center justify-center gap-1 whitespace-nowrap">
                                         <span>Chưa chọn (<span id="count-unselected">0</span>)</span>
                                     </button>
                                 </div>
 
-                                <!-- Search by Filename + Grid Toggle -->
                                 <div class="flex items-center gap-2">
                                     <div class="relative flex-1 sm:w-64">
-                                        <input type="text" id="gallery-search-input" oninput="renderGalleryGrid()" placeholder="Tìm theo mã/tên ảnh..."
-                                            class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500 rounded-xl pl-9 pr-3 py-2.5 sm:py-2 text-xs text-white placeholder-zinc-500 outline-none">
-                                        <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-3 sm:top-2.5"></i>
+                                        <input type="text" id="gallery-search-input" oninput="renderGalleryGrid()" placeholder="Tìm theo mã số ảnh..."
+                                            class="w-full pro-input rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 outline-none">
+                                        <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5"></i>
                                     </div>
-                                    <button type="button" onclick="toggleMobileGridColumns()" id="btn-mobile-cols" title="Đổi số cột hiển thị trên điện thoại"
-                                        class="sm:hidden px-3 py-2.5 rounded-xl bg-studio-950 border border-zinc-800 text-zinc-300 text-xs font-mono shrink-0 flex items-center gap-1">
-                                        <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-amber-400"></i>
+                                    <button type="button" onclick="toggleMobileGridColumns()" id="btn-mobile-cols" title="Đổi số cột hiển thị"
+                                        class="sm:hidden px-3 py-2 rounded-xl bg-obsidian-900 border border-white/[0.08] text-zinc-300 text-xs font-mono shrink-0 flex items-center gap-1.5">
+                                        <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-champagne-400"></i>
                                         <span id="mobile-cols-label">2 cột</span>
                                     </button>
                                 </div>
@@ -390,63 +475,164 @@
                     </div>
                 </div>
 
-                <!-- Loading Spinner State -->
-                <div id="gallery-loading-state" class="hidden max-w-7xl mx-auto px-4 py-20 text-center">
-                    <div class="w-10 h-10 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
-                    <p class="text-sm font-medium text-zinc-300">Đang tải danh sách ảnh & thư mục từ Google Drive...</p>
-                    <p class="text-xs text-zinc-500 mt-1">Vui lòng đợi trong giây lát</p>
+                <!-- Loading Spinner -->
+                <div id="gallery-loading-state" class="hidden max-w-7xl mx-auto px-4 py-24 text-center">
+                    <div class="w-10 h-10 border-2 border-champagne-500/20 border-t-champagne-400 rounded-full animate-spin mx-auto mb-4"></div>
+                    <p class="font-serif text-xl text-zinc-200">Đang tải dữ liệu từ Google Drive...</p>
+                    <p class="text-xs text-zinc-500 mt-1">Đang đồng bộ danh sách ảnh và video</p>
                 </div>
 
-                <!-- Error / Empty Gallery State -->
-                <div id="gallery-error-state" class="hidden max-w-lg mx-auto px-4 py-16 text-center">
-                    <div class="glass-panel rounded-2xl p-6 space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto">
+                <!-- Error / Empty State -->
+                <div id="gallery-error-state" class="hidden max-w-lg mx-auto px-4 py-20 text-center">
+                    <div class="pro-surface rounded-3xl p-7 space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center mx-auto">
                             <i data-lucide="alert-triangle" class="w-6 h-6"></i>
                         </div>
-                        <h3 class="text-base font-bold text-white">Không Thể Tải Thư Mục Ảnh</h3>
-                        <p id="gallery-error-message" class="text-xs text-zinc-400 leading-relaxed">Link thư mục Drive chưa được mở quyền xem công khai hoặc không chứa file ảnh hợp lệ.</p>
-                        <div class="pt-2 flex justify-center gap-2">
-                            <button type="button" onclick="loadDemoGallery()" class="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 text-xs font-bold">Xem Demo Mẫu</button>
-                            <button type="button" onclick="switchTab('creator')" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-200 text-xs font-medium">Quay lại cài đặt</button>
+                        <h3 class="font-serif text-xl font-semibold text-white">Không Thể Tải Thư Mục</h3>
+                        <p id="gallery-error-message" class="text-xs text-zinc-400 leading-relaxed">Link thư mục Drive chưa được mở quyền xem công khai hoặc không chứa file hợp lệ.</p>
+                        <div class="pt-2 flex justify-center gap-2.5">
+                            <button type="button" onclick="loadDemoGallery()" class="px-4 py-2.5 rounded-xl pro-btn-primary text-xs font-bold">Xem Dự Án Mẫu</button>
+                            <button type="button" onclick="switchTab('creator')" class="px-4 py-2.5 rounded-xl bg-white/[0.06] text-zinc-200 text-xs font-medium">Quay lại cài đặt</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Photo Grid -->
-                <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-4 sm:pt-6">
-                    <div id="gallery-photo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-4"></div>
+                <!-- AREA A: PHOTO GRID -->
+                <div id="client-photo-grid-wrapper" class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+                    <div id="gallery-photo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5"></div>
+                </div>
+
+                <!-- AREA B: INTEGRATED VIDEO REVIEW & CLEAN NOTE FEEDBACK -->
+                <div id="client-video-review-wrapper" class="hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-5">
+                    <!-- Banner chế độ Editor xem lại Feedback (Tự hiện khi mở link có kèm note) -->
+                    <div id="editor-review-banner" class="hidden pro-surface rounded-2xl p-4 border border-emerald-500/35 bg-emerald-950/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Chế Độ Editor Xem Feedback</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[10px] font-semibold">Khóa chỉnh sửa nội dung gốc</span>
+                                </div>
+                                <p class="text-xs text-zinc-300 mt-0.5">Toàn bộ yêu cầu chỉnh sửa của khách đã được tải sẵn từ đường link.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="exitEditorReadOnlyMode()" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-zinc-200 shrink-0">
+                            Mở khóa thêm ghi chú mới
+                        </button>
+                    </div>
+
+                    <!-- Video Playlist Bar -->
+                    <div id="video-playlist-bar" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Left 8 Cols: Video Player & Note Composer -->
+                        <div class="lg:col-span-8 pro-surface rounded-3xl overflow-hidden border border-white/[0.08]">
+                            <!-- Player Top Bar -->
+                            <div class="px-4 sm:px-6 py-3.5 border-b border-white/[0.06] flex items-center justify-between gap-2 bg-obsidian-950/70">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
+                                    <span id="active-video-name" class="text-xs sm:text-sm font-mono font-medium text-white truncate">VIDEO.MP4</span>
+                                    <span id="active-video-folder" class="hidden sm:inline-block px-2 py-0.5 rounded bg-white/[0.06] text-[10px] text-zinc-400 truncate"></span>
+                                </div>
+
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <a id="active-video-download" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 hover:text-champagne-300 text-xs font-medium flex items-center gap-1.5 transition" title="Tải video gốc">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                        <span class="hidden sm:inline">Tải video</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Video Viewport -->
+                            <div class="relative aspect-video bg-black flex items-center justify-center">
+                                <video id="studio-video-player" controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-black">
+                                </video>
+                                <iframe id="studio-video-iframe" class="hidden w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                            </div>
+
+                            <!-- Simple Comment Composer (Hidden when Editor is in Read-Only mode) -->
+                            <div id="video-composer-box" class="p-4 sm:p-5 bg-obsidian-900/90 border-t border-white/[0.06] space-y-3">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <span class="text-xs font-medium text-zinc-400 flex items-center gap-1.5">
+                                        <i data-lucide="message-square" class="w-3.5 h-3.5 text-champagne-400"></i>
+                                        <span>Ghi chú góp ý chỉnh sửa cho video này:</span>
+                                    </span>
+                                    <input type="text" id="video-reviewer-name" placeholder="Tên người góp ý (VD: Cô dâu)"
+                                        class="w-full sm:w-56 pro-input rounded-lg px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 outline-none">
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <input type="text" id="video-feedback-input"
+                                        onkeydown="if(event.key==='Enter') addVideoFeedbackComment()"
+                                        placeholder="Nhập nội dung cần chỉnh sửa (VD: Đoạn mở đầu kéo chậm một chút, đổi nhạc nền...)"
+                                        class="flex-1 pro-input rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none">
+                                    <button type="button" onclick="addVideoFeedbackComment()" class="px-4 sm:px-5 py-3 rounded-xl pro-btn-primary font-bold text-xs sm:text-sm shrink-0 flex items-center gap-1.5">
+                                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                        <span>Thêm Note</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right 4 Cols: Feedback Notes List -->
+                        <div class="lg:col-span-4 pro-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3.5">
+                                <div class="flex items-center justify-between border-b border-white/[0.06] pb-3.5">
+                                    <h2 class="text-xs uppercase tracking-[0.14em] font-semibold text-zinc-200 flex items-center gap-2">
+                                        <i data-lucide="message-square-plus" class="w-4 h-4 text-champagne-400"></i>
+                                        <span>Ghi Chú Sửa Video (<span id="video-feedback-count" class="text-champagne-400">0</span>)</span>
+                                    </h2>
+                                    <button type="button" onclick="copyEditorReviewLink()" class="px-2.5 py-1 rounded-lg bg-champagne-500/15 hover:bg-champagne-500/25 border border-champagne-400/30 text-[11px] text-champagne-300 font-semibold flex items-center gap-1">
+                                        <i data-lucide="link" class="w-3 h-3"></i>
+                                        <span>Copy Link Editor</span>
+                                    </button>
+                                </div>
+
+                                <div id="video-feedback-list" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1"></div>
+                            </div>
+
+                            <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-zinc-500">
+                                <span>Gửi link lại cho Studio sau khi ghi chú</span>
+                                <button type="button" id="btn-clear-video-fb" onclick="clearVideoFeedbacks()" class="text-zinc-500 hover:text-rose-400 transition">Xóa note video này</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Sticky Bottom Selection Bar (Mobile Thumb-Friendly + Safe Area) -->
-            <div id="client-bottom-bar" class="fixed bottom-0 inset-x-0 z-40 glass-panel border-t border-zinc-800/90 shadow-2xl safe-bottom">
-                <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3">
-                    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
+            <!-- Floating Dynamic Command Dock (Unified Photo + Video Status) -->
+            <div id="client-bottom-bar" class="fixed bottom-0 inset-x-0 z-40 pointer-events-none safe-bottom px-2.5 sm:px-6 pb-2.5 sm:pb-4">
+                <div class="max-w-3xl mx-auto pointer-events-auto rounded-2xl bg-obsidian-900/92 backdrop-blur-2xl border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.9)] px-3.5 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-center text-rose-400 shrink-0">
                             <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5 fill-rose-500"></i>
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-xs sm:text-base font-bold text-white whitespace-nowrap">
-                                    Đã chọn: <span id="bar-selected-count" class="text-amber-400">0</span><span id="bar-max-limit-text" class="text-zinc-400 font-normal"> ảnh</span>
+                                <span class="text-xs sm:text-sm font-semibold text-white whitespace-nowrap">
+                                    Đã chọn: <span id="bar-selected-count" class="text-champagne-400 font-bold text-sm sm:text-base">0</span><span id="bar-max-limit-text" class="text-zinc-400 font-normal"> ảnh</span>
                                 </span>
-                                <span id="bar-over-limit-badge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-semibold">Vượt gói</span>
+                                <span id="bar-video-fb-badge" class="hidden px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/25 text-sky-300 text-[10px] font-semibold">0 note video</span>
+                                <span id="bar-over-limit-badge" class="hidden px-2 py-0.5 rounded-full bg-champagne-500/20 text-champagne-300 text-[10px] font-semibold">Vượt gói</span>
                             </div>
-                            <div class="w-24 sm:w-48 h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-1.5">
-                                <div id="bar-progress-fill" class="h-full bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-300" style="width: 0%"></div>
+                            <div class="w-24 sm:w-44 h-1 bg-white/10 rounded-full overflow-hidden mt-1.5">
+                                <div id="bar-progress-fill" class="h-full bg-gradient-to-r from-champagne-400 to-rose-500 transition-all duration-300" style="width: 0%"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                        <button type="button" onclick="clearAllSelections()" title="Bỏ chọn hết" class="px-2.5 sm:px-3 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 text-xs font-medium transition">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="clearAllSelections()" title="Bỏ chọn hết ảnh" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-400 hover:text-zinc-200 text-xs font-medium transition">
                             <span class="sm:hidden">Xóa</span>
-                            <span class="hidden sm:inline">Bỏ chọn hết</span>
+                            <span class="hidden sm:inline">Bỏ chọn</span>
                         </button>
-                        <button type="button" onclick="openExportSelectionModal()" class="px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.98] text-zinc-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-1.5 sm:gap-2">
-                            <i data-lucide="send" class="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]"></i>
-                            <span class="sm:hidden">Gửi Danh Sách</span>
-                            <span class="hidden sm:inline">Hoàn Tất & Gửi Danh Sách</span>
+                        <button type="button" onclick="openExportSelectionModal()" class="px-4 sm:px-5 py-2.5 rounded-xl pro-btn-primary font-bold text-xs sm:text-sm flex items-center gap-2">
+                            <i data-lucide="send" class="w-3.5 h-3.5 stroke-[2.2]"></i>
+                            <span class="sm:hidden">Gửi Chọn</span>
+                            <span class="hidden sm:inline">Hoàn Tất & Gửi</span>
                         </button>
                     </div>
                 </div>
@@ -454,105 +640,101 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 3: LOCAL DESKTOP FILE FILTER & COPIER (LỌC & CHÉP FILE) -->
+        <!-- TAB 3: CÔNG CỤ LỌC ẢNH (LOCAL DESKTOP FILE COPIER)        -->
         <!-- ========================================================= -->
-        <section id="view-filter" class="hidden max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-10">
-            <div class="mb-6 rounded-2xl bg-gradient-to-r from-studio-900 via-studio-850 to-studio-900 border border-zinc-800/90 p-5 sm:p-6">
+        <section id="view-filter" class="hidden max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+            <div class="pro-surface rounded-3xl p-5 sm:p-7">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
-                            <i data-lucide="folder-sync" class="w-6 h-6 text-amber-400"></i>
-                            <span>Công Cụ Lọc & Chép File Ảnh Trên Máy Tính</span>
-                        </h1>
-                        <p class="text-sm text-zinc-400 mt-1">Dán danh sách tên ảnh khách gửi &rarr; chọn thư mục gốc trên ổ cứng (tự động khớp cả file JPG lẫn file RAW trùng tên) để chép sang thư mục riêng.</p>
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-champagne-400 font-semibold block mb-1">Post-Production Automation</span>
+                        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-white tracking-tight">Công Cụ Lọc & Chép File Ảnh Trên Máy Tính</h1>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1">Dán danh sách tên ảnh khách gửi &rarr; chọn thư mục gốc trên ổ cứng (tự động khớp cả file JPG lẫn file RAW trùng tên) để chép sang thư mục riêng.</p>
                     </div>
-                    <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-                        Chạy trực tiếp trên Chrome / Edge Desktop
+                    <span class="px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium w-fit">
+                        Chrome / Edge Desktop API
                     </span>
                 </div>
             </div>
 
             <!-- Browser Compatibility Notice -->
-            <div id="fs-api-warning" class="hidden mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-start gap-3">
-                <i data-lucide="alert-circle" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+            <div id="fs-api-warning" class="hidden p-4 rounded-2xl bg-champagne-500/10 border border-champagne-500/30 text-champagne-200 text-xs flex items-start gap-3">
+                <i data-lucide="alert-circle" class="w-5 h-5 text-champagne-400 shrink-0 mt-0.5"></i>
                 <div>
-                    <p class="font-semibold">Trình duyệt hiện tại chưa hỗ trợ truy cập thư mục trực tiếp</p>
-                    <p class="mt-0.5 text-amber-200/80">Tính năng quét và sao chép file trực tiếp trên ổ cứng yêu cầu trình duyệt <strong>Google Chrome</strong> hoặc <strong>Microsoft Edge</strong> trên máy tính (Windows / macOS).</p>
+                    <p class="font-semibold">Trình duyệt hiện tại chưa hỗ trợ truy cập ổ cứng</p>
+                    <p class="mt-0.5 text-champagne-200/80">Tính năng này yêu cầu trình duyệt <strong>Google Chrome</strong> hoặc <strong>Microsoft Edge</strong> trên máy tính.</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Left Column: Input Photo Names -->
-                <div class="lg:col-span-5 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                <div class="lg:col-span-5 pro-surface rounded-3xl p-5 sm:p-7 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
-                            <label class="text-sm font-semibold text-white">1. Danh sách tên ảnh khách chọn</label>
-                            <button type="button" onclick="importCurrentSessionSelections()" class="text-xs text-amber-400 hover:text-amber-300 font-medium flex items-center gap-1">
+                            <label class="text-xs uppercase tracking-wider font-semibold text-zinc-200">1. Danh sách tên ảnh khách chọn</label>
+                            <button type="button" onclick="importCurrentSessionSelections()" class="text-xs text-champagne-400 hover:text-champagne-300 font-medium flex items-center gap-1">
                                 <i data-lucide="import" class="w-3.5 h-3.5"></i>
                                 <span>Lấy từ tab Khách</span>
                             </button>
                         </div>
                         <textarea id="filter-names-input" oninput="parseFilterInputNames()" rows="11"
-                            placeholder="Dán danh sách tên ảnh vào đây (mỗi dòng 1 tên, hoặc cách nhau bởi dấu phẩy, dấu cách)...&#10;&#10;Ví dụ:&#10;IMG_1024.JPG&#10;DSC_0458&#10;MINIMAL_0092.CR3"
-                            class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500 rounded-xl p-3.5 text-xs font-mono text-zinc-200 placeholder-zinc-600 outline-none leading-relaxed"></textarea>
+                            placeholder="Dán danh sách tên ảnh vào đây (mỗi dòng 1 tên, hoặc cách nhau bởi dấu phẩy)...&#10;&#10;Ví dụ:&#10;IMG_1024.JPG&#10;DSC_0458&#10;MINIMAL_0092.CR3"
+                            class="w-full pro-input rounded-2xl p-4 text-xs font-mono text-zinc-200 placeholder-zinc-600 outline-none leading-relaxed"></textarea>
                     </div>
 
-                    <div class="flex items-center justify-between pt-2 border-t border-zinc-800/80 text-xs">
-                        <span class="text-zinc-400">Đã nhận diện: <strong id="parsed-target-count" class="text-amber-400">0</strong> mã ảnh duy nhất</span>
-                        <button type="button" onclick="document.getElementById('filter-names-input').value=''; parseFilterInputNames();" class="text-zinc-500 hover:text-zinc-300">Xóa trống</button>
+                    <div class="flex items-center justify-between pt-3 border-t border-white/[0.06] text-xs">
+                        <span class="text-zinc-400">Đã nhận diện: <strong id="parsed-target-count" class="text-champagne-400 font-mono">0</strong> mã ảnh</span>
+                        <button type="button" onclick="document.getElementById('filter-names-input').value=''; parseFilterInputNames();" class="text-zinc-500 hover:text-zinc-300 transition">Xóa trống</button>
                     </div>
                 </div>
 
                 <!-- Right Column: Folder Selection & Execution -->
-                <div class="lg:col-span-7 glass-panel rounded-2xl p-5 sm:p-6 space-y-5">
-                    <h2 class="text-sm font-semibold text-white">2. Chọn Thư Mục & Cấu Hình Lọc Trên Ổ Cứng</h2>
+                <div class="lg:col-span-7 pro-surface rounded-3xl p-5 sm:p-7 space-y-5">
+                    <h2 class="text-xs uppercase tracking-wider font-semibold text-zinc-200">2. Chọn Thư Mục & Cấu Hình Lọc Trên Ổ Cứng</h2>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <!-- Source Folder Picker -->
-                        <div class="p-4 rounded-xl bg-studio-950 border border-zinc-800 space-y-3 flex flex-col justify-between">
+                        <div class="pro-subcard p-4 rounded-2xl space-y-3 flex flex-col justify-between">
                             <div class="space-y-2">
-                                <div class="flex items-center gap-2 text-xs font-semibold text-zinc-300">
-                                    <i data-lucide="folder-search" class="w-4 h-4 text-amber-400"></i>
+                                <div class="flex items-center gap-2 text-xs font-semibold text-zinc-200">
+                                    <i data-lucide="folder-search" class="w-4 h-4 text-champagne-400"></i>
                                     <span>Thư mục ảnh gốc (Nguồn)</span>
                                 </div>
                                 <p id="source-folder-name" class="text-xs font-mono text-zinc-500 truncate">Chưa chọn thư mục nguồn</p>
                             </div>
-                            <button type="button" onclick="pickSourceDirectory()" class="w-full py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition flex items-center justify-center gap-2">
-                                <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                            <button type="button" onclick="pickSourceDirectory()" class="w-full py-2.5 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-white text-xs font-semibold transition flex items-center justify-center gap-2">
+                                <i data-lucide="folder-open" class="w-3.5 h-3.5 text-champagne-400"></i>
                                 <span>Chọn Thư Mục Nguồn</span>
                             </button>
                         </div>
 
-                        <!-- Destination Folder Picker (2 Options) -->
-                        <div class="p-4 rounded-xl bg-studio-950 border border-zinc-800 space-y-2.5 flex flex-col justify-between">
+                        <!-- Destination Folder Picker -->
+                        <div class="pro-subcard p-4 rounded-2xl space-y-2.5 flex flex-col justify-between">
                             <div class="space-y-2">
-                                <div class="flex items-center gap-2 text-xs font-semibold text-zinc-300">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-zinc-200">
                                     <i data-lucide="folder-output" class="w-4 h-4 text-emerald-400"></i>
                                     <span>Thư mục lưu ảnh đã lọc (Đích)</span>
                                 </div>
 
-                                <!-- Option 1: Auto create subfolder inside Source -->
                                 <label class="flex items-center gap-2 text-[11px] text-zinc-300 cursor-pointer">
-                                    <input type="radio" name="dest-mode" value="subfolder" checked onchange="toggleDestFolderMode()" class="accent-amber-500">
-                                    <span>1. Tạo thư mục con trong thư mục nguồn</span>
+                                    <input type="radio" name="dest-mode" value="subfolder" checked onchange="toggleDestFolderMode()" class="accent-amber-400">
+                                    <span>Tạo thư mục con trong nguồn</span>
                                 </label>
                                 <div id="dest-subfolder-box" class="pl-4">
-                                    <input type="text" id="filter-subfolder-name" placeholder="Tên thư mục con (VD: Anh_Khach_Chon)"
-                                        class="w-full bg-studio-900 border border-zinc-700/80 focus:border-amber-500 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 outline-none">
+                                    <input type="text" id="filter-subfolder-name" placeholder="Tên thư mục (VD: Anh_Khach_Chon)"
+                                        class="w-full pro-input rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-zinc-600 outline-none">
                                 </div>
 
-                                <!-- Option 2: Pick another folder -->
                                 <label class="flex items-center gap-2 text-[11px] text-zinc-300 cursor-pointer pt-0.5">
-                                    <input type="radio" name="dest-mode" value="custom" onchange="toggleDestFolderMode()" class="accent-amber-500">
-                                    <span>2. Chọn một thư mục đích khác</span>
+                                    <input type="radio" name="dest-mode" value="custom" onchange="toggleDestFolderMode()" class="accent-amber-400">
+                                    <span>Chọn một thư mục đích khác</span>
                                 </label>
                             </div>
 
                             <div id="dest-custom-box" class="hidden space-y-2 pt-1">
                                 <p id="dest-folder-name" class="text-xs font-mono text-zinc-500 truncate">Chưa chọn thư mục đích</p>
-                                <button type="button" onclick="pickDestDirectory()" class="w-full py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition flex items-center justify-center gap-2">
+                                <button type="button" onclick="pickDestDirectory()" class="w-full py-2 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-white text-xs font-semibold transition flex items-center justify-center gap-2">
                                     <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
-                                    <span>Chọn Thư Mục Đích Khác</span>
+                                    <span>Chọn Thư Mục Đích</span>
                                 </button>
                             </div>
                         </div>
@@ -561,43 +743,43 @@
                     <!-- Advanced Filter Options -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Bộ lọc định dạng file:</label>
-                            <select id="filter-ext-type" class="w-full bg-studio-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none">
+                            <label class="block text-[11px] font-medium text-zinc-400 mb-1.5">Bộ lọc định dạng file:</label>
+                            <select id="filter-ext-type" class="w-full pro-input rounded-xl px-3 py-2.5 text-xs text-zinc-200 outline-none">
                                 <option value="all">Tất cả file trùng tên (JPG + RAW)</option>
                                 <option value="raw-only">Chỉ lọc file RAW (.CR2, .CR3, .ARW, .NEF, .RAF, .DNG...)</option>
                                 <option value="jpg-only">Chỉ lọc file ảnh xem (.JPG, .JPEG, .PNG, .HEIC...)</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Khi file đã tồn tại ở thư mục đích:</label>
-                            <select id="filter-overwrite-mode" class="w-full bg-studio-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none">
+                            <label class="block text-[11px] font-medium text-zinc-400 mb-1.5">Khi file đã tồn tại ở đích:</label>
+                            <select id="filter-overwrite-mode" class="w-full pro-input rounded-xl px-3 py-2.5 text-xs text-zinc-200 outline-none">
                                 <option value="overwrite">Ghi đè file mới</option>
-                                <option value="skip">Bỏ qua file đã có (Tiết kiệm thời gian)</option>
+                                <option value="skip">Bỏ qua file đã có</option>
                             </select>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-4 text-xs text-zinc-300">
+                    <div class="flex flex-wrap items-center gap-5 text-xs text-zinc-300">
                         <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" id="filter-recursive" checked class="w-4 h-4 accent-amber-500 rounded">
+                            <input type="checkbox" id="filter-recursive" checked class="w-4 h-4 accent-amber-400 rounded">
                             <span>Quét cả thư mục con bên trong</span>
                         </label>
                         <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" id="filter-match-raw" checked class="w-4 h-4 accent-amber-500 rounded">
-                            <span>Khớp theo tên gốc không phân biệt đuôi mở rộng</span>
+                            <input type="checkbox" id="filter-match-raw" checked class="w-4 h-4 accent-amber-400 rounded">
+                            <span>Khớp theo tên gốc không phân biệt đuôi</span>
                         </label>
                     </div>
 
-                    <!-- Action Buttons: Preview Scan & Start Copy -->
+                    <!-- Action Buttons -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button type="button" id="btn-preview-scan" onclick="runLocalFileFilter(true)"
-                            class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
-                            <i data-lucide="search-check" class="w-4 h-4 text-amber-400"></i>
+                            class="py-3 px-4 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 text-zinc-100 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="search-check" class="w-4 h-4 text-champagne-400"></i>
                             <span>Quét Thử Kiểm Tra Khớp</span>
                         </button>
                         <button type="button" id="btn-start-filter-copy" onclick="runLocalFileFilter(false)"
-                            class="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-zinc-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
-                            <i data-lucide="copy-check" class="w-4 h-4 stroke-[2.5]"></i>
+                            class="py-3 px-4 rounded-xl pro-btn-primary font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="copy-check" class="w-4 h-4 stroke-[2.2]"></i>
                             <span>Quét & Chép File Sang Đích</span>
                         </button>
                     </div>
@@ -608,13 +790,13 @@
                             <span id="filter-status-label" class="text-zinc-400">Sẵn sàng quét thư mục</span>
                             <div class="flex items-center gap-3">
                                 <button type="button" id="btn-copy-missing-list" onclick="copyMissingNames()" class="hidden text-rose-400 hover:text-rose-300 underline">Copy mã thiếu</button>
-                                <span id="filter-progress-percent" class="font-mono text-amber-400 font-semibold">0%</span>
+                                <span id="filter-progress-percent" class="font-mono text-champagne-400 font-semibold">0%</span>
                             </div>
                         </div>
-                        <div class="w-full h-2 bg-studio-950 rounded-full overflow-hidden border border-zinc-800">
-                            <div id="filter-progress-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%"></div>
+                        <div class="w-full h-1.5 bg-obsidian-950 rounded-full overflow-hidden border border-white/[0.06]">
+                            <div id="filter-progress-bar" class="h-full bg-gradient-to-r from-champagne-400 to-emerald-400 transition-all duration-200" style="width: 0%"></div>
                         </div>
-                        <div id="filter-log-box" class="h-36 bg-studio-950 border border-zinc-800 rounded-xl p-3 font-mono text-[11px] text-zinc-400 overflow-y-auto space-y-1">
+                        <div id="filter-log-box" class="h-36 bg-obsidian-950/90 border border-white/[0.06] rounded-2xl p-3.5 font-mono text-[11px] text-zinc-400 overflow-y-auto space-y-1">
                             <div class="text-zinc-600">// Nhật ký quét và sao chép file sẽ hiển thị tại đây...</div>
                         </div>
                     </div>
@@ -627,85 +809,99 @@
     <!-- ========================================================= -->
     <!-- MODAL 1: LIGHTBOX FULLSCREEN PHOTO VIEWER                 -->
     <!-- ========================================================= -->
-    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col select-none">
-        <!-- Lightbox Top Bar -->
-        <div class="h-14 px-3 sm:px-6 flex items-center justify-between border-b border-zinc-800/80 bg-zinc-950/90 gap-2">
-            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-                <span id="lightbox-counter" class="text-xs font-mono text-zinc-400 shrink-0 bg-zinc-900 px-2 py-1 rounded-md">1 / 12</span>
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex flex-col select-none">
+        <div class="h-14 px-3 sm:px-6 flex items-center justify-between border-b border-white/[0.07] bg-obsidian-950/85 gap-2">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <span id="lightbox-counter" class="text-xs font-mono text-zinc-400 shrink-0 bg-white/[0.05] px-2.5 py-1 rounded-lg">1 / 12</span>
                 <span id="lightbox-filename" class="text-xs sm:text-sm font-mono text-white truncate">IMG_001.JPG</span>
-                <span id="lightbox-folder-badge" class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-zinc-800 text-amber-300 text-[11px] font-medium truncate">Folder</span>
+                <span id="lightbox-folder-badge" class="hidden sm:inline-block px-2.5 py-0.5 rounded-md bg-champagne-500/15 text-champagne-300 text-[11px] font-medium truncate">Folder</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <a id="lightbox-download-btn" href="#" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition" title="Tải ảnh này">
+                <a id="lightbox-download-btn" href="#" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 transition" title="Tải ảnh này">
                     <i data-lucide="download" class="w-4 h-4"></i>
                 </a>
-                <button type="button" onclick="closeLightbox()" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition" title="Đóng (ESC)">
+                <button type="button" onclick="closeLightbox()" class="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 transition" title="Đóng (ESC)">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Lightbox Image Stage -->
-        <div id="lightbox-stage" class="flex-1 relative flex items-center justify-center p-2 sm:p-6 overflow-hidden">
-            <button type="button" onclick="navigateLightbox(-1)" class="hidden sm:flex absolute left-6 z-10 p-3 rounded-full bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/70 text-white transition">
+        <div id="lightbox-stage" class="flex-1 relative flex items-center justify-center p-2 sm:p-8 overflow-hidden">
+            <button type="button" onclick="navigateLightbox(-1)" class="hidden sm:flex absolute left-6 z-10 p-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.15] border border-white/10 text-white backdrop-blur-md transition">
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
             </button>
 
-            <img id="lightbox-img" src="" alt="Preview" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl transition-opacity duration-200">
+            <img id="lightbox-img" src="" alt="Preview" class="max-h-full max-w-full object-contain rounded-lg shadow-[0_25px_70px_rgba(0,0,0,0.9)] transition-opacity duration-200">
 
-            <button type="button" onclick="navigateLightbox(1)" class="hidden sm:flex absolute right-6 z-10 p-3 rounded-full bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/70 text-white transition">
+            <button type="button" onclick="navigateLightbox(1)" class="hidden sm:flex absolute right-6 z-10 p-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.15] border border-white/10 text-white backdrop-blur-md transition">
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
             </button>
         </div>
 
-        <!-- Lightbox Bottom Select Action (With Mobile Prev/Next buttons) -->
-        <div class="py-3 px-3 sm:px-4 bg-zinc-950/95 border-t border-zinc-800/80 flex items-center justify-between sm:justify-center gap-2 sm:gap-4 safe-bottom">
-            <button type="button" onclick="navigateLightbox(-1)" class="sm:hidden p-3 rounded-full bg-zinc-900 active:bg-zinc-800 border border-zinc-700/80 text-white shrink-0">
+        <div class="py-3.5 px-3 sm:px-4 bg-obsidian-950/90 border-t border-white/[0.07] flex items-center justify-between sm:justify-center gap-2 sm:gap-4 safe-bottom">
+            <button type="button" onclick="navigateLightbox(-1)" class="sm:hidden p-3 rounded-full bg-white/[0.06] active:bg-white/[0.12] border border-white/10 text-white shrink-0">
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
             </button>
 
             <button type="button" id="lightbox-select-btn" onclick="toggleCurrentLightboxSelection()"
-                class="flex-1 sm:flex-initial justify-center px-5 sm:px-6 py-3 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm transition flex items-center gap-2 bg-zinc-800 text-white border border-zinc-700">
+                class="flex-1 sm:flex-initial justify-center px-6 py-3 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm transition flex items-center gap-2 bg-zinc-800 text-white border border-zinc-700">
                 <i data-lucide="heart" id="lightbox-heart-icon" class="w-4 h-4 shrink-0"></i>
                 <span id="lightbox-select-label" class="truncate">Chọn ảnh này</span>
             </button>
 
-            <button type="button" onclick="navigateLightbox(1)" class="sm:hidden p-3 rounded-full bg-zinc-900 active:bg-zinc-800 border border-zinc-700/80 text-white shrink-0">
+            <button type="button" onclick="navigateLightbox(1)" class="sm:hidden p-3 rounded-full bg-white/[0.06] active:bg-white/[0.12] border border-white/10 text-white shrink-0">
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
             </button>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL 2: EXPORT SELECTED PHOTO LIST FOR CLIENT            -->
+    <!-- MODAL 2: EXPORT UNIFIED SELECTION & VIDEO FEEDBACK        -->
     <!-- ========================================================= -->
-    <div id="export-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="glass-panel rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 border-t sm:border border-zinc-700/80 shadow-2xl max-h-[92vh] overflow-y-auto safe-bottom">
-            <div class="w-10 h-1 bg-zinc-700 rounded-full mx-auto sm:hidden -mt-1 mb-1"></div>
+    <div id="export-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="pro-surface rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 border-t sm:border border-white/10 shadow-2xl max-h-[92vh] overflow-y-auto safe-bottom">
+            <div class="w-10 h-1 bg-zinc-700 rounded-full mx-auto sm:hidden -mt-2 mb-1"></div>
             <div class="flex items-center justify-between">
-                <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white flex items-center gap-2.5">
                     <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
-                    <span>Danh Sách Ảnh Đã Chọn (<span id="export-modal-count">0</span>)</span>
+                    <span>Tổng Hợp Gửi Studio (<span id="export-modal-count" class="text-champagne-400">0</span> ảnh)</span>
                 </h3>
-                <button type="button" onclick="closeExportModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+                <button type="button" onclick="closeExportModal()" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/[0.06]">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <p class="text-xs text-zinc-400">Bấm nút <strong>Copy Danh Sách</strong> bên dưới và dán gửi qua Zalo / Messenger cho Studio để tiến hành chỉnh sửa.</p>
+            <p class="text-xs text-zinc-400 leading-relaxed">Gửi <strong class="text-champagne-300">Link Trực Tiếp</strong> để Editor mở lên là xem ngay danh sách ảnh đã chọn cùng các ghi chú sửa video của bạn, hoặc copy danh sách chữ gửi qua Zalo.</p>
 
-            <!-- Export Format Controls -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <!-- Direct Synced Link for Editor -->
+            <div class="pro-subcard rounded-2xl p-3.5 space-y-2 border-champagne-400/25">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold text-champagne-300 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Link Kèm Sẵn Ảnh Chọn & Note Video (Cho Editor):</span>
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="export-synced-url" readonly
+                        class="w-full pro-input rounded-xl px-3 py-2 text-[11px] font-mono text-emerald-300 outline-none">
+                    <button type="button" onclick="copyEditorReviewLink()" class="px-3.5 py-2 rounded-xl pro-btn-primary text-xs font-bold shrink-0 flex items-center gap-1.5">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">Định dạng tên file:</label>
-                    <select id="export-ext-mode" onchange="updateExportTextarea()" class="w-full bg-studio-950 border border-zinc-700 rounded-xl px-3 py-2.5 sm:py-2 text-xs text-white outline-none">
+                    <label class="block text-xs text-zinc-400 mb-1.5">Định dạng tên file ảnh:</label>
+                    <select id="export-ext-mode" onchange="updateExportTextarea()" class="w-full pro-input rounded-xl px-3 py-2.5 text-xs text-white outline-none">
                         <option value="with-ext">Tên đầy đủ (VD: IMG_01.jpg)</option>
                         <option value="no-ext">Chỉ tên gốc (VD: IMG_01)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs text-zinc-400 mb-1">Kiểu ngăn cách:</label>
-                    <select id="export-sep-mode" onchange="updateExportTextarea()" class="w-full bg-studio-950 border border-zinc-700 rounded-xl px-3 py-2.5 sm:py-2 text-xs text-white outline-none">
+                    <label class="block text-xs text-zinc-400 mb-1.5">Kiểu ngăn cách:</label>
+                    <select id="export-sep-mode" onchange="updateExportTextarea()" class="w-full pro-input rounded-xl px-3 py-2.5 text-xs text-white outline-none">
                         <option value="newline">Mỗi ảnh một dòng</option>
                         <option value="by-folder">Gom nhóm theo từng Folder</option>
                         <option value="comma">Ngăn cách dấu phẩy (, )</option>
@@ -715,22 +911,21 @@
             </div>
 
             <textarea id="export-result-textarea" readonly rows="6"
-                class="w-full bg-studio-950 border border-zinc-800 rounded-xl p-3.5 text-xs font-mono text-amber-300 outline-none"></textarea>
+                class="w-full pro-input rounded-2xl p-4 text-xs font-mono text-champagne-300 outline-none"></textarea>
 
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-1">
-                <button type="button" onclick="copyExportedList()" class="py-3 px-3 sm:px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-zinc-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2">
-                    <i data-lucide="copy" class="w-4 h-4 shrink-0"></i>
-                    <span>Copy Danh Sách</span>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button type="button" onclick="copyExportedList()" class="py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="copy" class="w-4 h-4 shrink-0 text-champagne-400"></i>
+                    <span>Copy Nội Dung</span>
                 </button>
-                <button type="button" onclick="downloadTxtList()" class="py-3 px-3 sm:px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+                <button type="button" onclick="downloadTxtList()" class="py-3 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 shrink-0 text-champagne-400"></i>
                     <span>Tải file .TXT</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- External JavaScript File (Ready for Obfuscation) -->
     <script src="./app.js"></script>
 </body>
 </html>
